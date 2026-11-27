@@ -11,7 +11,8 @@ function artistSocials(artist: Artist): SocialLink[] {
     { platform: "tiktok", label: `${artist.name} TikTok`, url: artist.tiktokUrl ?? "" },
     { platform: "spotify", label: `${artist.name} Spotify`, url: artist.spotifyUrl ?? "" },
     { platform: "youtube", label: `${artist.name} YouTube`, url: artist.youtubeUrl ?? "" },
-    { platform: "twitch", label: `${artist.name} Twitch`, url: artist.twitchUrl ?? "" }
+    { platform: "twitch", label: `${artist.name} Twitch`, url: artist.twitchUrl ?? "" },
+    ...(artist.socialLinks ?? [])
   ];
 }
 

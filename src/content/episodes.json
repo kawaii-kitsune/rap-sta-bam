@@ -301,7 +301,7 @@
     ],
     "publishedAt": "2026-09-15",
     "thumbnail": "/assets/episodes/003-chozen/thumbnail.png",
-    "status": "upcoming",
+    "status": "published",
     "instagramUrl": "https://www.instagram.com/chozencho/",
     "spotifyUrl": "https://open.spotify.com/artist/2JMhsG9u413Y6PYgCMzUnr",
     "youtubeUrl": "https://www.youtube.com/watch?v=9IsE8FqYp2Q",
@@ -395,11 +395,11 @@
     "description": [
       "Στο Ραπ Στα Μπαμ, κάθε καλεσμένος μπαίνει στο στούντιο χωρίς προετοιμασμένο στίχο ή έτοιμο beat.",
       "Στο τέταρτο επεισόδιο, υποδεχόμαστε τον Black Spirit και καταγράφουμε όλη τη διαδικασία όπως εξελίσσεται: σκέψεις, επιλογή ήχων, κουπλέ και ηχογράφηση.",
-      "Όλο το υλικό, το video και τα κομμάτια του session θα είναι διαθέσιμα στην πρεμιέρα στις 20 Οκτωβρίου."
+      "Δες ολόκληρο το επεισόδιο και άκου το session από το αρχείο της σειράς."
     ],
     "publishedAt": "2026-10-20",
     "thumbnail": "/assets/episodes/004-black-spirit/thumbnail.jpg",
-    "status": "upcoming",
+    "status": "published",
     "instagramUrl": "https://www.instagram.com/itsablackspirit_/",
     "spotifyUrl": "https://open.spotify.com/artist/53RnaV5x1uExID2YGAE9v4",
     "gear": [
@@ -478,6 +478,199 @@
         "title": "Το τελικό performance",
         "copy": "Το τελικό take κλείνει το session.",
         "image": "/assets/episodes/004-black-spirit/still-05.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "005-mr-phat",
+    "number": 5,
+    "artistSlug": "mr-phat",
+    "artistName": "MR PHAT",
+    "publishedAt": "2026-11-17",
+    "thumbnail": "/assets/episodes/005-mr-phat/thumbnail.jpg",
+    "status": "published",
+    "youtubeVideoId": "g3VRkAxYIUQ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=g3VRkAxYIUQ",
+    "spotifyUrl": "https://open.spotify.com/episode/7hjMrjZ1cuizHQvkjN1s6h",
+    "instagramUrl": "https://www.instagram.com/v_for_vangelis/",
+    "audio": {
+      "file": "private/audio/005-mr-phat.mp3",
+      "availableAt": "2026-11-17",
+      "mimeType": "audio/mpeg",
+      "label": "Ολόκληρο επεισόδιο σε mp3"
+    },
+    "gallery": [
+      "/assets/episodes/005-mr-phat/still-01.jpg",
+      "/assets/episodes/005-mr-phat/still-02.jpg",
+      "/assets/episodes/005-mr-phat/still-03.jpg",
+      "/assets/episodes/005-mr-phat/still-04.jpg",
+      "/assets/episodes/005-mr-phat/still-05.jpg",
+      "/assets/episodes/005-mr-phat/still-06.jpg",
+      "/assets/episodes/005-mr-phat/still-07.jpg",
+      "/assets/episodes/005-mr-phat/still-08.jpg"
+    ],
+    "teaserPoster": "/assets/episodes/005-mr-phat/still-08.jpg",
+    "gear": [
+      "Akai MPC"
+    ],
+    "featured": true,
+    "title": "Ραπ Στα Μπαμ #005 — MR PHAT",
+    "excerpt": "Ο MR PHAT μιλάει για τα πρώτα του rap βήματα στο Ηράκλειο, τις διαδρομές του στην παραγωγή και τις ιστορίες πίσω από τα ονόματα, πριν χτίσουμε μαζί beat και τελικό take.",
+    "description": [
+      "Στο Ραπ Στα Μπαμ, ένας rapper έρχεται στο session χωρίς έτοιμο κομμάτι. Φτιάχνουμε το beat, γράφονται οι στίχοι, δοκιμάζουμε ιδέες, κάνουμε λάθη και κρατάμε όλη τη διαδρομή μέχρι το τελικό αποτέλεσμα.",
+      "Στο πέμπτο επεισόδιο έχουμε μαζί μας τον MR PHAT, μεγαλωμένο στο Ηράκλειο, όπου έκανε τα πρώτα του βήματα ως rapper στα 16. Η διαδρομή του τον έφερε από το μικρόφωνο στην παραγωγή, με πολλές ιστορίες και απαράμιλλο name dropping.",
+      "Από τους Active Member και το Κομφούζιο μέχρι τους TXC, το πρώτο live, την Αγγλία, το Barcode Crew και το Fat Comics, ξετυλίγουμε όσα κουβαλάει στην προσωπική του κρύπτη.",
+      "Δίπλα στην πισίνα, η κουβέντα γίνεται πράξη: MPC, sample, BPM, chopping, στίχοι στο χαρτί και ένα τελικό one take με τον Phone Memo.",
+      "Κάθε επεισόδιο, ένας διαφορετικός καλλιτέχνης. Ένα νέο beat. Ένα νέο κομμάτι. Τα λέμε κάθε τρίτη Τρίτη του μήνα.",
+      "Ευχαριστούμε όλους εσάς που αφιερώνετε χρόνο για να δείτε αυτό που φτιάχνουμε."
+    ],
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Καλωσόρισμα – MR PHAT"
+      },
+      {
+        "start": 135,
+        "title": "Πώς γνώρισε το ελληνικό rap: Active Member & Κομφούζιο"
+      },
+      {
+        "start": 386,
+        "title": "Τα πρώτα beats, οι TXC και το πρώτο live"
+      },
+      {
+        "start": 700,
+        "title": "Face to Face, Αγγλία και Barcode Crew"
+      },
+      {
+        "start": 828,
+        "title": "Fun Entertainment: από rapper σε παραγωγό"
+      },
+      {
+        "start": 920,
+        "title": "Fat Comics, Μετζέλο και Lollipop"
+      },
+      {
+        "start": 1100,
+        "title": "Ίντερνετ, mainstream και το πάρκο 626"
+      },
+      {
+        "start": 1388,
+        "title": "Στήνουμε το beat: MPC, sample και 95 BPM"
+      },
+      {
+        "start": 1796,
+        "title": "Το λάθος με τα BPM και το chop"
+      },
+      {
+        "start": 1947,
+        "title": "Στίχοι στο χαρτί και one take"
+      },
+      {
+        "start": 2104,
+        "title": "Κλείσιμο"
+      }
+    ],
+    "sessionFacts": [
+      {
+        "label": "Καλεσμένος",
+        "value": "MR PHAT",
+        "note": "Από τα πρώτα rap βήματα στα 16 μέχρι την παραγωγή."
+      },
+      {
+        "label": "Διάρκεια",
+        "value": "35:27",
+        "note": "Ολόκληρο το πέμπτο session."
+      },
+      {
+        "label": "Τοποθεσία",
+        "value": "Δίπλα στην πισίνα",
+        "note": "Η κουβέντα, το MPC και το μικρόφωνο βγαίνουν έξω."
+      },
+      {
+        "label": "Beat",
+        "value": "Sample / MPC / 95 BPM",
+        "note": "Αφετηρία του beat, με τις αλλαγές και τα λάθη στη διαδικασία."
+      }
+    ],
+    "credits": [
+      {
+        "name": "MR PHAT",
+        "url": "https://www.instagram.com/v_for_vangelis/",
+        "artistSlug": "mr-phat",
+        "links": [
+          {
+            "label": "Phat Comicz / Instagram",
+            "url": "https://www.instagram.com/phatcomicz/"
+          },
+          {
+            "label": "Phat Entertainment / Instagram",
+            "url": "https://www.instagram.com/phat.entertainment/"
+          }
+        ],
+        "role": "Καλεσμένος / Ιστορίες / Rap",
+        "note": "Γιατί είναι πολυπράγμων, ξέρει πολλούς και πολλά!"
+      },
+      {
+        "name": "Phone Memo",
+        "url": "https://open.spotify.com/artist/2KroWFsi3xsAX5snSQyXqc",
+        "artistSlug": "phone-memo",
+        "role": "Μουσική / Παραγωγή / Παρουσίαση",
+        "note": "Για τη μουσική και όλη τη διαδρομή από το πρώτο sample μέχρι το τελικό take."
+      },
+      {
+        "name": "Le Snipe VFX / Μύρωνας Σφυράκης",
+        "url": "https://www.lesnipevfx.com/",
+        "artistSlug": "le-snipe-vfx",
+        "links": [
+          {
+            "label": "Le Snipe VFX / Instagram",
+            "url": "https://www.instagram.com/lesnipe.vfx/"
+          }
+        ],
+        "role": "Εικόνα / Μοντάζ / VFX",
+        "note": "Για την εικόνα, το μοντάζ και τα memes."
+      },
+      {
+        "name": "Θοδωρής Μπριλλάκης",
+        "url": "https://www.instagram.com/theodore_brillakis/",
+        "role": "Κάμερα / Ιδέες / Στήριξη",
+        "note": "Για τη βοήθεια πίσω από τις κάμερες, τις ιδέες και την εμπειρία του."
+      },
+      {
+        "name": "Redemption Studio / Δημήτρης Τσεκέρης",
+        "url": "https://www.instagram.com/dimitristsekeris/",
+        "artistSlug": "redemption-studio",
+        "role": "Mix / Master",
+        "note": "Για το mix, το master και την υπομονή με τα exports."
+      },
+      {
+        "name": "Ego Designs / Αντώνης Ντοβίνος",
+        "url": "https://www.behance.net/dovi_made_this",
+        "links": [
+          {
+            "label": "Ego Designs / Instagram",
+            "url": "https://www.instagram.com/_dov1nos_/"
+          }
+        ],
+        "role": "Logo / Ταυτότητα project",
+        "note": "Για το logo και την ταυτότητα του project."
+      }
+    ],
+    "bestMoments": [
+      {
+        "title": "Οι ιστορίες πίσω από τα ονόματα",
+        "copy": "Πρώτα ακούσματα, crews, live και διαδρομές στην ελληνική hip hop σκηνή.",
+        "image": "/assets/episodes/005-mr-phat/still-04.jpg"
+      },
+      {
+        "title": "Το sample γίνεται beat",
+        "copy": "MPC, BPM και chopping με τον Phone Memo δίπλα στην πισίνα.",
+        "image": "/assets/episodes/005-mr-phat/still-06.jpg"
+      },
+      {
+        "title": "Στίχοι στο χαρτί, ένα take",
+        "copy": "Ο MR PHAT πιάνει το μικρόφωνο και η ιδέα γίνεται performance.",
+        "image": "/assets/episodes/005-mr-phat/still-08.jpg"
       }
     ]
   }

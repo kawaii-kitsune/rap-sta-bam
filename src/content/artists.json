@@ -114,5 +114,32 @@
     "spotifyUrl": "https://open.spotify.com/artist/53RnaV5x1uExID2YGAE9v4",
     "featured": true,
     "kind": "guest"
+  },
+  {
+    "slug": "mr-phat",
+    "name": "MR PHAT",
+    "kind": "guest",
+    "image": "/assets/artists/mr-phat.jpg",
+    "location": "Ηράκλειο Κρήτης",
+    "instagramUrl": "https://www.instagram.com/v_for_vangelis/",
+    "socialLinks": [
+      {
+        "platform": "instagram",
+        "label": "Phat Comicz",
+        "url": "https://www.instagram.com/phatcomicz/"
+      },
+      {
+        "platform": "instagram",
+        "label": "Phat Entertainment",
+        "url": "https://www.instagram.com/phat.entertainment/"
+      }
+    ],
+    "featured": true,
+    "shortBio": "Μεγάλωσε στο Ηράκλειο και ξεκίνησε το rap στα 16. Καλεσμένος στο πέμπτο session, με ιστορίες από τη σκηνή, την παραγωγή και πολλές διαδρομές ανάμεσα στα δύο.",
+    "bio": [
+      "Ο MR PHAT μεγάλωσε στο Ηράκλειο, όπου έκανε τα πρώτα του βήματα ως rapper στα 16, πριν η διαδρομή του πάρει διαφορετική κατεύθυνση προς την παραγωγή.",
+      "Στο πέμπτο Ραπ Στα Μπαμ μιλάει για τις πρώτες επιρροές του, τα beats και τα live, την Αγγλία, τα crews, τις συνεργασίες και τις ιστορίες που κρύβονται πίσω από το name dropping.",
+      "Μαζί με τον Phone Memo περνάει από την κουβέντα στο MPC και στο μικρόφωνο: sample, beat, στίχοι στο χαρτί και ένα τελικό take, δίπλα στην πισίνα."
+    ]
   }
 ]

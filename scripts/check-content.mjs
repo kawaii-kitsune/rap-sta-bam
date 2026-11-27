@@ -3,6 +3,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const validStatuses = new Set(["published", "upcoming", "draft"]);
+const validSocialPlatforms = new Set(["youtube", "tiktok", "instagram", "spotify", "twitch", "website"]);
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
@@ -108,6 +109,13 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
     requireArray(scope, artist, "bio");
     if (artist.image) checkPublicAsset(`${scope}.image`, artist.image);
     ["instagramUrl", "tiktokUrl", "spotifyUrl", "youtubeUrl"].forEach((key) => checkHttpUrl(`${scope}.${key}`, artist[key]));
+    artist.socialLinks?.forEach((link, index) => {
+      const linkScope = `${scope}.socialLinks[${index}]`;
+      requireString(linkScope, link, "label");
+      requireString(linkScope, link, "url");
+      checkHttpUrl(linkScope, link.url);
+      if (!validSocialPlatforms.has(link.platform)) errors.push(`${linkScope}: invalid platform`);
+    });
   }
 
   for (const episode of episodes) {
@@ -149,6 +157,29 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
     episode.sessionFacts?.forEach((fact, index) => {
       requireString(`${scope}.sessionFacts[${index}]`, fact, "label");
       requireString(`${scope}.sessionFacts[${index}]`, fact, "value");
+    });
+    episode.chapters?.forEach((chapter, index) => {
+      const chapterScope = `${scope}.chapters[${index}]`;
+      requireString(chapterScope, chapter, "title");
+      if (!Number.isInteger(chapter.start) || chapter.start < 0 ||
+          (index === 0 && chapter.start !== 0) ||
+          (index > 0 && chapter.start <= episode.chapters[index - 1].start)) {
+        errors.push(`${chapterScope}: chapters must start at zero and use increasing whole seconds`);
+      }
+      if (!episode.youtubeVideoId) errors.push(`${chapterScope}: chapters require a YouTube video`);
+    });
+    episode.credits?.forEach((credit, index) => {
+      const creditScope = `${scope}.credits[${index}]`;
+      checkHttpUrl(creditScope, credit.url);
+      if (credit.artistSlug && !artistSlugs.has(credit.artistSlug)) {
+        errors.push(`${creditScope}: unknown artistSlug ${credit.artistSlug}`);
+      }
+      credit.links?.forEach((link, linkIndex) => {
+        const linkScope = `${creditScope}.links[${linkIndex}]`;
+        requireString(linkScope, link, "label");
+        requireString(linkScope, link, "url");
+        checkHttpUrl(linkScope, link.url);
+      });
     });
 
     if (episode.audio) {
@@ -232,6 +263,10 @@ function checkLocaleParity(dataset, fields) {
         errors.push(`${dataset} ${entry.slug}: audio.${field} differs between Greek and English`);
       }
     }
+    if (JSON.stringify(entry.chapters?.map((chapter) => chapter.start)) !==
+        JSON.stringify(translated.chapters?.map((chapter) => chapter.start))) {
+      errors.push(`${dataset} ${entry.slug}: chapter timings differ between Greek and English`);
+    }
     if (entry.audio?.captions && translated.audio?.captions) {
       const original = readJson(path.join(root, "public", entry.audio.captions));
       const captions = readJson(path.join(root, "public", translated.audio.captions));
@@ -251,7 +286,7 @@ checkLocaleParity("episodes", [
   "teaserVideo", "teaserPoster", "featured"
 ]);
 checkLocaleParity("artists", [
-  "kind", "image", "spotifyUrl", "instagramUrl", "tiktokUrl", "youtubeUrl", "twitchUrl", "featured"
+  "kind", "image", "spotifyUrl", "instagramUrl", "tiktokUrl", "youtubeUrl", "twitchUrl", "socialLinks", "featured"
 ]);
 
 if (errors.length) {

@@ -40,6 +40,17 @@ export function CreditsList({ credits, locale = "el" }: { credits: Episode["cred
                   {locale === "en" ? "Open link" : "Άνοιγμα link"} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               ) : null}
+              {credit.links?.filter((link) => isValidHttpUrl(link.url)).map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link mt-2 flex w-fit text-xs text-[var(--dim)]"
+                >
+                  {link.label} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ))}
             </dd>
           </div>
         );

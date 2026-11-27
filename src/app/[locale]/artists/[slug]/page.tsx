@@ -61,7 +61,8 @@ export default async function ArtistPage({ params }: Props) {
     { platform: "tiktok", label: "TikTok", url: artist.tiktokUrl ?? "" },
     { platform: "spotify", label: "Spotify", url: artist.spotifyUrl ?? "" },
     { platform: "youtube", label: "YouTube", url: artist.youtubeUrl ?? "" },
-    { platform: "twitch", label: "Twitch", url: artist.twitchUrl ?? "" }
+    { platform: "twitch", label: "Twitch", url: artist.twitchUrl ?? "" },
+    ...(artist.socialLinks ?? [])
   ];
 
   const breadcrumbJsonLd = {
@@ -94,7 +95,8 @@ export default async function ArtistPage({ params }: Props) {
     artist.instagramUrl,
     artist.youtubeUrl,
     artist.tiktokUrl,
-    artist.twitchUrl
+    artist.twitchUrl,
+    ...(artist.socialLinks ?? []).map((link) => link.url)
   ].filter(Boolean) as string[];
 
   const artistJsonLd = {

@@ -81,3 +81,19 @@
 44:05 Τελικό performance
 
 These Episode 4 boundaries follow the transcript's topic changes. Confirm them against the video before publishing.
+
+## Episode 005 — MR PHAT
+
+These chapters match the published YouTube description. The site also includes English chapter titles with the same timestamps.
+
+00:00 Καλωσόρισμα – MR PHAT
+02:15 Πώς γνώρισε το ελληνικό rap: Active Member & Κομφούζιο
+06:26 Τα πρώτα beats, οι TXC και το πρώτο live
+11:40 Face to Face, Αγγλία και Barcode Crew
+13:48 Fun Entertainment: από rapper σε παραγωγό
+15:20 Fat Comics, Μετζέλο και Lollipop
+18:20 Ίντερνετ, mainstream και το πάρκο 626
+23:08 Στήνουμε το beat: MPC, sample και 95 BPM
+29:56 Το λάθος με τα BPM και το chop
+32:27 Στίχοι στο χαρτί και one take
+35:04 Κλείσιμο

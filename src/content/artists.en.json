@@ -114,5 +114,32 @@
     "spotifyUrl": "https://open.spotify.com/artist/53RnaV5x1uExID2YGAE9v4",
     "featured": true,
     "kind": "guest"
+  },
+  {
+    "slug": "mr-phat",
+    "name": "MR PHAT",
+    "kind": "guest",
+    "image": "/assets/artists/mr-phat.jpg",
+    "location": "Heraklion, Crete",
+    "instagramUrl": "https://www.instagram.com/v_for_vangelis/",
+    "socialLinks": [
+      {
+        "platform": "instagram",
+        "label": "Phat Comicz",
+        "url": "https://www.instagram.com/phatcomicz/"
+      },
+      {
+        "platform": "instagram",
+        "label": "Phat Entertainment",
+        "url": "https://www.instagram.com/phat.entertainment/"
+      }
+    ],
+    "featured": true,
+    "shortBio": "Raised in Heraklion, he started rapping at 16. Our fifth guest brings stories from the scene, production, and the many paths connecting the two.",
+    "bio": [
+      "MR PHAT grew up in Heraklion, where he began rapping at 16, before his path took a different turn toward production.",
+      "In the fifth Rap Sta Bam session, he talks about his early influences, beats and live shows, England, crews, collaborations, and the stories behind the name dropping.",
+      "With Phone Memo, he moves from conversation to the MPC and microphone: a sample, a beat, lyrics on paper, and a final take by the pool."
+    ]
   }
 ]

@@ -303,7 +303,7 @@
     ],
     "publishedAt": "2026-09-15",
     "thumbnail": "/assets/episodes/003-chozen/thumbnail.png",
-    "status": "upcoming",
+    "status": "published",
     "instagramUrl": "https://www.instagram.com/chozencho/",
     "spotifyUrl": "https://open.spotify.com/artist/2JMhsG9u413Y6PYgCMzUnr",
     "youtubeUrl": "https://www.youtube.com/watch?v=9IsE8FqYp2Q",
@@ -400,11 +400,11 @@
     "description": [
       "On Rap Sta Bam, every guest rapper arrives with zero pre-written verses or prepared tracks.",
       "In episode four, we invite Black Spirit to document the unfiltered creative process: ideas, sample selection, penning bars, and vocal takes.",
-      "Full episode content, videos, and music will unlock on premiere day, October 20."
+      "Watch the full episode and listen to the session in the series archive."
     ],
     "publishedAt": "2026-10-20",
     "thumbnail": "/assets/episodes/004-black-spirit/thumbnail.jpg",
-    "status": "upcoming",
+    "status": "published",
     "instagramUrl": "https://www.instagram.com/itsablackspirit_/",
     "spotifyUrl": "https://open.spotify.com/artist/53RnaV5x1uExID2YGAE9v4",
     "gear": [
@@ -481,6 +481,199 @@
         "title": "Final performance",
         "copy": "The finished take closes the session.",
         "image": "/assets/episodes/004-black-spirit/still-05.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "005-mr-phat",
+    "number": 5,
+    "artistSlug": "mr-phat",
+    "artistName": "MR PHAT",
+    "publishedAt": "2026-11-17",
+    "thumbnail": "/assets/episodes/005-mr-phat/thumbnail.jpg",
+    "status": "published",
+    "youtubeVideoId": "g3VRkAxYIUQ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=g3VRkAxYIUQ",
+    "spotifyUrl": "https://open.spotify.com/episode/7hjMrjZ1cuizHQvkjN1s6h",
+    "instagramUrl": "https://www.instagram.com/v_for_vangelis/",
+    "audio": {
+      "file": "private/audio/005-mr-phat.mp3",
+      "availableAt": "2026-11-17",
+      "mimeType": "audio/mpeg",
+      "label": "Full episode MP3"
+    },
+    "gallery": [
+      "/assets/episodes/005-mr-phat/still-01.jpg",
+      "/assets/episodes/005-mr-phat/still-02.jpg",
+      "/assets/episodes/005-mr-phat/still-03.jpg",
+      "/assets/episodes/005-mr-phat/still-04.jpg",
+      "/assets/episodes/005-mr-phat/still-05.jpg",
+      "/assets/episodes/005-mr-phat/still-06.jpg",
+      "/assets/episodes/005-mr-phat/still-07.jpg",
+      "/assets/episodes/005-mr-phat/still-08.jpg"
+    ],
+    "teaserPoster": "/assets/episodes/005-mr-phat/still-08.jpg",
+    "gear": [
+      "Akai MPC"
+    ],
+    "featured": true,
+    "title": "Rap Sta Bam #005 — MR PHAT",
+    "excerpt": "MR PHAT talks about his first steps in Heraklion rap, his move into production, and the stories behind the names, before building a beat and recording the final take with Phone Memo.",
+    "description": [
+      "On Rap Sta Bam, a rapper joins the session without a finished track. We build the beat, write the lyrics, try ideas, make mistakes, and keep the whole journey to the final result.",
+      "Our fifth guest is MR PHAT, who grew up in Heraklion and took his first steps as a rapper at 16. His path led him from the microphone into production, with plenty of stories and unmatched name dropping along the way.",
+      "From Active Member and Komfouzio to TXC, his first live show, England, Barcode Crew, and Fat Comics, we unpack the stories in his personal vault.",
+      "By the pool, the conversation turns into music: an MPC, a sample, BPM, chopping, lyrics on paper, and a final one take with Phone Memo.",
+      "Every episode brings a different artist, a new beat, and a new track. See you on the third Tuesday of each month.",
+      "Thank you to everyone who takes the time to watch what we make."
+    ],
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Welcome – MR PHAT"
+      },
+      {
+        "start": 135,
+        "title": "Discovering Greek rap: Active Member & Komfouzio"
+      },
+      {
+        "start": 386,
+        "title": "First beats, TXC, and the first live show"
+      },
+      {
+        "start": 700,
+        "title": "Face to Face, England, and Barcode Crew"
+      },
+      {
+        "start": 828,
+        "title": "Fun Entertainment: from rapper to producer"
+      },
+      {
+        "start": 920,
+        "title": "Fat Comics, Metzelos, and Lollipop"
+      },
+      {
+        "start": 1100,
+        "title": "The internet, the mainstream, and 626 Park"
+      },
+      {
+        "start": 1388,
+        "title": "Building the beat: MPC, a sample, and 95 BPM"
+      },
+      {
+        "start": 1796,
+        "title": "The BPM mistake and the chop"
+      },
+      {
+        "start": 1947,
+        "title": "Lyrics on paper and one take"
+      },
+      {
+        "start": 2104,
+        "title": "Closing"
+      }
+    ],
+    "sessionFacts": [
+      {
+        "label": "Guest",
+        "value": "MR PHAT",
+        "note": "From his first rap steps at 16 to a path into production."
+      },
+      {
+        "label": "Duration",
+        "value": "35:27",
+        "note": "The full fifth session."
+      },
+      {
+        "label": "Location",
+        "value": "By the pool",
+        "note": "Taking the conversation, MPC, and microphone outside."
+      },
+      {
+        "label": "Beat",
+        "value": "Sample / MPC / 95 BPM",
+        "note": "The starting point for the beat, including the changes and mistakes along the way."
+      }
+    ],
+    "credits": [
+      {
+        "name": "MR PHAT",
+        "url": "https://www.instagram.com/v_for_vangelis/",
+        "artistSlug": "mr-phat",
+        "links": [
+          {
+            "label": "Phat Comicz / Instagram",
+            "url": "https://www.instagram.com/phatcomicz/"
+          },
+          {
+            "label": "Phat Entertainment / Instagram",
+            "url": "https://www.instagram.com/phat.entertainment/"
+          }
+        ],
+        "role": "Guest / Stories / Rap",
+        "note": "A man of many talents, with plenty of stories and people to name!"
+      },
+      {
+        "name": "Phone Memo",
+        "url": "https://open.spotify.com/artist/2KroWFsi3xsAX5snSQyXqc",
+        "artistSlug": "phone-memo",
+        "role": "Music / Production / Host",
+        "note": "For the music and the whole journey from the first sample to the final take."
+      },
+      {
+        "name": "Le Snipe VFX / Myron Sfyrakis",
+        "url": "https://www.lesnipevfx.com/",
+        "artistSlug": "le-snipe-vfx",
+        "links": [
+          {
+            "label": "Le Snipe VFX / Instagram",
+            "url": "https://www.instagram.com/lesnipe.vfx/"
+          }
+        ],
+        "role": "Visuals / Editing / VFX",
+        "note": "For the visuals, editing, and memes."
+      },
+      {
+        "name": "Theodoris Brillakis",
+        "url": "https://www.instagram.com/theodore_brillakis/",
+        "role": "Camera / Ideas / Support",
+        "note": "For his help behind the cameras, his ideas, and his experience."
+      },
+      {
+        "name": "Redemption Studio / Dimitris Tsekeris",
+        "url": "https://www.instagram.com/dimitristsekeris/",
+        "artistSlug": "redemption-studio",
+        "role": "Mix / Master",
+        "note": "For the mix, master, and patience with the exports."
+      },
+      {
+        "name": "Ego Designs / Antonis Ntovinos",
+        "url": "https://www.behance.net/dovi_made_this",
+        "links": [
+          {
+            "label": "Ego Designs / Instagram",
+            "url": "https://www.instagram.com/_dov1nos_/"
+          }
+        ],
+        "role": "Logo / Project identity",
+        "note": "For the logo and the project identity."
+      }
+    ],
+    "bestMoments": [
+      {
+        "title": "The stories behind the names",
+        "copy": "First influences, crews, live shows, and a journey through Greek hip hop.",
+        "image": "/assets/episodes/005-mr-phat/still-04.jpg"
+      },
+      {
+        "title": "Turning the sample into a beat",
+        "copy": "MPC, BPM, and chopping with Phone Memo by the pool.",
+        "image": "/assets/episodes/005-mr-phat/still-06.jpg"
+      },
+      {
+        "title": "Lyrics on paper, one take",
+        "copy": "MR PHAT takes the microphone and the idea becomes a performance.",
+        "image": "/assets/episodes/005-mr-phat/still-08.jpg"
       }
     ]
   }

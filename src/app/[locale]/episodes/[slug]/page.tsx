@@ -193,6 +193,7 @@ export default async function EpisodePage({ params }: Props) {
             {isEn ? "Inside the session" : "Μέσα στο session"}
           </span>
           <a href="#session-story">{isEn ? "Story" : "Η ιστορία"}</a>
+          {live && episode.chapters?.length && episode.youtubeVideoId ? <a href="#session-chapters">{isEn ? "Chapters" : "Κεφάλαια"}</a> : null}
           {episode.audio ? <a href="#session-audio">{isEn ? "Audio" : "Audio"}</a> : null}
           {episode.gallery?.length ? <a href="#session-gallery">{isEn ? "Photos" : "Φωτογραφίες"}</a> : null}
           <a href="#session-credits">{isEn ? "Credits" : "Συντελεστές"}</a>
@@ -258,6 +259,32 @@ export default async function EpisodePage({ params }: Props) {
               </div>
             </section>
 
+            {live && episode.chapters?.length && episode.youtubeVideoId ? (
+              <section id="session-chapters">
+                <SectionHeading
+                  title={isEn ? "Chapters" : "Κεφάλαια"}
+                  copy={isEn ? "Jump to a moment in the episode on YouTube." : "Πήγαινε απευθείας σε μια στιγμή του επεισοδίου στο YouTube."}
+                />
+                <ol className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+                  {episode.chapters.map((chapter) => (
+                    <li key={chapter.start}>
+                      <a
+                        href={`https://www.youtube.com/watch?v=${episode.youtubeVideoId}&t=${chapter.start}s`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex min-h-12 items-baseline gap-4 py-3 text-sm leading-6 hover:text-[var(--accent)]"
+                      >
+                        <span className="meta-font shrink-0 text-[var(--accent)]">
+                          {String(Math.floor(chapter.start / 60)).padStart(2, "0")}:{String(chapter.start % 60).padStart(2, "0")}
+                        </span>
+                        <span>{chapter.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
+
             {episode.sessionFacts?.length ? (
               <section>
                 <SectionHeading
@@ -275,7 +302,7 @@ export default async function EpisodePage({ params }: Props) {
 
             {live && (episode.youtubeUrl || episode.spotifyUrl) ? (
               <section>
-                <SectionHeading title={isEn ? "The Track" : "Το κομμάτι"} />
+                <SectionHeading title={isEn ? "Watch & Listen" : "Δες & άκου"} />
                 <SocialLinks links={socialLinks} />
               </section>
             ) : null}

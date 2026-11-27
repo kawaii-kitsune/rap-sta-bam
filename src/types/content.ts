@@ -50,6 +50,10 @@ export type Episode = {
     value: string;
     note?: string;
   }[];
+  chapters?: {
+    start: number;
+    title: string;
+  }[];
   bestMoments?: {
     title: string;
     copy: string;
@@ -62,6 +66,10 @@ export type Episode = {
     url?: string;
     artistSlug?: string;
     note?: string;
+    links?: {
+      label: string;
+      url: string;
+    }[];
   }[];
   featured?: boolean;
 };
@@ -81,6 +89,7 @@ export type Artist = {
   spotifyUrl?: string;
   youtubeUrl?: string;
   twitchUrl?: string;
+  socialLinks?: SocialLink[];
   featured?: boolean;
 };
 
