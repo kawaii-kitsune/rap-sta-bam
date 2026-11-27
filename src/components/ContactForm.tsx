@@ -74,19 +74,13 @@ export function ContactForm({ locale: propLocale }: { locale?: string }) {
       setState("submitting");
 
       try {
-        const payload = new URLSearchParams();
-        payload.set(googleForm.fields.email, String(data.get("email") ?? ""));
-        payload.set(googleForm.fields.name, String(data.get("name") ?? ""));
-        payload.set(googleForm.fields.topic, String(data.get("topic") || (locale === "en" ? "General inquiry" : "Γενική ερώτηση")));
-        payload.set(googleForm.fields.message, String(data.get("message") ?? ""));
-        payload.set("fvv", "1");
-        payload.set("pageHistory", "0");
-
-        await fetch(googleForm.actionUrl, {
+        const response = await fetch("/api/contact", {
           method: "POST",
-          mode: "no-cors",
-          body: payload
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind: "contact", ...Object.fromEntries(data.entries()) })
         });
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) throw new Error("Delivery was not confirmed");
 
         form.reset();
         setState("success");

@@ -2,7 +2,7 @@
 
 import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { ChevronDown, ChevronUp, FileText, Loader2, Lock, Pause, Play, Volume2, VolumeX, Music2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Download, FileText, Loader2, Lock, Pause, Play, Volume2, VolumeX, Music2 } from "lucide-react";
 import { formatDate, isReleased } from "@/lib/content";
 import { getDictionary } from "@/config/i18n";
 import { hasAnalyticsConsent } from "@/lib/consent";
@@ -20,10 +20,11 @@ type Props = {
   publishedAt: string;
   captionsSrc?: string;
   captionsLanguage?: "el" | "en";
+  captionsReviewPending?: boolean;
   locale?: string;
 };
 
-export function EpisodeAudioPlayer({ src, label, availableAt, publishedAt, captionsSrc, captionsLanguage = "el", locale = "el" }: Props) {
+export function EpisodeAudioPlayer({ src, label, availableAt, publishedAt, captionsSrc, captionsLanguage = "el", captionsReviewPending = false, locale = "el" }: Props) {
   const copy = getDictionary(locale).audio;
   const captionLabel = captionsLanguage === "en"
     ? (locale === "en" ? "English captions" : "Αγγλικοί υπότιτλοι")
@@ -395,8 +396,12 @@ export function EpisodeAudioPlayer({ src, label, availableAt, publishedAt, capti
 
           {captionsSrc ? (
             <div className="audio-captions border border-[var(--line)] bg-[var(--panel-2)] p-4 rounded" aria-live="polite" aria-atomic="true">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs font-semibold text-[var(--dim)]">{captionLabel}</p>
+                <a href={captionsSrc.replace(/\.json$/, ".srt")} download className="text-link flex items-center gap-1 text-xs">
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  {locale === "en" ? "Download SRT" : "Λήψη SRT"}
+                </a>
                 <button
                   type="button"
                   onClick={() => setShowFullTranscript((prev) => !prev)}
@@ -407,6 +412,14 @@ export function EpisodeAudioPlayer({ src, label, availableAt, publishedAt, capti
                   {showFullTranscript ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                 </button>
               </div>
+
+              {captionsReviewPending ? (
+                <p className="mt-3 text-xs leading-5 text-[var(--dim)]">
+                  {locale === "en"
+                    ? "Caption review in progress. Some names and lyrics may be inaccurate; unclear passages are marked in the English translation."
+                    : "Οι υπότιτλοι είναι υπό έλεγχο. Ορισμένα ονόματα και στίχοι μπορεί να έχουν λάθη· τα ασαφή σημεία σημειώνονται στην αγγλική μετάφραση."}
+                </p>
+              ) : null}
 
               {showFullTranscript ? (
                 <div className="mt-4 max-h-64 space-y-2 overflow-y-auto pr-2 divide-y divide-[var(--line)]">

@@ -40,6 +40,6 @@ export default proxy;
 
 export const config = {
   matcher: [
-    "/((?!_next|assets|private|favicon.ico|icon-192.png|apple-touch-icon.png|robots.txt|sitemap.xml|.*\\..*).*)"
+    "/((?!api(?:/|$)|_next|assets|private|favicon.ico|icon-192.png|apple-touch-icon.png|robots.txt|sitemap.xml|.*\\..*).*)"
   ]
 };

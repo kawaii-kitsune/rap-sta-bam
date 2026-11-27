@@ -19,18 +19,18 @@
     "thumbnail": "/assets/episodes/001-tzimos-thumbnail-real.jpg",
     "status": "published",
     "audio": {
-      "file": "private/audio/001-tzimos.mp3",
       "availableAt": "2026-07-21",
       "label": "Full episode in MP3",
       "mimeType": "audio/mpeg",
       "captions": "/assets/captions/001-tzimos.en.json",
-      "captionsLanguage": "en"
+      "captionsLanguage": "en",
+      "url": "https://anchor.fm/s/1112d06b0/podcast/play/122546221/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-22%2F428404966-44100-2-e810510c8dafc.mp3",
+      "durationSeconds": 1865.131
     },
     "youtubeVideoId": "xlflxBU1k5E",
     "youtubeUrl": "https://www.youtube.com/watch?v=xlflxBU1k5E",
     "instagramUrl": "https://www.instagram.com/tzimos_msk",
     "tiktokUrl": "https://www.tiktok.com/@tzimos_msk",
-    "spotifyUrl": "https://open.spotify.com/artist/3jpMSsecieLfKc5oOTfYIQ",
     "shortClips": [
       {
         "title": "What is RAP STA BAM?",
@@ -153,7 +153,9 @@
       }
     ],
     "teaserVideo": "/assets/promo/episode-001-teaser.mp4",
-    "teaserPoster": "/assets/episodes/001-tzimos-thumbnail-real.jpg"
+    "teaserPoster": "/assets/episodes/001-tzimos-thumbnail-real.jpg",
+    "podcastUrl": "https://open.spotify.com/episode/4szmu3F6RxVFRprGap9HCp",
+    "trackUrl": "https://open.spotify.com/track/6ZBi1p6z4Xyz8BOvf5gsr9"
   },
   {
     "slug": "002-nesom",
@@ -174,7 +176,6 @@
     "youtubeVideoId": "dJjsfeIUEs4",
     "youtubeUrl": "https://youtu.be/dJjsfeIUEs4",
     "instagramUrl": "https://www.instagram.com/nesomnineseven/",
-    "spotifyUrl": "https://open.spotify.com/artist/6tvPpTNTpyfYaFg15uJpWP",
     "shortClips": [
       {
         "title": "Rap Sta Bam #002 — Nesom",
@@ -278,16 +279,19 @@
       }
     ],
     "audio": {
-      "file": "private/audio/002-nesom.mp3",
       "availableAt": "2026-08-18",
       "label": "Full episode in MP3",
       "mimeType": "audio/mpeg",
       "captions": "/assets/captions/002-nesom.en.json",
-      "captionsLanguage": "en"
+      "captionsLanguage": "en",
+      "url": "https://anchor.fm/s/1112d06b0/podcast/play/124222172/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-14%2F429849872-44100-2-6f7461a1fe4cc.mp3",
+      "durationSeconds": 2213.248
     },
     "teaserVideo": "/assets/promo/episode-002-trailer.mp4",
     "teaserPoster": "/assets/episodes/002-nesom/thumbnail.png",
-    "tiktokUrl": "https://www.tiktok.com/@nesomnineseven"
+    "tiktokUrl": "https://www.tiktok.com/@nesomnineseven",
+    "podcastUrl": "https://open.spotify.com/episode/7GBFqq3oqqyYmOVlQyiGCA",
+    "trackUrl": "https://open.spotify.com/track/0r88Z549ay8SDMGxOjYjIn"
   },
   {
     "slug": "003-chozen",
@@ -305,7 +309,6 @@
     "thumbnail": "/assets/episodes/003-chozen/thumbnail.jpg",
     "status": "published",
     "instagramUrl": "https://www.instagram.com/chozencho/",
-    "spotifyUrl": "https://open.spotify.com/artist/2JMhsG9u413Y6PYgCMzUnr",
     "youtubeUrl": "https://www.youtube.com/watch?v=9IsE8FqYp2Q",
     "twitchUrl": "https://www.twitch.tv/freestylepodcast",
     "gallery": [
@@ -362,12 +365,13 @@
     ],
     "youtubeVideoId": "9IsE8FqYp2Q",
     "audio": {
-      "file": "private/audio/003-chozen.mp3",
       "availableAt": "2026-09-15",
       "label": "Full episode in MP3",
       "mimeType": "audio/mpeg",
       "captions": "/assets/captions/003-chozen.en.json",
-      "captionsLanguage": "en"
+      "captionsLanguage": "en",
+      "url": "https://anchor.fm/s/1112d06b0/podcast/play/125579536/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-11%2F431692515-44100-2-f823495a8ccd9.mp3",
+      "durationSeconds": 1450.736
     },
     "teaserPoster": "/assets/episodes/003-chozen/still-05.jpg",
     "bestMoments": [
@@ -386,7 +390,9 @@
         "copy": "Chozen steps to the mic for the session's performance.",
         "image": "/assets/episodes/003-chozen/still-05.jpg"
       }
-    ]
+    ],
+    "podcastUrl": "https://open.spotify.com/episode/6pxokXCvbzhGnhXg4Ww6C0",
+    "trackUrl": "https://open.spotify.com/track/2Tk3AKKRHO0FKNiae2q0Rn"
   },
   {
     "slug": "004-black-spirit",
@@ -406,7 +412,6 @@
     "thumbnail": "/assets/episodes/004-black-spirit/thumbnail.jpg",
     "status": "published",
     "instagramUrl": "https://www.instagram.com/itsablackspirit_/",
-    "spotifyUrl": "https://open.spotify.com/artist/53RnaV5x1uExID2YGAE9v4",
     "gear": [
       "Logic Pro",
       "AKAI MPC Sample",
@@ -472,10 +477,14 @@
       "/assets/episodes/004-black-spirit/still-06.jpg"
     ],
     "audio": {
-      "file": "private/audio/004-black-spirit.mp3",
       "availableAt": "2026-10-20",
       "label": "Full episode MP3",
-      "mimeType": "audio/mpeg"
+      "mimeType": "audio/mpeg",
+      "url": "https://anchor.fm/s/1112d06b0/podcast/play/127826084/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-21%2F434645923-44100-2-d10ff002bf5d7.mp3",
+      "durationSeconds": 2857.099,
+      "captions": "/assets/captions/004-black-spirit.en.json",
+      "captionsLanguage": "en",
+      "captionsReviewPending": true
     },
     "teaserPoster": "/assets/episodes/004-black-spirit/still-05.jpg",
     "bestMoments": [
@@ -494,7 +503,9 @@
         "copy": "The finished take closes the session.",
         "image": "/assets/episodes/004-black-spirit/still-05.jpg"
       }
-    ]
+    ],
+    "podcastUrl": "https://open.spotify.com/episode/61QyG1A6VnRxxYJ9YX0EFB",
+    "trackUrl": "https://open.spotify.com/track/575R3ulBGkOAVp4zXBfhyT"
   },
   {
     "slug": "005-mr-phat",
@@ -506,13 +517,16 @@
     "status": "published",
     "youtubeVideoId": "g3VRkAxYIUQ",
     "youtubeUrl": "https://www.youtube.com/watch?v=g3VRkAxYIUQ",
-    "spotifyUrl": "https://open.spotify.com/episode/7hjMrjZ1cuizHQvkjN1s6h",
     "instagramUrl": "https://www.instagram.com/v_for_vangelis/",
     "audio": {
-      "file": "private/audio/005-mr-phat.mp3",
       "availableAt": "2026-11-17",
       "mimeType": "audio/mpeg",
-      "label": "Full episode MP3"
+      "label": "Full episode MP3",
+      "url": "https://anchor.fm/s/1112d06b0/podcast/play/129530451/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-16%2F436849423-44100-2-47870319d548c8.mp3",
+      "durationSeconds": 2127.412,
+      "captions": "/assets/captions/005-mr-phat.en.json",
+      "captionsLanguage": "en",
+      "captionsReviewPending": true
     },
     "gallery": [
       "/assets/episodes/005-mr-phat/still-01.jpg",
@@ -694,6 +708,7 @@
         "copy": "MR PHAT takes the microphone and the idea becomes a performance.",
         "image": "/assets/episodes/005-mr-phat/still-08.jpg"
       }
-    ]
+    ],
+    "podcastUrl": "https://open.spotify.com/episode/7hjMrjZ1cuizHQvkjN1s6h"
   }
 ]

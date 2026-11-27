@@ -6,10 +6,11 @@ import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { SocialLinks } from "@/components/SocialLinks";
 import { getDictionary } from "@/config/i18n";
 import { getNavItems } from "@/config/navigation";
-import { projectSocialLinks, siteConfig } from "@/config/site";
+import { getProjectSocialLinks, siteConfig } from "@/config/site";
 
 export function Footer({ locale = "el" }: { locale?: string }) {
   const dict = getDictionary(locale);
+  const projectSocialLinks = getProjectSocialLinks(locale);
   const items = getNavItems(locale);
   const participateItem = {
     href: `/${locale}/participate`,
@@ -40,7 +41,8 @@ export function Footer({ locale = "el" }: { locale?: string }) {
           </div>
           <div>
             <p className="mb-4 text-sm font-semibold">{locale === "en" ? "Find us here" : "Βρες μας και εδώ"}</p>
-            <SocialLinks links={projectSocialLinks} iconOnly />
+            <SocialLinks links={projectSocialLinks.filter((link) => link.platform !== "spotify")} iconOnly />
+            <SocialLinks links={projectSocialLinks.filter((link) => link.platform === "spotify")} className="mt-3" />
             <a href={siteConfig.podcastRssUrl} target="_blank" rel="noreferrer" className="text-link mt-3">
               <Rss className="h-4 w-4" aria-hidden="true" />
               {locale === "en" ? "Podcast RSS feed" : "RSS του podcast"}

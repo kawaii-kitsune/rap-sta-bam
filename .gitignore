@@ -9,3 +9,4 @@ dist
 .env*
 .vscode
 private/captions/drafts/
+private/audio/

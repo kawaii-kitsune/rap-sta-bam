@@ -5,11 +5,11 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { getEpisodesByArtist } from "@/lib/content";
 import type { Artist, SocialLink } from "@/types/content";
 
-function artistSocials(artist: Artist): SocialLink[] {
+function artistSocials(artist: Artist, isEn: boolean): SocialLink[] {
   return [
     { platform: "instagram", label: `${artist.name} Instagram`, url: artist.instagramUrl ?? "" },
     { platform: "tiktok", label: `${artist.name} TikTok`, url: artist.tiktokUrl ?? "" },
-    { platform: "spotify", label: `${artist.name} Spotify`, url: artist.spotifyUrl ?? "" },
+    { platform: "spotify", label: isEn ? `${artist.name} · Spotify profile` : `${artist.name} · Προφίλ Spotify`, url: artist.spotifyUrl ?? "" },
     { platform: "youtube", label: `${artist.name} YouTube`, url: artist.youtubeUrl ?? "" },
     { platform: "twitch", label: `${artist.name} Twitch`, url: artist.twitchUrl ?? "" },
     ...(artist.socialLinks ?? [])
@@ -37,7 +37,7 @@ export function ArtistCard({ artist, locale = "el" }: { artist: Artist; locale?:
         </div>
       </Link>
       <div className="px-4 pb-4">
-        <SocialLinks links={artistSocials(artist)} iconOnly />
+        <SocialLinks links={artistSocials(artist, isEn)} iconOnly />
       </div>
     </article>
   );

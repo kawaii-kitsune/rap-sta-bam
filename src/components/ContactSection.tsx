@@ -4,13 +4,13 @@ import { Container } from "@/components/Container";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SocialLinks } from "@/components/SocialLinks";
-import { projectSocialLinks, siteConfig } from "@/config/site";
+import { getProjectSocialLinks, siteConfig } from "@/config/site";
 import { isValidHttpUrl } from "@/lib/content";
 
 export function ContactSection({ locale = "el" }: { locale?: string }) {
   const isEn = locale === "en";
   const contactEmail = siteConfig.contactEmail.trim();
-  const visibleSocialLinks = projectSocialLinks.filter((link) => isValidHttpUrl(link.url));
+  const visibleSocialLinks = getProjectSocialLinks(locale).filter((link) => isValidHttpUrl(link.url));
   return (
     <section id="contact" className="contact-section section-space">
       <Container className="contact-layout">

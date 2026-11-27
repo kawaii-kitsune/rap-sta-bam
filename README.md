@@ -53,7 +53,7 @@ NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
 
 Restart the dev server after changing env vars. Do not place secret keys in public env vars.
 
-If the endpoint is empty, the participation form shows a development fallback and generates a `mailto:` link instead of pretending to submit.
+If the endpoint is empty, both forms use the Google Form configured in `src/config/site.ts` through the server confirmation route. A `mailto:` link is offered only when neither provider is configured.
 
 ## How to replace placeholder images
 
@@ -82,7 +82,7 @@ The site uses `youtube-nocookie.com` embeds and does not autoplay media. If no v
 1. Push this folder to GitHub.
 2. Import the repository in Vercel.
 3. Keep the default Next.js build settings.
-4. Add `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in Vercel Project Settings if form delivery is required.
+4. Keep the configured Google Form, or set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in Vercel Project Settings to use Formspree instead.
 5. Deploy.
 
 The app is static-content based and compatible with Vercel’s free tier.
@@ -92,6 +92,20 @@ The app is static-content based and compatible with Vercel’s free tier.
 The official podcast feed is hosted by Spotify for Creators / Anchor at `https://anchor.fm/s/1112d06b0/podcast/rss`. Its URL is configured in `siteConfig.podcastRssUrl` in `src/config/site.ts`.
 
 The footer and RSS discovery metadata point to that feed. The legacy `/podcast.xml` address permanently redirects to it with HTTP 301. Episode titles, GUIDs, media URLs, file sizes, durations and podcast release dates are maintained in Spotify for Creators; the website does not generate a second feed. Site video release dates and local audio playback are maintained separately.
+
+Audio players use the hosted MP3 URLs recorded in the feed. `/episodes/[slug]/audio` preserves existing links and release gating with a temporary redirect to the provider. Local archival copies in `private/audio/` are excluded from Git and deployments.
+
+## Contact confirmation
+
+When Formspree is not configured, contact and participation forms post to `/api/contact`. The server validates the input, submits it to the configured Google Form and reports success only when the provider returns a visible recorded-response confirmation. A plain HTTP 200, a validation page or a network failure is not treated as confirmed delivery. Submissions are not written to application logs.
+
+Run `npm run test:contact` for the validation and provider-confirmation checks. These tests use mocked responses and do not send messages.
+
+## Captions
+
+All five episodes have Greek and English player captions and downloadable UTF-8 SRTs. Episodes 004–005 are review editions, labelled in the player. Their sources contain unclear names, archival speech and performance lyrics; the English translation marks those passages explicitly. See `docs/captions-004-005-review.md` and `public/assets/captions/episodes-004-005-subtitles.zip` for review notes and bilingual TSVs. SRTs retain YouTube timings; the player JSON clips only the last cue to the hosted MP3 duration. `english-subtitles.zip` contains all five English SRTs.
+
+The same Roboto Condensed, IBM Plex Sans and JetBrains Mono fonts are bundled in `src/assets/fonts`, with their OFL licenses. Builds no longer fetch fonts from Google.
 
 ## How to connect a custom domain later
 

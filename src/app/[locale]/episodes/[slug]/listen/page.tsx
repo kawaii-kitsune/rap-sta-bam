@@ -7,10 +7,12 @@ import { Container } from "@/components/Container";
 import { EpisodeAudioPlayer } from "@/components/EpisodeAudioPlayer";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SocialLinks } from "@/components/SocialLinks";
 import { defaultLocale, locales } from "@/config/i18n";
 import { siteConfig } from "@/config/site";
 import { formatDate, getEpisodeBySlug, getVisibleEpisodes } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
+import { getEpisodeLinks } from "@/lib/episode-links";
 
 export const dynamic = "force-dynamic";
 
@@ -143,7 +145,9 @@ export default async function EpisodeListenPage({ params }: Props) {
           publishedAt={episode.publishedAt}
           captionsSrc={episode.audio.captions}
           captionsLanguage={episode.audio.captionsLanguage}
+          captionsReviewPending={episode.audio.captionsReviewPending}
         />
+        <SocialLinks links={getEpisodeLinks(episode, locale)} className="mt-6" />
       </div>
     </Container>
   );

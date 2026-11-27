@@ -32,6 +32,7 @@ export function SocialLinks({
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       {validLinks.map((link) => {
         const Icon = icons[link.platform] ?? Music2;
+        const showLabel = !iconOnly || link.platform === "spotify";
 
         return (
           <a
@@ -41,10 +42,10 @@ export function SocialLinks({
             rel="noreferrer"
             aria-label={link.label}
             className="social-link"
-            title={iconOnly ? link.label : undefined}
+            title={!showLabel ? link.label : undefined}
           >
             <Icon className="h-5 w-5" aria-hidden="true" />
-            {!iconOnly ? <span>{link.label}</span> : null}
+            {showLabel ? <span>{link.label}</span> : null}
           </a>
         );
       })}

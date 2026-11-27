@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { defaultLocale } from "@/config/i18n";
 import { siteConfig } from "@/config/site";
 import { createMetadata } from "@/lib/metadata";
+import { formatDate } from "@/lib/content";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-const updatedAt = "15/07/2026";
+const updatedAt = "2026-11-27";
 
 const sectionsEl = [
   {
@@ -40,7 +41,7 @@ const sectionsEl = [
     title: "Απαραίτητη λειτουργία του site",
     body: [
       "Το site μπορεί να λειτουργήσει χωρίς analytics cookies. Για να θυμάται την επιλογή σου, αποθηκεύει μόνο μία απαραίτητη τιμή στο localStorage του browser σου: αν αποδέχτηκες ή απέρριψες τα στατιστικά.",
-      "Το audio, τα captions, οι εικόνες και τα περισσότερα assets σερβίρονται από το ίδιο το site. Τα captions φορτώνονται από local JSON αρχείο και το audio από protected route του site μετά την πρεμιέρα."
+      "Το audio φιλοξενείται στο Spotify for Creators/Anchor και μεταδίδεται από το CDN του παρόχου. Ο browser συνδέεται με τον πάροχο για τη φόρτωση και την αναπαραγωγή. Τα captions, οι εικόνες και τα περισσότερα assets σερβίρονται από το ίδιο το site."
     ]
   },
   {
@@ -65,9 +66,9 @@ const sectionsEl = [
     ]
   },
   {
-    title: "Φόρμα επικοινωνίας και Google Forms",
+    title: "Φόρμες επικοινωνίας, συμμετοχής και Google Forms",
     body: [
-      "Η φόρμα επικοινωνίας στέλνει τις απαντήσεις στο Google Forms. Όταν τη χρησιμοποιείς, αποστέλλονται τα στοιχεία που συμπληρώνεις: όνομα, email, θέμα και μήνυμα.",
+      "Οι φόρμες επικοινωνίας και συμμετοχής στέλνουν τις απαντήσεις στο Google Forms μέσω του server του site. Αποστέλλονται τα στοιχεία που συμπληρώνεις: όνομα, email, θέμα και μήνυμα. Στις αιτήσεις συμμετοχής περιλαμβάνονται επίσης το καλλιτεχνικό όνομα, η πόλη, ο ρόλος, τα links, η παρουσίαση και ο λόγος συμμετοχής. Η επιτυχία εμφανίζεται αφού ο πάροχος επιβεβαιώσει την καταχώριση.",
       "Τα στοιχεία χρησιμοποιούνται μόνο για να διαβάσουμε και να απαντήσουμε στο μήνυμά σου. Οι απαντήσεις αποθηκεύονται στο Google Forms/Google account που διαχειρίζεται το project μέχρι να διαγραφούν από εμάς ή να ζητήσεις διαγραφή.",
       "Μην στέλνεις κωδικούς, οικονομικά στοιχεία, ιατρικά δεδομένα ή άλλες ευαίσθητες πληροφορίες μέσα από τη φόρμα."
     ]
@@ -100,7 +101,7 @@ const sectionsEn = [
     title: "Essential Site Functionality",
     body: [
       "The site can operate without analytics cookies. To remember your choice, it stores one essential value in your browser's localStorage: whether you accepted or declined analytics.",
-      "Audio, captions, images, and most assets are served by the site. Captions load from local JSON files, and audio streams from a protected endpoint after the premiere."
+      "Audio is hosted by Spotify for Creators/Anchor and delivered through the provider’s CDN. Your browser connects to that provider to load and play the audio. Captions, images, and most other assets are served by this site."
     ]
   },
   {
@@ -125,9 +126,9 @@ const sectionsEn = [
     ]
   },
   {
-    title: "Contact Form & Google Forms",
+    title: "Contact, Participation & Google Forms",
     body: [
-      "The contact form sends responses to Google Forms. It submits the details you enter: name, email, subject, and message.",
+      "Contact and participation forms send responses to Google Forms through this site’s server. Submitted details include your name, email, subject, and message. Participation applications also include your artist name, city, role, links, introduction, and reason for participating. Success is shown after the provider confirms that the response was recorded.",
       "These details are used only to read and reply to your message. Responses are stored in the Google Forms account managed by the project until we delete them or you request deletion.",
       "Do not send passwords, financial information, medical data, or other sensitive information through the form."
     ]
@@ -171,7 +172,7 @@ export default async function PrivacyPage({ params }: Props) {
             />
           </div>
           <p className="meta-font mb-8 text-xs text-[var(--dim)]">
-            {isEn ? `Last updated: ${updatedAt}` : `Τελευταία ενημέρωση: ${updatedAt}`}
+            {isEn ? `Last updated: ${formatDate(updatedAt, locale)}` : `Τελευταία ενημέρωση: ${formatDate(updatedAt, locale)}`}
           </p>
 
           <div className="grid gap-8">

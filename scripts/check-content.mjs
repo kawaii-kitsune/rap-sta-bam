@@ -183,13 +183,12 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
     });
 
     if (episode.audio) {
-      requireString(`${scope}.audio`, episode.audio, "file");
-      const audioDate = parseDate(`${scope}.audio`, episode.audio.availableAt, "availableAt");
-      const audioFile = path.resolve(root, episode.audio.file ?? "");
-
-      if (!audioFile.startsWith(root) || !fs.existsSync(audioFile)) {
-        errors.push(`${scope}.audio: missing file ${episode.audio.file}`);
+      requireString(`${scope}.audio`, episode.audio, "url");
+      checkHttpUrl(`${scope}.audio.url`, episode.audio.url);
+      if (!Number.isFinite(episode.audio.durationSeconds) || episode.audio.durationSeconds <= 0) {
+        errors.push(`${scope}.audio: durationSeconds must be positive`);
       }
+      const audioDate = parseDate(`${scope}.audio`, episode.audio.availableAt, "availableAt");
 
       if (publishedAt && audioDate && audioDate < publishedAt && episode.audio.previewUnlock !== true) {
         errors.push(`${scope}.audio: availableAt cannot be earlier than publishedAt unless previewUnlock is true`);
@@ -197,6 +196,7 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
 
       if (episode.audio.captions) {
         checkPublicAsset(`${scope}.audio.captions`, episode.audio.captions);
+        checkPublicAsset(`${scope}.audio.captionsSrt`, episode.audio.captions.replace(/\.json$/, ".srt"));
         const captions = readJson(path.join(root, "public", episode.audio.captions));
         if (!Array.isArray(captions) || !captions.length) {
           errors.push(`${scope}.audio.captions: captions must be a non-empty array`);
@@ -210,6 +210,9 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
             if (index > 0 && cue.start < captions[index - 1].end) {
               errors.push(`${scope}.audio.captions: overlapping cue ${index + 1}`);
             }
+            if (cue.end > episode.audio.durationSeconds + 3) {
+              errors.push(`${scope}.audio.captions: cue ${index + 1} exceeds audio duration`);
+            }
             if (episode.audio.captionsLanguage === "en" && /\p{Script=Greek}/u.test(cue.text)) {
               errors.push(`${scope}.audio.captions: untranslated Greek in cue ${index + 1}`);
             }
@@ -221,7 +224,12 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
       }
     }
 
-    ["youtubeUrl", "instagramUrl", "tiktokUrl", "spotifyUrl"].forEach((key) => checkHttpUrl(`${scope}.${key}`, episode[key]));
+    ["youtubeUrl", "instagramUrl", "tiktokUrl", "podcastUrl", "trackUrl"].forEach((key) => checkHttpUrl(`${scope}.${key}`, episode[key]));
+    for (const [key, kind] of [["podcastUrl", "episode"], ["trackUrl", "track"]]) {
+      if (episode[key] && !new RegExp(`^https://open\\.spotify\\.com/${kind}/[A-Za-z0-9]+$`).test(episode[key])) {
+        errors.push(`${scope}.${key}: must link to a Spotify ${kind}`);
+      }
+    }
     episode.shortClips?.forEach((clip, index) => checkHttpUrl(`${scope}.shortClips[${index}]`, clip.url));
     episode.instagramEmbeds?.forEach((embed, index) => checkHttpUrl(`${scope}.instagramEmbeds[${index}]`, embed.url));
   }
@@ -258,7 +266,7 @@ function checkLocaleParity(dataset, fields) {
         errors.push(`${dataset} ${entry.slug}: ${field} differs between Greek and English`);
       }
     }
-    for (const field of ["file", "availableAt", "mimeType", "previewUnlock"]) {
+    for (const field of ["url", "durationSeconds", "availableAt", "mimeType", "previewUnlock", "captionsReviewPending"]) {
       if (entry.audio?.[field] !== translated.audio?.[field]) {
         errors.push(`${dataset} ${entry.slug}: audio.${field} differs between Greek and English`);
       }
@@ -282,7 +290,7 @@ function checkLocaleParity(dataset, fields) {
 
 checkLocaleParity("episodes", [
   "number", "artistSlug", "publishedAt", "status", "thumbnail", "gallery",
-  "youtubeVideoId", "youtubeUrl", "spotifyUrl", "instagramUrl", "tiktokUrl", "twitchUrl",
+  "youtubeVideoId", "youtubeUrl", "podcastUrl", "trackUrl", "instagramUrl", "tiktokUrl", "twitchUrl",
   "teaserVideo", "teaserPoster", "featured"
 ]);
 checkLocaleParity("artists", [

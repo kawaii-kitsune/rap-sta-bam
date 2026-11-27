@@ -32,7 +32,7 @@ import {
   isValidHttpUrl
 } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
-import type { SocialLink } from "@/types/content";
+import { getEpisodeLinks } from "@/lib/episode-links";
 
 export const dynamic = "force-dynamic";
 
@@ -91,13 +91,7 @@ export default async function EpisodePage({ params }: Props) {
   const adjacent = getAdjacentEpisodes(episode.slug, locale);
   const audioHref = `/episodes/${episode.slug}/audio`;
 
-  const socialLinks: SocialLink[] = [
-    { platform: "youtube", label: "YouTube", url: episode.youtubeUrl ?? "" },
-    { platform: "spotify", label: "Spotify", url: episode.spotifyUrl ?? "" },
-    { platform: "tiktok", label: "TikTok", url: episode.tiktokUrl ?? "" },
-    { platform: "instagram", label: "Instagram", url: episode.instagramUrl ?? "" },
-    { platform: "twitch", label: "Twitch", url: episode.twitchUrl ?? "" }
-  ];
+  const socialLinks = getEpisodeLinks(episode, locale);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -300,7 +294,7 @@ export default async function EpisodePage({ params }: Props) {
               </section>
             ) : null}
 
-            {live && (episode.youtubeUrl || episode.spotifyUrl) ? (
+            {live && (episode.youtubeUrl || episode.podcastUrl || episode.trackUrl) ? (
               <section>
                 <SectionHeading title={isEn ? "Watch & Listen" : "Δες & άκου"} />
                 <SocialLinks links={socialLinks} />
@@ -322,6 +316,7 @@ export default async function EpisodePage({ params }: Props) {
                     publishedAt={episode.publishedAt}
                     captionsSrc={episode.audio.captions}
                     captionsLanguage={episode.audio.captionsLanguage}
+                    captionsReviewPending={episode.audio.captionsReviewPending}
                   />
                 </div>
               </section>

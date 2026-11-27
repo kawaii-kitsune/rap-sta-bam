@@ -8,7 +8,8 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { TextureOverlay } from "@/components/TextureOverlay";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { formatDate, isReleased } from "@/lib/content";
-import type { Episode, SocialLink } from "@/types/content";
+import { getEpisodeLinks } from "@/lib/episode-links";
+import type { Episode } from "@/types/content";
 
 export function Hero({
   episode,
@@ -23,12 +24,7 @@ export function Hero({
   const producer = episode.credits.find((credit) =>
     credit.role.toLowerCase().includes("παραγωγή") || credit.role.toLowerCase().includes("production")
   );
-  const links: SocialLink[] = [
-    { platform: "youtube", label: "YouTube", url: episode.youtubeUrl ?? "" },
-    { platform: "spotify", label: "Spotify", url: episode.spotifyUrl ?? "" },
-    { platform: "instagram", label: "Instagram", url: episode.instagramUrl ?? "" },
-    { platform: "tiktok", label: "TikTok", url: episode.tiktokUrl ?? "" }
-  ];
+  const links = getEpisodeLinks(episode, locale);
 
   const isEn = locale === "en";
 
@@ -123,7 +119,7 @@ export function Hero({
                 </Link>
               ) : null}
             </div>
-            <SocialLinks links={links} iconOnly className="hero-socials" />
+            <SocialLinks links={links} className="hero-socials" />
           </div>
         </div>
       </Container>

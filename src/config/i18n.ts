@@ -92,7 +92,7 @@ export const dictionaries = {
       send: "Αποστολή μηνύματος",
       sending: "Αποστολή...",
       success: "Το μήνυμά σου στάλθηκε επιτυχώς! Θα επικοινωνήσουμε σύντομα.",
-      error: "Παρουσιάστηκε σφάλμα κατά την αποστολή. Δοκίμασε ξανά ή στείλε απευθείας email."
+      error: "Δεν μπορέσαμε να επιβεβαιώσουμε την αποστολή. Το μήνυμά σου παραμένει στη φόρμα. Δοκίμασε ξανά ή στείλε απευθείας email."
     },
     footer: {
       tagline: "Ανεξάρτητη DIY μουσική σειρά από το Ηράκλειο Κρήτης.",
@@ -185,7 +185,7 @@ export const dictionaries = {
       send: "Send Message",
       sending: "Sending...",
       success: "Your message has been sent successfully! We will get back to you soon.",
-      error: "An error occurred while sending. Please try again or email us directly."
+      error: "We could not confirm delivery. Your message is still in the form. Please try again or email us directly."
     },
     footer: {
       tagline: "Independent DIY hip-hop documentary & studio series from Heraklion, Crete.",

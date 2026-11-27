@@ -50,6 +50,12 @@ export const projectSocialLinks: SocialLink[] = [
   { platform: "youtube", label: "YouTube", url: siteConfig.socials.youtube },
   { platform: "tiktok", label: "TikTok", url: siteConfig.socials.tiktok },
   { platform: "instagram", label: "Instagram", url: siteConfig.socials.instagram },
-  { platform: "spotify", label: "Spotify", url: siteConfig.socials.spotify },
-  { platform: "spotify", label: "Spotify Podcast", url: siteConfig.socials.spotifyPodcast }
+  { platform: "spotify", label: "Phone Memo · Spotify profile", url: siteConfig.socials.spotify },
+  { platform: "spotify", label: "Podcast · Spotify", url: siteConfig.socials.spotifyPodcast }
 ];
+
+export function getProjectSocialLinks(locale = "el"): SocialLink[] {
+  return projectSocialLinks.map((link) => link.url === siteConfig.socials.spotify && locale !== "en"
+    ? { ...link, label: "Phone Memo · Προφίλ Spotify" }
+    : link);
+}

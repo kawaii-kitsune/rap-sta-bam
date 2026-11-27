@@ -20,18 +20,21 @@ export type Episode = {
   thumbnail: string;
   status?: EpisodeStatus;
   audio?: {
-    file: string;
+    url: string;
+    durationSeconds: number;
     availableAt: string;
     label?: string;
     mimeType?: string;
     captions?: string;
     captionsLanguage?: "el" | "en";
+    captionsReviewPending?: boolean;
     previewUnlock?: boolean;
   };
   teaserVideo?: string;
   teaserPoster?: string;
   youtubeVideoId?: string;
-  spotifyUrl?: string;
+  podcastUrl?: string;
+  trackUrl?: string;
   youtubeUrl?: string;
   instagramUrl?: string;
   tiktokUrl?: string;

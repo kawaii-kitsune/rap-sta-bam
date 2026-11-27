@@ -19,6 +19,16 @@ For a new episode:
 5. Add `youtubeVideoId` only when the YouTube video is public or ready.
 6. Use `status` as `published`, `upcoming` or `draft`.
 
+### Audio and listening links
+
+Use the official podcast RSS feed in `siteConfig.podcastRssUrl` to find each episode’s hosted MP3 enclosure. Set `audio.url` to that URL and `audio.durationSeconds` to the episode duration. Keep `audio.availableAt` for the site’s release gate. The existing `/episodes/[slug]/audio` route redirects to the host; MP3 files are not bundled into the app.
+
+Use `podcastUrl` for the full podcast’s Spotify episode page and `trackUrl` for the finished song. The artist’s Spotify profile belongs in `artists.json` / `artists.en.json`. These destinations have separate labels on the episode, listen page, homepage and footer. Local archival MP3s in `private/audio/` are ignored by Git.
+
+### Captions
+
+Set `audio.captions` to the locale’s JSON track and `audio.captionsLanguage` to `el` or `en`. Keep a same-name `.srt` next to every JSON for downloads. Greek and English JSON must have identical cue counts and timings. Set `captionsReviewPending: true` in both locales while a track still needs listening review; this displays a notice in the player. Episodes 004–005 have review notes in `docs/captions-004-005-review.md` and a public ZIP with paired TSVs and YouTube SRTs. Clear the flag only after review, and update both export formats when making corrections.
+
 ## Artist checklist
 
 For a new artist:

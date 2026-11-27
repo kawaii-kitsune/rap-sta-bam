@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono, Roboto_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { ConsentManager } from "@/components/ConsentManager";
 import { Footer } from "@/components/Footer";
@@ -9,21 +9,21 @@ import { siteConfig } from "@/config/site";
 import { createMetadata } from "@/lib/metadata";
 import "../globals.css";
 
-const display = Roboto_Condensed({
-  subsets: ["latin", "greek"],
+const display = localFont({
+  src: "../../assets/fonts/roboto-condensed.ttf",
   weight: "700",
   variable: "--font-display"
 });
 
-const body = IBM_Plex_Sans({
-  subsets: ["latin", "greek"],
-  weight: ["400", "500", "600", "700"],
+const body = localFont({
+  src: "../../assets/fonts/ibm-plex-sans.ttf",
+  weight: "400 700",
   variable: "--font-body"
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin", "greek"],
-  weight: ["400", "500", "600", "700"],
+const mono = localFont({
+  src: "../../assets/fonts/jetbrains-mono.ttf",
+  weight: "400 700",
   variable: "--font-mono"
 });
 

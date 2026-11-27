@@ -55,6 +55,7 @@ export function ParticipationForm({ locale: propLocale }: { locale?: string }) {
   const [mailto, setMailto] = useState("");
 
   const formConfigured = Boolean(endpoint);
+  const googleFormConfigured = Boolean(siteConfig.googleContactForm.actionUrl);
 
   const roleOptions = useMemo(
     () =>
@@ -101,7 +102,7 @@ export function ParticipationForm({ locale: propLocale }: { locale?: string }) {
       return;
     }
 
-    if (!formConfigured) {
+    if (!formConfigured && !googleFormConfigured) {
       const body = encodeURIComponent(
         Array.from(data.entries())
           .filter(([key]) => key !== "company" && key !== "consent")
@@ -120,14 +121,23 @@ export function ParticipationForm({ locale: propLocale }: { locale?: string }) {
     setState("submitting");
 
     try {
-      const response = await fetch(endpoint as string, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" }
-      });
+      const response = formConfigured
+        ? await fetch(endpoint as string, {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" }
+          })
+        : await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ kind: "participation", ...Object.fromEntries(data.entries()), consent: data.get("consent") === "on" })
+          });
 
       if (!response.ok) {
         throw new Error("Form submission failed");
+      }
+      if (!formConfigured && (await response.json()).ok !== true) {
+        throw new Error("Delivery was not confirmed");
       }
 
       form.reset();
@@ -189,14 +199,14 @@ export function ParticipationForm({ locale: propLocale }: { locale?: string }) {
 
       {state === "success" ? (
         <div role="status" className="alert alert-success">
-          {formConfigured
+          {formConfigured || googleFormConfigured
             ? (locale === "en" ? "Application submitted. We will reach out if a matching session opens up." : "Η φόρμα στάλθηκε. Θα επικοινωνήσουμε αν υπάρχει κατάλληλο session.")
             : <a href={mailto} className="text-[var(--accent)] underline">{locale === "en" ? "Open email client to send application" : "Άνοιγμα email για αποστολή αίτησης"}</a>}
         </div>
       ) : null}
       {state === "error" ? (
         <div role="alert" className="alert alert-error">
-          {locale === "en" ? "Submission failed. Please try again or reach out directly via email/social." : "Η αποστολή απέτυχε. Δοκίμασε ξανά ή επικοινώνησε μέσω email/social."}
+          {locale === "en" ? "We could not confirm delivery. Your details are still in the form. Please try again or reach out via email/social." : "Δεν μπορέσαμε να επιβεβαιώσουμε την αποστολή. Τα στοιχεία σου παραμένουν στη φόρμα. Δοκίμασε ξανά ή επικοινώνησε μέσω email/social."}
         </div>
       ) : null}
     </form>

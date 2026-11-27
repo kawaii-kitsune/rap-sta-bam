@@ -59,7 +59,7 @@ export default async function ArtistPage({ params }: Props) {
   const socialLinks: SocialLink[] = [
     { platform: "instagram", label: "Instagram", url: artist.instagramUrl ?? "" },
     { platform: "tiktok", label: "TikTok", url: artist.tiktokUrl ?? "" },
-    { platform: "spotify", label: "Spotify", url: artist.spotifyUrl ?? "" },
+    { platform: "spotify", label: isEn ? "Artist profile · Spotify" : "Προφίλ καλλιτέχνη · Spotify", url: artist.spotifyUrl ?? "" },
     { platform: "youtube", label: "YouTube", url: artist.youtubeUrl ?? "" },
     { platform: "twitch", label: "Twitch", url: artist.twitchUrl ?? "" },
     ...(artist.socialLinks ?? [])

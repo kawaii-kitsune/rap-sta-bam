@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SocialLinks } from "@/components/SocialLinks";
-import { projectSocialLinks } from "@/config/site";
+import { getProjectSocialLinks } from "@/config/site";
 import { getDictionary } from "@/config/i18n";
 import { getNavItems, isNavActive } from "@/config/navigation";
 import { trapDialogFocus } from "@/lib/dialog";
@@ -73,7 +73,7 @@ export function MobileMenu() {
             <Link href={`/${locale}/participate`} onClick={() => dialog.current?.close()} className="rsb-button-secondary mb-6">
               {locale === "en" ? "Participate" : "Συμμετοχή"} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <SocialLinks links={projectSocialLinks} iconOnly />
+            <SocialLinks links={getProjectSocialLinks(locale)} iconOnly />
             <p className="archive-label mt-6 text-[var(--dim)]">{locale === "en" ? "DIY hip hop sessions / Heraklion, Crete" : "DIY hip hop sessions / Ηράκλειο Κρήτης"}</p>
           </div>
         </div>
