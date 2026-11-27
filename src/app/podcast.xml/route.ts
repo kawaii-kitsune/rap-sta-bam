@@ -4,5 +4,11 @@ import { siteConfig } from "@/config/site";
 export const dynamic = "force-static";
 
 export async function GET() {
-  return NextResponse.redirect(siteConfig.podcastRssUrl, 301);
+  return new NextResponse(`Podcast RSS feed: ${siteConfig.podcastRssUrl}\n`, {
+    status: 301,
+    headers: {
+      Location: siteConfig.podcastRssUrl,
+      "Content-Type": "text/plain; charset=utf-8"
+    }
+  });
 }
