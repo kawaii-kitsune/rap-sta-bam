@@ -6,8 +6,9 @@ import { Container } from "@/components/Container";
 import { ReleaseRow } from "@/components/ReleaseRow";
 import { SectionHeading } from "@/components/SectionHeading";
 import { defaultLocale } from "@/config/i18n";
-import { products, spotifyArtist, spotifyReleases, spotifyTopTracks } from "@/content/products";
+import { catalogSnapshotDate, products, spotifyArtist, spotifyCollaborations, spotifyReleases, spotifyTopTracks } from "@/content/products";
 import { createMetadata } from "@/lib/metadata";
+import type { SpotifyRelease } from "@/types/content";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -31,9 +32,30 @@ export default async function ProductsPage({ params }: Props) {
   const { locale = defaultLocale } = await params;
   const isEn = locale === "en";
   const dateFormatter = new Intl.DateTimeFormat(isEn ? "en-US" : "el-GR", { month: "short", year: "numeric", timeZone: "UTC" });
+  const numberFormatter = new Intl.NumberFormat(isEn ? "en-US" : "el-GR");
+  const snapshotDate = new Intl.DateTimeFormat(isEn ? "en-US" : "el-GR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(catalogSnapshotDate));
 
   const featured = products.find((product) => product.featured);
-  const otherProducts = products.filter((product) => product.slug !== featured?.slug);
+  const otherProducts = products.filter((product) => product.slug !== featured?.slug)
+    .sort((a, b) => (b.releaseDate ?? "").localeCompare(a.releaseDate ?? ""));
+  const sessionReleases = spotifyReleases.filter((release) => release.episodeNumber);
+  const catalogReleases = spotifyReleases.filter((release) => !release.episodeNumber);
+
+  function renderSpotifyRelease(release: SpotifyRelease) {
+    const kind = isEn ? release.kind : release.kind === "Album" ? "Άλμπουμ" : release.kind === "Single" ? "Σινγκλ" : "EP";
+    return (
+      <ReleaseRow
+        locale={locale}
+        key={release.url}
+        title={release.title}
+        image={release.image}
+        subtitle={[release.artist, kind, release.releaseDate ? dateFormatter.format(new Date(release.releaseDate)) : release.year].filter(Boolean).join(" · ")}
+        platform="Spotify"
+        url={release.url}
+        action={isEn ? "Listen" : "Ακρόαση"}
+      />
+    );
+  }
 
   return (
     <Container className="page-shell">
@@ -45,8 +67,8 @@ export default async function ProductsPage({ params }: Props) {
           title={isEn ? "Releases & Discography" : "Releases & δισκογραφία"}
           copy={
             isEn
-              ? "Albums, beat tapes, and collaborations. Stream releases or directly support the music on official platforms."
-              : "Albums, beats και συνεργασίες. Άκουσε τις κυκλοφορίες ή στήριξε τη μουσική απευθείας στις πλατφόρμες."
+              ? "Tracks from the sessions, albums, beat tapes, and collaborations. Stream releases or support the music on official platforms."
+              : "Κομμάτια από τα sessions, albums, beats και συνεργασίες. Άκουσε τις κυκλοφορίες ή στήριξε τη μουσική απευθείας στις πλατφόρμες."
           }
         />
       </div>
@@ -94,7 +116,9 @@ export default async function ProductsPage({ params }: Props) {
 
           <nav className="episode-index my-6" aria-label={isEn ? "Catalog sections" : "Ενότητες δισκογραφίας"}>
             <a href="#catalog-products">{isEn ? "Buy & Support" : "Αγορά & στήριξη"}</a>
-            <a href="#catalog-spotify">{isEn ? "Spotify Releases" : "Spotify releases"}</a>
+            <a href="#catalog-sessions">{isEn ? "From the Sessions" : "Από τα sessions"}</a>
+            <a href="#catalog-spotify">{isEn ? "Discography" : "Δισκογραφία"}</a>
+            <a href="#catalog-collaborations">{isEn ? "Collaborations" : "Συνεργασίες"}</a>
             <a href="#catalog-tracks">{isEn ? "Top Tracks" : "Κομμάτια"}</a>
           </nav>
 
@@ -124,28 +148,37 @@ export default async function ProductsPage({ params }: Props) {
             </div>
           </section>
 
-          <section id="catalog-spotify" className="mt-12">
-            <SectionHeading title={isEn ? "Spotify Releases" : "Κυκλοφορίες στο Spotify"} />
+          <section id="catalog-sessions" className="mt-12">
+            <SectionHeading
+              title={isEn ? "From the Sessions" : "Από τα sessions"}
+              copy={isEn ? "The Rap Sta Bam tracks with Tzimos, Nesom, CHOZEN, and Black Spirit, now on Spotify." : "Τα κομμάτια του Ραπ Στα Μπαμ με Τζίμο, Nesom, CHOZEN και Black Spirit, τώρα στο Spotify."}
+            />
             <div className="border-t border-[var(--line)]">
-              {spotifyReleases.map((release) => (
-                <ReleaseRow
-                  locale={locale}
-                  key={release.url}
-                  title={release.title}
-                  image={release.image}
-                  subtitle={`${isEn ? release.kind : release.kind === "Album" ? "Άλμπουμ" : release.kind === "Single" ? "Σινγκλ" : "EP"} · ${release.year}`}
-                  platform="Spotify"
-                  url={release.url}
-                  action={isEn ? "Listen" : "Ακρόαση"}
-                />
-              ))}
+              {sessionReleases.map(renderSpotifyRelease)}
+            </div>
+          </section>
+
+          <section id="catalog-spotify" className="mt-12">
+            <SectionHeading title={isEn ? "Spotify Discography" : "Δισκογραφία στο Spotify"} />
+            <div className="border-t border-[var(--line)]">
+              {catalogReleases.map(renderSpotifyRelease)}
+            </div>
+          </section>
+
+          <section id="catalog-collaborations" className="mt-12">
+            <SectionHeading
+              title={isEn ? "Collaborations & Appearances" : "Συνεργασίες & συμμετοχές"}
+              copy={isEn ? "More releases featuring Phone Memo, as listed on his Spotify profile." : "Περισσότερες κυκλοφορίες με συμμετοχή του Phone Memo, όπως εμφανίζονται στο προφίλ του στο Spotify."}
+            />
+            <div className="border-t border-[var(--line)]">
+              {spotifyCollaborations.map(renderSpotifyRelease)}
             </div>
           </section>
 
           <section id="catalog-tracks" className="mt-12">
             <SectionHeading
               title={isEn ? "Popular Tracks" : "Δημοφιλή κομμάτια"}
-              copy={isEn ? "Stream data from Spotify · 30/09/2026." : "Στοιχεία ακρόασης από το Spotify · 30/09/2026."}
+              copy={isEn ? `Spotify snapshot · ${snapshotDate}. Play counts are included where publicly reported.` : `Καταγραφή Spotify · ${snapshotDate}. Οι αριθμοί ακροάσεων εμφανίζονται όπου δημοσιεύονται.`}
             />
             <ol className="border-t border-[var(--line)]">
               {spotifyTopTracks.map((track, index) => (
@@ -163,7 +196,7 @@ export default async function ProductsPage({ params }: Props) {
                     <span>
                       <span className="block text-sm font-medium">{track.title}</span>
                       <span className="mt-1 block text-xs text-[var(--dim)]">
-                        {track.album} · {track.plays} plays
+                        {track.album}{track.plays !== undefined ? ` · ${numberFormatter.format(track.plays)} ${isEn ? "plays" : "ακροάσεις"}` : ""}
                       </span>
                     </span>
                     <ExternalLink className="h-4 w-4 text-[var(--dim)]" aria-hidden="true" />
@@ -203,15 +236,15 @@ export default async function ProductsPage({ params }: Props) {
           <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--line)] pt-5">
             <div>
               <dt className="text-xs text-[var(--dim)]">{isEn ? "Monthly Listeners" : "Ακροατές / μήνα"}</dt>
-              <dd className="mt-1 text-lg font-medium">{spotifyArtist.monthlyListeners}</dd>
+              <dd className="mt-1 text-lg font-medium">{numberFormatter.format(spotifyArtist.monthlyListeners)}</dd>
             </div>
             <div>
               <dt className="text-xs text-[var(--dim)]">{isEn ? "Followers" : "Ακόλουθοι"}</dt>
-              <dd className="mt-1 text-lg font-medium">{spotifyArtist.followers}</dd>
+              <dd className="mt-1 text-lg font-medium">{numberFormatter.format(spotifyArtist.followers)}</dd>
             </div>
           </dl>
           <p className="mt-3 text-xs text-[var(--dim)]">
-            {isEn ? "Snapshot: 30/09/2026" : "Καταγραφή: 30/09/2026"}
+            {isEn ? `Snapshot: ${snapshotDate}` : `Καταγραφή: ${snapshotDate}`}
           </p>
         </aside>
       </div>

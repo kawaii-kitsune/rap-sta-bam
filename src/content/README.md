@@ -40,9 +40,11 @@ For a new product or release:
 1. Edit `products.ts`.
 2. Add buy/support links to `products` for Bandcamp or ElasticStage pages.
 3. Add Spotify albums, EPs or singles to `spotifyReleases`.
-4. Add visible Spotify popular tracks to `spotifyTopTracks` only when you want them shown on `/products`.
-5. Use `under 1,000` when Spotify hides the exact play count.
-6. Update the source-date note on `/products` when you refresh Spotify data.
+4. Mark releases from the series with `episodeNumber` so they appear in the session tracks section.
+5. Add other artists’ releases featuring Phone Memo to `spotifyCollaborations`.
+6. Add visible Spotify popular tracks to `spotifyTopTracks` in the source’s order. Use numeric `plays` only for publicly reported positive counts; omit an unavailable count rather than treating a raw zero as a measured total.
+7. Update `catalogSnapshotDate` when refreshing the public Spotify data. It controls both visible snapshot dates.
+8. Keep platform-specific release dates: Bandcamp and Spotify editions can have different release days. The November 2026 source review is in `docs/products-content-review.md`.
 
 ## Image paths
 

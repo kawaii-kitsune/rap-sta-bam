@@ -124,8 +124,11 @@ export type SpotifyReleaseKind = "Album" | "EP" | "Single";
 
 export type SpotifyRelease = {
   title: string;
+  artist?: string;
   kind: SpotifyReleaseKind;
   year: string;
+  releaseDate?: string;
+  episodeNumber?: number;
   url: string;
   image?: string;
 };
@@ -133,6 +136,6 @@ export type SpotifyRelease = {
 export type SpotifyTrack = {
   title: string;
   album: string;
-  plays: string;
+  plays?: number;
   url: string;
 };
