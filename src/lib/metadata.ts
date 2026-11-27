@@ -46,7 +46,12 @@ export function createMetadata({
     description: resolvedDescription,
     alternates: {
       canonical: canonicalUrl,
-      languages
+      languages,
+      types: {
+        "application/rss+xml": [
+          { url: siteConfig.podcastRssUrl, title: `${siteName} — Podcast RSS` }
+        ]
+      }
     },
     openGraph: {
       title: resolvedTitle,

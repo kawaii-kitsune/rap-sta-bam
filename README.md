@@ -87,6 +87,12 @@ The site uses `youtube-nocookie.com` embeds and does not autoplay media. If no v
 
 The app is static-content based and compatible with Vercel’s free tier.
 
+## Podcast RSS
+
+The official podcast feed is hosted by Spotify for Creators / Anchor at `https://anchor.fm/s/1112d06b0/podcast/rss`. Its URL is configured in `siteConfig.podcastRssUrl` in `src/config/site.ts`.
+
+The footer and RSS discovery metadata point to that feed. The legacy `/podcast.xml` address permanently redirects to it with HTTP 301. Episode titles, GUIDs, media URLs, file sizes, durations and podcast release dates are maintained in Spotify for Creators; the website does not generate a second feed. Site video release dates and local audio playback are maintained separately.
+
 ## How to connect a custom domain later
 
 In Vercel, open Project Settings, go to Domains, add the domain, then follow the DNS instructions Vercel provides. After the domain is active, update `siteConfig.baseUrl` in `src/config/site.ts`.

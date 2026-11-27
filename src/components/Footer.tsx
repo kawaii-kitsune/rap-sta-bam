@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Rss } from "lucide-react";
 import { Container } from "@/components/Container";
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -40,6 +41,10 @@ export function Footer({ locale = "el" }: { locale?: string }) {
           <div>
             <p className="mb-4 text-sm font-semibold">{locale === "en" ? "Find us here" : "Βρες μας και εδώ"}</p>
             <SocialLinks links={projectSocialLinks} iconOnly />
+            <a href={siteConfig.podcastRssUrl} target="_blank" rel="noreferrer" className="text-link mt-3">
+              <Rss className="h-4 w-4" aria-hidden="true" />
+              {locale === "en" ? "Podcast RSS feed" : "RSS του podcast"}
+            </a>
             <p className="mt-4 text-sm leading-6 text-[var(--dim)]">{locale === "en" ? "Sessions, music and behind-the-scenes studio moments." : "Sessions, μουσική και στιγμές από το στούντιο."}</p>
           </div>
         </div>

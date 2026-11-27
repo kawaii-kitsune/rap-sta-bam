@@ -10,6 +10,7 @@ export const siteConfig = {
   location: "Ηράκλειο Κρήτης",
   owner: "Phone Memo",
   contactEmail: "straightjacker01@gmail.com",
+  podcastRssUrl: "https://anchor.fm/s/1112d06b0/podcast/rss",
   googleContactForm: {
     viewUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd6RH3wrJZWgAjx0exMyOYN7_qpCnKKfHAGiTEpjJ9YP3hasw/viewform?usp=publish-editor",
     actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd6RH3wrJZWgAjx0exMyOYN7_qpCnKKfHAGiTEpjJ9YP3hasw/formResponse",
