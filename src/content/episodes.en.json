@@ -426,6 +426,18 @@
         "name": "Phone Memo",
         "url": "https://open.spotify.com/artist/2KroWFsi3xsAX5snSQyXqc",
         "artistSlug": "phone-memo"
+      },
+      {
+        "role": "Second camera",
+        "name": "Theodoris Brillakis",
+        "url": "https://www.instagram.com/theodore_brillakis/",
+        "artistSlug": "theodoris-brillakis",
+        "links": [
+          {
+            "label": "Blog",
+            "url": "https://kapoiosapotouspollous.blogspot.com/"
+          }
+        ]
       }
     ],
     "featured": true,
@@ -636,8 +648,15 @@
       {
         "name": "Theodoris Brillakis",
         "url": "https://www.instagram.com/theodore_brillakis/",
-        "role": "Camera / Ideas / Support",
-        "note": "For his help behind the cameras, his ideas, and his experience."
+        "role": "Second camera / Ideas / Support",
+        "note": "For his help behind the cameras, his ideas, and his experience.",
+        "artistSlug": "theodoris-brillakis",
+        "links": [
+          {
+            "label": "Blog",
+            "url": "https://kapoiosapotouspollous.blogspot.com/"
+          }
+        ]
       },
       {
         "name": "Redemption Studio / Dimitris Tsekeris",

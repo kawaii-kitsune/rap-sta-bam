@@ -28,6 +28,10 @@ For a new artist:
 3. Use a unique `slug`.
 4. Use that same slug in episode `artistSlug`.
 
+## Confirmed crew for episode 006
+
+Theodoris Brillakis (`theodoris-brillakis`) is confirmed as second camera for episodes 004, 005 and 006. Episodes 004 and 005 already link his credit to his crew profile. When adding the episode 006 record in both languages, include his second-camera credit with `artistSlug: "theodoris-brillakis"`, Instagram `https://www.instagram.com/theodore_brillakis/` and blog `https://kapoiosapotouspollous.blogspot.com/`. His profile already records all three participations; episode 006 currently exists only in the release schedule.
+
 
 ## Product / release checklist
 

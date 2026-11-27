@@ -141,5 +141,27 @@
       "In the fifth Rap Sta Bam session, he talks about his early influences, beats and live shows, England, crews, collaborations, and the stories behind the name dropping.",
       "With Phone Memo, he moves from conversation to the MPC and microphone: a sample, a beat, lyrics on paper, and a final take by the pool."
     ]
+  },
+  {
+    "slug": "theodoris-brillakis",
+    "name": "Theodoris Brillakis",
+    "kind": "team",
+    "image": "/assets/artists/theodoris-brillakis.jpg",
+    "location": "Second camera",
+    "shortBio": "Second camera operator on the Rap Sta Bam crew, contributing to episodes 004, 005, and 006.",
+    "bio": [
+      "Theodoris Brillakis is Rap Sta Bam’s second camera operator and a member of the series’ visual production crew.",
+      "He contributes to episodes 004, 005, and 006, bringing a second perspective behind the camera, ideas, and support to the sessions.",
+      "He also publishes original writing on his personal blog, Chamenes Sychnotites (Lost Frequencies)."
+    ],
+    "instagramUrl": "https://www.instagram.com/theodore_brillakis/",
+    "socialLinks": [
+      {
+        "platform": "website",
+        "label": "Blog",
+        "url": "https://kapoiosapotouspollous.blogspot.com/"
+      }
+    ],
+    "featured": true
   }
 ]

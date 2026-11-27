@@ -421,6 +421,18 @@
         "name": "Phone Memo",
         "url": "https://open.spotify.com/artist/2KroWFsi3xsAX5snSQyXqc",
         "artistSlug": "phone-memo"
+      },
+      {
+        "role": "Δεύτερη κάμερα",
+        "name": "Θοδωρής Μπριλλάκης",
+        "url": "https://www.instagram.com/theodore_brillakis/",
+        "artistSlug": "theodoris-brillakis",
+        "links": [
+          {
+            "label": "Blog",
+            "url": "https://kapoiosapotouspollous.blogspot.com/"
+          }
+        ]
       }
     ],
     "featured": true,
@@ -633,8 +645,15 @@
       {
         "name": "Θοδωρής Μπριλλάκης",
         "url": "https://www.instagram.com/theodore_brillakis/",
-        "role": "Κάμερα / Ιδέες / Στήριξη",
-        "note": "Για τη βοήθεια πίσω από τις κάμερες, τις ιδέες και την εμπειρία του."
+        "role": "Δεύτερη κάμερα / Ιδέες / Στήριξη",
+        "note": "Για τη βοήθεια πίσω από τις κάμερες, τις ιδέες και την εμπειρία του.",
+        "artistSlug": "theodoris-brillakis",
+        "links": [
+          {
+            "label": "Blog",
+            "url": "https://kapoiosapotouspollous.blogspot.com/"
+          }
+        ]
       },
       {
         "name": "Redemption Studio / Δημήτρης Τσεκέρης",
