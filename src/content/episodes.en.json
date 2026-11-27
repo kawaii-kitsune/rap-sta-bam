@@ -55,7 +55,7 @@
     ],
     "gear": [
       "Logic Pro",
-      "Akai MPC Key37",
+      "AKAI MPC KEY37 Gen1",
       "Shure Beta 58A",
       "ESI Neva Duo",
       "Sennheiser HD-200 Pro"
@@ -191,7 +191,7 @@
     ],
     "gear": [
       "Logic Pro",
-      "Akai MPC Key37",
+      "AKAI MPC KEY37 Gen1",
       "Shure Beta 58A",
       "ESI Neva Duo",
       "Sennheiser HD-200 Pro"
@@ -318,7 +318,7 @@
     ],
     "gear": [
       "Logic Pro",
-      "Akai MPC Key37",
+      "AKAI MPC KEY37 Gen1",
       "Shure Beta 58A",
       "ESI Neva Duo",
       "Sennheiser HD-200 Pro"
@@ -409,7 +409,7 @@
     "spotifyUrl": "https://open.spotify.com/artist/53RnaV5x1uExID2YGAE9v4",
     "gear": [
       "Logic Pro",
-      "Akai MPC Key37",
+      "AKAI MPC Sample",
       "Shure Beta 58A",
       "ESI Neva Duo",
       "Sennheiser HD-200 Pro"
@@ -526,7 +526,7 @@
     ],
     "teaserPoster": "/assets/episodes/005-mr-phat/still-08.jpg",
     "gear": [
-      "Akai MPC"
+      "AKAI MPC Sample"
     ],
     "featured": true,
     "title": "Rap Sta Bam #005 — MR PHAT",
@@ -603,7 +603,7 @@
       },
       {
         "label": "Beat",
-        "value": "Sample / MPC / 95 BPM",
+        "value": "AKAI MPC Sample / 95 BPM",
         "note": "The starting point for the beat, including the changes and mistakes along the way."
       }
     ],
