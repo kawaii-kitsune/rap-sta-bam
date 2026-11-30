@@ -713,10 +713,10 @@
     "number": 6,
     "title": "Ραπ Στα Μπαμ #006 — BHS",
     "artistSlug": "bhs",
-    "artistName": "BHS / Black Holw Studio",
+    "artistName": "BHS / Black Hole Studio",
     "excerpt": "Το BHS crew έρχεται στο έκτο Ραπ Στα Μπαμ session. Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA.",
     "description": [
-      "Στο έκτο επεισόδιο του Ραπ Στα Μπαμ, στο session έρχεται το BHS (Black Holw Studio).",
+      "Στο έκτο επεισόδιο του Ραπ Στα Μπαμ, στο session έρχεται το BHS (Black Hole Studio).",
       "Μαζί μας είναι οι Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA.",
       "Η πρεμιέρα είναι προγραμματισμένη για τις 15 Δεκεμβρίου 2026."
     ],
@@ -726,7 +726,7 @@
     "credits": [
       {
         "role": "BHS crew",
-        "name": "Black Holw Studio",
+        "name": "Black Hole Studio",
         "artistSlug": "bhs",
         "note": "Μέλη: Marks, Binis, Weak Lung, MTN, Vanausos, NOMALFA."
       },
@@ -773,7 +773,7 @@
     "sessionFacts": [
       {
         "label": "Καλεσμένοι",
-        "value": "BHS / Black Holw Studio",
+        "value": "BHS / Black Hole Studio",
         "note": "Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA."
       },
       {

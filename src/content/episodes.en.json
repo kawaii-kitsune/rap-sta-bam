@@ -716,10 +716,10 @@
     "number": 6,
     "title": "Rap Sta Bam #006 — BHS",
     "artistSlug": "bhs",
-    "artistName": "BHS / Black Holw Studio",
+    "artistName": "BHS / Black Hole Studio",
     "excerpt": "The BHS crew joins the sixth Rap Sta Bam session: Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA.",
     "description": [
-      "For the sixth Rap Sta Bam episode, the BHS (Black Holw Studio) crew joins the session.",
+      "For the sixth Rap Sta Bam episode, the BHS (Black Hole Studio) crew joins the session.",
       "Joining us are Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA.",
       "The premiere is scheduled for December 15, 2026."
     ],
@@ -729,7 +729,7 @@
     "credits": [
       {
         "role": "BHS crew",
-        "name": "Black Holw Studio",
+        "name": "Black Hole Studio",
         "artistSlug": "bhs",
         "note": "Members: Marks, Binis, Weak Lung, MTN, Vanausos, NOMALFA."
       },
@@ -776,7 +776,7 @@
     "sessionFacts": [
       {
         "label": "Guests",
-        "value": "BHS / Black Holw Studio",
+        "value": "BHS / Black Hole Studio",
         "note": "Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA."
       },
       {

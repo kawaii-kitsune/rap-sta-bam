@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" role="img" aria-labelledby="title desc">
-  <title id="title">BHS — Black Holw Studio</title>
-  <desc id="desc">A bold black and red crew mark for Black Holw Studio.</desc>
+  <title id="title">BHS — Black Hole Studio</title>
+  <desc id="desc">A bold black and red crew mark for Black Hole Studio.</desc>
   <defs>
     <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="2" r=".7" fill="#f2eee8" opacity=".18"/>
@@ -13,6 +13,6 @@
   <path d="M92 102h776v996H92z" fill="url(#grain)" opacity=".8"/>
   <text x="480" y="560" fill="#f4f1ec" font-family="Impact, 'Arial Narrow', sans-serif" font-size="340" font-weight="900" text-anchor="middle" letter-spacing="-14">BHS</text>
   <path d="M172 632h616" stroke="#ed2939" stroke-width="12"/>
-  <text x="480" y="716" fill="#f4f1ec" font-family="'Arial Narrow', Arial, sans-serif" font-size="54" font-weight="700" text-anchor="middle" letter-spacing="8">BLACK HOLW STUDIO</text>
+  <text x="480" y="716" fill="#f4f1ec" font-family="'Arial Narrow', Arial, sans-serif" font-size="54" font-weight="700" text-anchor="middle" letter-spacing="8">BLACK HOLE STUDIO</text>
   <text x="480" y="1050" fill="#9b9995" font-family="monospace" font-size="25" text-anchor="middle" letter-spacing="5">HERAKLION / CRETE</text>
 </svg>
