@@ -710,5 +710,80 @@
       }
     ],
     "podcastUrl": "https://open.spotify.com/episode/7hjMrjZ1cuizHQvkjN1s6h"
+  },
+  {
+    "slug": "006-bhs",
+    "number": 6,
+    "title": "Rap Sta Bam #006 — BHS",
+    "artistSlug": "bhs",
+    "artistName": "BHS / Black Holw Studio",
+    "excerpt": "The BHS crew joins the sixth Rap Sta Bam session: Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA.",
+    "description": [
+      "For the sixth Rap Sta Bam episode, the BHS (Black Holw Studio) crew joins the session.",
+      "Joining us are Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA.",
+      "The premiere is scheduled for December 15, 2026."
+    ],
+    "publishedAt": "2026-12-15",
+    "thumbnail": "/assets/episodes/006-bhs-poster.svg",
+    "status": "upcoming",
+    "credits": [
+      {
+        "role": "BHS crew",
+        "name": "Black Holw Studio",
+        "artistSlug": "bhs",
+        "note": "Members: Marks, Binis, Weak Lung, MTN, Vanausos, NOMALFA."
+      },
+      {
+        "role": "BHS crew member",
+        "name": "Marks"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "Binis"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "Weak Lung"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "MTN",
+        "artistSlug": "mtn"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "Vanausos"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "NOMALFA",
+        "artistSlug": "nomalfa",
+        "note": "Fancy BHS crew member · Beer killer"
+      },
+      {
+        "role": "Second camera",
+        "name": "Theodoris Brillakis",
+        "url": "https://www.instagram.com/theodore_brillakis/",
+        "artistSlug": "theodoris-brillakis",
+        "links": [
+          {
+            "label": "Blog",
+            "url": "https://kapoiosapotouspollous.blogspot.com/"
+          }
+        ]
+      }
+    ],
+    "sessionFacts": [
+      {
+        "label": "Guests",
+        "value": "BHS / Black Holw Studio",
+        "note": "Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA."
+      },
+      {
+        "label": "Premiere",
+        "value": "December 15, 2026",
+        "note": "The sixth Rap Sta Bam session."
+      }
+    ]
   }
 ]

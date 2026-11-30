@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Rap Sta Bam #006 — BHS</title>
+  <desc id="desc">BHS, Black Holw Studio, joins Rap Sta Bam for the December session.</desc>
+  <defs>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".8" fill="#f2eee8" opacity=".18"/>
+      <circle cx="7" cy="8" r=".7" fill="#f2eee8" opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#111111"/>
+  <path d="M0 0h1600v16H0zM0 884h1600v16H0z" fill="#ed2939"/>
+  <path d="M52 54h1496v792H52z" fill="none" stroke="#ed2939" stroke-width="3"/>
+  <path d="M80 80h1440v740H80z" fill="url(#grain)" opacity=".8"/>
+  <text x="800" y="528" fill="#f4f1ec" font-family="Impact, 'Arial Narrow', sans-serif" font-size="340" font-weight="900" text-anchor="middle" letter-spacing="-8">BHS</text>
+  <path d="M480 610h640" stroke="#ed2939" stroke-width="10"/>
+  <text x="800" y="694" fill="#f4f1ec" font-family="'Arial Narrow', Arial, sans-serif" font-size="50" font-weight="700" text-anchor="middle" letter-spacing="7">BLACK HOLW STUDIO</text>
+  <text x="800" y="778" fill="#aaa7a1" font-family="monospace" font-size="24" text-anchor="middle" letter-spacing="4">RAP STA BAM / SESSION 006 / DEC 15</text>
+</svg>

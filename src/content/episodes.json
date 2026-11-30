@@ -707,5 +707,80 @@
       }
     ],
     "podcastUrl": "https://open.spotify.com/episode/7hjMrjZ1cuizHQvkjN1s6h"
+  },
+  {
+    "slug": "006-bhs",
+    "number": 6,
+    "title": "Ραπ Στα Μπαμ #006 — BHS",
+    "artistSlug": "bhs",
+    "artistName": "BHS / Black Holw Studio",
+    "excerpt": "Το BHS crew έρχεται στο έκτο Ραπ Στα Μπαμ session. Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA.",
+    "description": [
+      "Στο έκτο επεισόδιο του Ραπ Στα Μπαμ, στο session έρχεται το BHS (Black Holw Studio).",
+      "Μαζί μας είναι οι Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA.",
+      "Η πρεμιέρα είναι προγραμματισμένη για τις 15 Δεκεμβρίου 2026."
+    ],
+    "publishedAt": "2026-12-15",
+    "thumbnail": "/assets/episodes/006-bhs-poster.svg",
+    "status": "upcoming",
+    "credits": [
+      {
+        "role": "BHS crew",
+        "name": "Black Holw Studio",
+        "artistSlug": "bhs",
+        "note": "Μέλη: Marks, Binis, Weak Lung, MTN, Vanausos, NOMALFA."
+      },
+      {
+        "role": "BHS crew member",
+        "name": "Marks"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "Binis"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "Weak Lung"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "MTN",
+        "artistSlug": "mtn"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "Vanausos"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "NOMALFA",
+        "artistSlug": "nomalfa",
+        "note": "Fancy BHS crew member · Beer killer"
+      },
+      {
+        "role": "Second camera",
+        "name": "Θοδωρής Μπριλλάκης",
+        "url": "https://www.instagram.com/theodore_brillakis/",
+        "artistSlug": "theodoris-brillakis",
+        "links": [
+          {
+            "label": "Blog",
+            "url": "https://kapoiosapotouspollous.blogspot.com/"
+          }
+        ]
+      }
+    ],
+    "sessionFacts": [
+      {
+        "label": "Καλεσμένοι",
+        "value": "BHS / Black Holw Studio",
+        "note": "Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA."
+      },
+      {
+        "label": "Πρεμιέρα",
+        "value": "15/12/2026",
+        "note": "Έκτο session του Ραπ Στα Μπαμ."
+      }
+    ]
   }
 ]

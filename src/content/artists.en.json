@@ -163,5 +163,42 @@
       }
     ],
     "featured": true
+  },
+  {
+    "slug": "bhs",
+    "name": "BHS / Black Holw Studio",
+    "kind": "guest",
+    "image": "/assets/artists/bhs.svg",
+    "location": "Heraklion, Crete",
+    "shortBio": "The Black Holw Studio hip-hop collective, featured on the sixth Rap Sta Bam session.",
+    "bio": [
+      "Black Holw Studio (BHS) is a hip-hop collective whose members are Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA.",
+      "The crew joins the sixth Rap Sta Bam session, with the creative process at its center."
+    ]
+  },
+  {
+    "slug": "nomalfa",
+    "name": "NOMALFA",
+    "kind": "guest",
+    "image": "/assets/artists/nomalfa.jpg",
+    "location": "Chania / Heraklion, Crete",
+    "shortBio": "Artist and rapper from Chania, based in Heraklion, and a member of the BHS crew.",
+    "bio": [
+      "NOMALFA is an artist and rapper from Chania, based in Heraklion.",
+      "He joins the sixth Rap Sta Bam session as a member of the BHS crew.",
+      "Role: Fancy BHS crew member. Special trait: Beer killer."
+    ]
+  },
+  {
+    "slug": "mtn",
+    "name": "MTN",
+    "kind": "guest",
+    "image": "/assets/artists/mtn.jpg",
+    "shortBio": "A BHS member since 2025, primarily responsible for mixing and active in the creative process.",
+    "bio": [
+      "MTN has been involved in hip-hop culture since 2013. He started with breakdancing and then took up scratching.",
+      "In 2021, he began focusing more seriously on lyrics. Alongside writing, he works in music production, audio recording, and mixing.",
+      "He joined BHS in summer 2025, with mixing as his primary role. Like the other members, he also helps guide the creative process."
+    ]
   }
 ]
