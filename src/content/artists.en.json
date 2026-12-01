@@ -252,5 +252,17 @@
       "Vanausos is a member of BHS (Black Hole Studio).",
       "He joins the sixth Rap Sta Bam session with the BHS crew."
     ]
+  },
+  {
+    "slug": "weak-lung",
+    "name": "Weak Lung",
+    "kind": "guest",
+    "image": "/assets/artists/weak-lung.jpg",
+    "instagramUrl": "https://www.instagram.com/weaklung_bhs/",
+    "shortBio": "A member of the BHS crew, featured on the sixth Rap Sta Bam session.",
+    "bio": [
+      "Weak Lung is a member of BHS (Black Hole Studio).",
+      "He joins the sixth Rap Sta Bam session with the BHS crew."
+    ]
   }
 ]

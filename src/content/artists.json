@@ -252,5 +252,17 @@
       "Ο Vanausos είναι μέλος του BHS (Black Hole Studio).",
       "Συμμετέχει στο έκτο Ραπ Στα Μπαμ session μαζί με το BHS crew."
     ]
+  },
+  {
+    "slug": "weak-lung",
+    "name": "Weak Lung",
+    "kind": "guest",
+    "image": "/assets/artists/weak-lung.jpg",
+    "instagramUrl": "https://www.instagram.com/weaklung_bhs/",
+    "shortBio": "Μέλος του BHS crew και καλεσμένος στο έκτο Ραπ Στα Μπαμ session.",
+    "bio": [
+      "Ο Weak Lung είναι μέλος του BHS (Black Hole Studio).",
+      "Συμμετέχει στο έκτο Ραπ Στα Μπαμ session μαζί με το BHS crew."
+    ]
   }
 ]
