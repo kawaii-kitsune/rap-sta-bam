@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rap Sta Bam//Episode Reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rap-sta-bam-006-bhs@rap-sta-bam.vercel.app
+DTSTAMP:20261201T120000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Rap Sta Bam #006 - BHS / Black Hole Studio
+DESCRIPTION:BHS crew on Rap Sta Bam. Premiere day: 15 December 2026.
+URL:https://rap-sta-bam.vercel.app/el/episodes/006-bhs
+END:VEVENT
+END:VCALENDAR

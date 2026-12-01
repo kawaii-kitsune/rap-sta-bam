@@ -25,7 +25,11 @@
       "captions": "/assets/captions/001-tzimos.en.json",
       "captionsLanguage": "en",
       "url": "https://anchor.fm/s/1112d06b0/podcast/play/122546221/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-22%2F428404966-44100-2-e810510c8dafc.mp3",
-      "durationSeconds": 1865.131
+      "durationSeconds": 1865.131,
+      "captionsLanguages": [
+        "el",
+        "en"
+      ]
     },
     "youtubeVideoId": "xlflxBU1k5E",
     "youtubeUrl": "https://www.youtube.com/watch?v=xlflxBU1k5E",
@@ -285,7 +289,11 @@
       "captions": "/assets/captions/002-nesom.en.json",
       "captionsLanguage": "en",
       "url": "https://anchor.fm/s/1112d06b0/podcast/play/124222172/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-14%2F429849872-44100-2-6f7461a1fe4cc.mp3",
-      "durationSeconds": 2213.248
+      "durationSeconds": 2213.248,
+      "captionsLanguages": [
+        "el",
+        "en"
+      ]
     },
     "teaserVideo": "/assets/promo/episode-002-trailer.mp4",
     "teaserPoster": "/assets/episodes/002-nesom/thumbnail.png",
@@ -371,7 +379,11 @@
       "captions": "/assets/captions/003-chozen.en.json",
       "captionsLanguage": "en",
       "url": "https://anchor.fm/s/1112d06b0/podcast/play/125579536/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-11%2F431692515-44100-2-f823495a8ccd9.mp3",
-      "durationSeconds": 1450.736
+      "durationSeconds": 1450.736,
+      "captionsLanguages": [
+        "el",
+        "en"
+      ]
     },
     "teaserPoster": "/assets/episodes/003-chozen/still-05.jpg",
     "bestMoments": [
@@ -484,7 +496,11 @@
       "durationSeconds": 2857.099,
       "captions": "/assets/captions/004-black-spirit.en.json",
       "captionsLanguage": "en",
-      "captionsReviewPending": true
+      "captionsReviewPending": true,
+      "captionsLanguages": [
+        "el",
+        "en"
+      ]
     },
     "teaserPoster": "/assets/episodes/004-black-spirit/still-05.jpg",
     "bestMoments": [
@@ -526,7 +542,11 @@
       "durationSeconds": 2127.412,
       "captions": "/assets/captions/005-mr-phat.en.json",
       "captionsLanguage": "en",
-      "captionsReviewPending": true
+      "captionsReviewPending": true,
+      "captionsLanguages": [
+        "el",
+        "en"
+      ]
     },
     "gallery": [
       "/assets/episodes/005-mr-phat/still-01.jpg",

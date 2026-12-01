@@ -88,6 +88,12 @@ export function PromoTeaser({
                   </time>
                 </p>
                 <CountdownTimer targetDate={episode.publishedAt} locale={locale} />
+                {episode.slug === "006-bhs" ? (
+                  <a href="/assets/calendar/rap-sta-bam-006-bhs.ics" download className="rsb-button-secondary mt-4">
+                    <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                    {isEn ? "Add premiere to calendar" : "Προσθήκη πρεμιέρας στο ημερολόγιο"}
+                  </a>
+                ) : null}
               </>
             ) : null}
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--muted)]">

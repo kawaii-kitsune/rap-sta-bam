@@ -27,6 +27,7 @@ export type Episode = {
     mimeType?: string;
     captions?: string;
     captionsLanguage?: "el" | "en";
+    captionsLanguages?: ("el" | "en")[];
     captionsReviewPending?: boolean;
     previewUnlock?: boolean;
   };

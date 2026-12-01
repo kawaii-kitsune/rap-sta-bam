@@ -21,6 +21,7 @@ import { VideoEmbed } from "@/components/VideoEmbed";
 import { JsonLd } from "@/components/JsonLd";
 import { defaultLocale, locales } from "@/config/i18n";
 import { siteConfig } from "@/config/site";
+import { CountdownTimer } from "@/components/CountdownTimer";
 import {
   formatDate,
   getAdjacentEpisodes,
@@ -90,6 +91,17 @@ export default async function EpisodePage({ params }: Props) {
   const live = isEpisodeLive(episode);
   const adjacent = getAdjacentEpisodes(episode.slug, locale);
   const audioHref = `/episodes/${episode.slug}/audio`;
+  const watchUrl = episode.youtubeUrl && isValidHttpUrl(episode.youtubeUrl)
+    ? episode.youtubeUrl
+    : episode.youtubeVideoId
+      ? `https://www.youtube.com/watch?v=${episode.youtubeVideoId}`
+      : undefined;
+  const podcastUrl = episode.podcastUrl && isValidHttpUrl(episode.podcastUrl)
+    ? episode.podcastUrl
+    : undefined;
+  const trackUrl = episode.trackUrl && isValidHttpUrl(episode.trackUrl)
+    ? episode.trackUrl
+    : undefined;
 
   const socialLinks = getEpisodeLinks(episode, locale);
 
@@ -167,18 +179,60 @@ export default async function EpisodePage({ params }: Props) {
                   ? `Premiere: ${formatDate(episode.publishedAt, locale)}`
                   : `Πρεμιέρα ${formatDate(episode.publishedAt, locale)}`}
             </p>
+            {!live ? <CountdownTimer targetDate={episode.publishedAt} locale={locale} /> : null}
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#session-video" className="rsb-button">
-                <PlaySquare className="h-4 w-4" aria-hidden="true" />
-                {live ? (isEn ? "Watch Session" : "Δες το session") : (isEn ? "Watch Preview" : "Δες το preview")}
-              </a>
-              {live && episode.audio && isReleased(episode.audio.availableAt) ? (
+              {live && watchUrl ? (
+                <a href={watchUrl} target="_blank" rel="noreferrer" className="rsb-button">
+                  <PlaySquare className="h-4 w-4" aria-hidden="true" />
+                  {isEn ? "Watch full episode" : "Δες ολόκληρο το επεισόδιο"}
+                </a>
+              ) : (
+                <a href="#session-video" className="rsb-button">
+                  <PlaySquare className="h-4 w-4" aria-hidden="true" />
+                  {isEn ? "View premiere details" : "Δες τις λεπτομέρειες πρεμιέρας"}
+                </a>
+              )}
+              {live && podcastUrl ? (
+                <a href={podcastUrl} target="_blank" rel="noreferrer" className="rsb-button-secondary">
+                  <Headphones className="h-4 w-4" aria-hidden="true" />
+                  {isEn ? "Full podcast episode" : "Ολόκληρο podcast"}
+                </a>
+              ) : live && episode.audio && isReleased(episode.audio.availableAt) ? (
                 <Link href={`/${locale}/episodes/${episode.slug}/listen`} className="rsb-button-secondary">
                   <Headphones className="h-4 w-4" aria-hidden="true" />
-                  {isEn ? "Listen to Audio" : "Άκου το επεισόδιο"}
+                  {isEn ? "Listen to full episode" : "Άκου ολόκληρο το επεισόδιο"}
                 </Link>
               ) : null}
+              {live && trackUrl ? (
+                <a href={trackUrl} target="_blank" rel="noreferrer" className="rsb-button-secondary">
+                  {isEn ? "Finished track" : "Τελικό κομμάτι"}
+                </a>
+              ) : null}
+              {live && artist?.spotifyUrl && isValidHttpUrl(artist.spotifyUrl) ? (
+                <a href={artist.spotifyUrl} target="_blank" rel="noreferrer" className="rsb-button-secondary">
+                  {isEn ? `${episode.artistName} · Artist profile` : `${episode.artistName} · Προφίλ artist`}
+                </a>
+              ) : null}
+              {!live && episode.slug === "006-bhs" ? (
+                <a href="/assets/calendar/rap-sta-bam-006-bhs.ics" download className="rsb-button-secondary">
+                  <CalendarClock className="h-4 w-4" aria-hidden="true" />
+                  {isEn ? "Add premiere to calendar" : "Προσθήκη πρεμιέρας στο ημερολόγιο"}
+                </a>
+              ) : null}
             </div>
+            {live && episode.audio && isReleased(episode.audio.availableAt) && (episode.audio.captionsLanguages?.length ?? 0) > 0 ? (
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                <span className="inline-flex items-center gap-1.5 text-[var(--dim)]">
+                  <Captions className="h-4 w-4" aria-hidden="true" />
+                  {isEn ? "Captions" : "Υπότιτλοι"}:
+                </span>
+                {episode.audio.captionsLanguages?.map((language) => (
+                  <Link key={language} href={`/${language}/episodes/${episode.slug}/listen`} className="text-link rounded border border-[var(--line)] px-2 py-1 text-xs">
+                    {language === "el" ? (isEn ? "Greek" : "Ελληνικά") : "English"}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
           </div>
         </header>
 
