@@ -157,6 +157,7 @@
   .archive-episode:hover h2, .person-archive-row:hover h3 { color: var(--accent); }
   .person-archive-row { display: grid; grid-template-columns: 88px 120px minmax(0, 1fr) 24px; align-items: center; gap: 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
   .person-archive-row:last-child { border-bottom: 0; }
+  .person-archive-row-large { grid-template-columns: 160px 120px minmax(0, 1fr) 24px; gap: 1.75rem; }
   .person-archive-image { overflow: hidden; border-radius: var(--radius); }
   .profile-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
   .profile-image { position: relative; width: 100%; max-width: 420px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-lg); background: var(--panel); }
@@ -269,6 +270,7 @@
   .contact-layout, .profile-layout { grid-template-columns: minmax(0, 1fr); }
   .profile-image { max-width: 320px; aspect-ratio: 1; }
   .person-archive-row { grid-template-columns: 72px minmax(0, 1fr) 20px; gap: 0.25rem 1rem; }
+  .person-archive-row-large { grid-template-columns: 104px minmax(0, 1fr) 20px; gap: 0.25rem 1rem; }
   .person-archive-image { grid-row: span 2; }
   .person-archive-row > div:nth-child(2) { grid-column: 2; }
   .person-archive-row > div:nth-child(3) { grid-column: 2; }

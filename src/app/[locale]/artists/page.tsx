@@ -31,20 +31,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function PersonRow({
   person,
   label,
-  locale
+  locale,
+  large = false
 }: {
   person: Artist;
   label: string;
   locale: string;
+  large?: boolean;
 }) {
   return (
-    <Link href={`/${locale}/artists/${person.slug}`} className="person-archive-row">
+    <Link href={`/${locale}/artists/${person.slug}`} className={`person-archive-row${large ? " person-archive-row-large" : ""}`}>
       <div className="person-archive-image relative aspect-square overflow-hidden bg-black">
         <Image
           src={person.image}
           alt={person.name}
           fill
-          sizes="(min-width: 768px) 88px, 72px"
+          sizes={large ? "(min-width: 1024px) 160px, (min-width: 768px) 132px, 104px" : "(min-width: 768px) 88px, 72px"}
           className="object-cover"
         />
       </div>
@@ -166,6 +168,7 @@ export default async function ArtistsPage({ params }: Props) {
               person={person}
               label={isEn ? "Guest" : "Καλεσμένος"}
               locale={locale}
+              large
             />
           ))}
         </div>
