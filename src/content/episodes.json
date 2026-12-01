@@ -728,7 +728,13 @@
         "role": "BHS crew",
         "name": "Black Hole Studio",
         "artistSlug": "bhs",
-        "note": "Μέλη: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, VANAUSOS."
+        "note": "Μέλη: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, VANAUSOS.",
+        "links": [
+          {
+            "label": "B.H.S. Official Playlist",
+            "url": "https://open.spotify.com/playlist/1DME4ngGTp7O2vv6Y03ChD"
+          }
+        ]
       },
       {
         "role": "BHS crew member",

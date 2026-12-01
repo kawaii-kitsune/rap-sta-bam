@@ -211,6 +211,11 @@
         "platform": "instagram",
         "label": "VANAUSOS",
         "url": "https://www.instagram.com/vanausos/"
+      },
+      {
+        "platform": "spotify",
+        "label": "B.H.S. Official Playlist",
+        "url": "https://open.spotify.com/playlist/1DME4ngGTp7O2vv6Y03ChD"
       }
     ]
   },
