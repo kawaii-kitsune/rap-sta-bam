@@ -240,5 +240,17 @@
       "He joined BHS in summer 2025, with mixing as his primary role. Like the other members, he also helps guide the creative process."
     ],
     "instagramUrl": "https://www.instagram.com/b_giannakos/"
+  },
+  {
+    "slug": "vanausos",
+    "name": "Vanausos",
+    "kind": "guest",
+    "image": "/assets/artists/vanausos.jpg",
+    "instagramUrl": "https://www.instagram.com/vanausos/",
+    "shortBio": "A member of the BHS crew, featured on the sixth Rap Sta Bam session.",
+    "bio": [
+      "Vanausos is a member of BHS (Black Hole Studio).",
+      "He joins the sixth Rap Sta Bam session with the BHS crew."
+    ]
   }
 ]

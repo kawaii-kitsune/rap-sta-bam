@@ -240,5 +240,17 @@
       "Μπήκε στο BHS το καλοκαίρι του 2025, με βασικό ρόλο το mix. Όπως και τα υπόλοιπα μέλη, συμμετέχει στην καθοδήγηση της δημιουργικής διαδικασίας."
     ],
     "instagramUrl": "https://www.instagram.com/b_giannakos/"
+  },
+  {
+    "slug": "vanausos",
+    "name": "Vanausos",
+    "kind": "guest",
+    "image": "/assets/artists/vanausos.jpg",
+    "instagramUrl": "https://www.instagram.com/vanausos/",
+    "shortBio": "Μέλος του BHS crew και καλεσμένος στο έκτο Ραπ Στα Μπαμ session.",
+    "bio": [
+      "Ο Vanausos είναι μέλος του BHS (Black Hole Studio).",
+      "Συμμετέχει στο έκτο Ραπ Στα Μπαμ session μαζί με το BHS crew."
+    ]
   }
 ]
