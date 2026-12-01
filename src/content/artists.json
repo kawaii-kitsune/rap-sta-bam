@@ -269,5 +269,17 @@
       "Ο Weak Lung είναι μέλος του BHS (Black Hole Studio).",
       "Συμμετέχει στο έκτο Ραπ Στα Μπαμ session μαζί με το BHS crew."
     ]
+  },
+  {
+    "slug": "marks",
+    "name": "Marks",
+    "kind": "guest",
+    "image": "/assets/artists/marks.jpg",
+    "instagramUrl": "https://www.instagram.com/marks_71601/",
+    "shortBio": "Μέλος του BHS crew και καλεσμένος στο έκτο Ραπ Στα Μπαμ session.",
+    "bio": [
+      "Ο Marks είναι μέλος του BHS (Black Hole Studio).",
+      "Συμμετέχει στο έκτο Ραπ Στα Μπαμ session μαζί με το BHS crew."
+    ]
   }
 ]

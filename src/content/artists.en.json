@@ -269,5 +269,17 @@
       "Weak Lung is a member of BHS (Black Hole Studio).",
       "He joins the sixth Rap Sta Bam session with the BHS crew."
     ]
+  },
+  {
+    "slug": "marks",
+    "name": "Marks",
+    "kind": "guest",
+    "image": "/assets/artists/marks.jpg",
+    "instagramUrl": "https://www.instagram.com/marks_71601/",
+    "shortBio": "A member of the BHS crew, featured on the sixth Rap Sta Bam session.",
+    "bio": [
+      "Marks is a member of BHS (Black Hole Studio).",
+      "He joins the sixth Rap Sta Bam session with the BHS crew."
+    ]
   }
 ]
