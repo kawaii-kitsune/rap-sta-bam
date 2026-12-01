@@ -65,8 +65,26 @@ export default async function ArtistsPage({ params }: Props) {
   const { locale = defaultLocale } = await params;
   const isEn = locale === "en";
 
-  const guests = getGuestArtists(locale);
+  const allGuests = getGuestArtists(locale);
   const team = getTeamArtists(locale);
+  const bhsMemberSlugs: Record<string, string> = {
+    Marks: "marks",
+    "Weak Lung": "weak-lung",
+    MTN: "mtn",
+    NOMALFA: "nomalfa",
+    ADAM: "adam",
+    BINIS: "binis",
+    VANAUSOS: "vanausos"
+  };
+  const bhs = allGuests.find((person) => person.slug === "bhs");
+  const bhsMembers = bhs?.socialLinks
+    ?.filter((link) => link.platform === "instagram")
+    .map((link) => ({
+      ...link,
+      artist: allGuests.find((person) => person.slug === bhsMemberSlugs[link.label])
+    })) ?? [];
+  const bhsSlugs = new Set(["bhs", ...Object.values(bhsMemberSlugs)]);
+  const guests = allGuests.filter((person) => !bhsSlugs.has(person.slug));
 
   return (
     <Container className="page-shell">
@@ -83,6 +101,35 @@ export default async function ArtistsPage({ params }: Props) {
           }
         />
       </div>
+
+      {bhs ? (
+        <section className="mt-10 border border-[var(--line)] bg-[var(--panel)] p-5 sm:p-7" aria-labelledby="bhs-collective-title">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="bhs-collective-title" className="section-title">{isEn ? "BHS Collective" : "Κολεκτίβα BHS"}</h2>
+            <span className="meta-font text-xs text-[var(--dim)]">{bhsMembers.length} {isEn ? "members" : "μέλη"}</span>
+          </div>
+          <div className="border-y border-[var(--line)]">
+            <PersonRow person={bhs} label={isEn ? "Collective" : "Κολεκτίβα"} locale={locale} />
+          </div>
+          <h3 className="meta-font mt-6 text-xs uppercase tracking-[0.16em] text-[var(--dim)]">
+            {isEn ? "BHS members" : "Μέλη BHS"}
+          </h3>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {bhsMembers.map((member) => {
+              const className = "border border-[var(--line)] px-3 py-2 text-sm text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]";
+              return member.artist ? (
+                <Link key={member.label} href={`/${locale}/artists/${member.artist.slug}`} className={className}>
+                  {member.label} <span aria-hidden="true">↗</span>
+                </Link>
+              ) : (
+                <a key={member.label} href={member.url} target="_blank" rel="noreferrer" className={className}>
+                  {member.label} <span aria-hidden="true">↗</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <section className="mt-10">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
