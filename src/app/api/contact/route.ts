@@ -9,13 +9,35 @@ export async function POST(request: Request) {
   if (origin && origin !== new URL(request.url).origin) {
     return NextResponse.json({ ok: false }, { status: 403 });
   }
-  if (Number(request.headers.get("content-length")) > 32000) {
+  const maxBodyBytes = 32_000;
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > maxBodyBytes) {
     return NextResponse.json({ ok: false }, { status: 413 });
   }
 
   let input: unknown;
+  const reader = request.body?.getReader();
+  if (!reader) return NextResponse.json({ ok: false }, { status: 400 });
   try {
-    input = await request.json();
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBodyBytes) {
+        await reader.cancel();
+        return NextResponse.json({ ok: false }, { status: 413 });
+      }
+      chunks.push(value);
+    }
+    const body = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      body.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    input = JSON.parse(new TextDecoder().decode(body));
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }

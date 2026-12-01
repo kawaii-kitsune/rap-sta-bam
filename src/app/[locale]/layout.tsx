@@ -78,7 +78,7 @@ export default async function RootLayout({
         <Script
           id="project-json-ld"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <a href="#main-content" className="skip-link">
           {isEn ? "Skip to content" : "Μετάβαση στο περιεχόμενο"}
