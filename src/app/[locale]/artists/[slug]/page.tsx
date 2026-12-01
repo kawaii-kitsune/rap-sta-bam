@@ -129,6 +129,11 @@ export default async function ArtistPage({ params }: Props) {
             sizes="(min-width: 1024px) 40vw, 100vw"
             className="object-cover"
           />
+          {artist.slug === "bhs" ? (
+            <div className="absolute bottom-3 right-3 h-16 w-16 overflow-hidden border border-white/20 bg-black shadow-xl sm:h-20 sm:w-20">
+              <Image src="/assets/artists/bhs-logo.png" alt="BHS logo" fill sizes="80px" className="object-contain" />
+            </div>
+          ) : null}
         </div>
         <div>
           <p className="rsb-kicker">

@@ -49,6 +49,11 @@ function PersonRow({
           sizes={large ? "(min-width: 1024px) 160px, (min-width: 768px) 132px, 104px" : "(min-width: 768px) 88px, 72px"}
           className="object-cover"
         />
+        {person.slug === "bhs" ? (
+          <div className="absolute bottom-1 right-1 h-8 w-8 overflow-hidden border border-white/20 bg-black shadow-lg sm:h-9 sm:w-9">
+            <Image src="/assets/artists/bhs-logo.png" alt="BHS logo" fill sizes="36px" className="object-contain" />
+          </div>
+        ) : null}
       </div>
       <div>
         <p className="text-xs text-[var(--dim)]">{label}</p>
