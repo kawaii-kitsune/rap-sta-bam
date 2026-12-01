@@ -131,7 +131,7 @@ export default async function ArtistsPage({ params }: Props) {
                       {member.artist ? (
                         <Image
                           src={member.artist.image}
-                          alt={isEn ? `Portrait: ${member.label}` : `Πορτρέτο: ${member.label}`}
+                          alt={member.artist.slug === "binis" ? (isEn ? "BHS crew photo featuring BINIS" : "Φωτογραφία της ομάδας BHS με τον BINIS") : isEn ? `Portrait: ${member.label}` : `Πορτρέτο: ${member.label}`}
                           fill
                           sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
                           className="object-cover grayscale transition duration-300 group-hover:grayscale-0"

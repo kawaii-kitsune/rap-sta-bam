@@ -24,7 +24,7 @@ export function ArtistCard({ artist, locale = "el" }: { artist: Artist; locale?:
     <article className="artist-card">
       <Link href={`/${locale}/artists/${artist.slug}`} className="group block">
         <div className="artist-card-image">
-          <Image src={artist.image} alt={isEn ? `Portrait: ${artist.name}` : `Πορτρέτο: ${artist.name}`} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+          <Image src={artist.image} alt={artist.slug === "binis" ? (isEn ? "BHS crew photo featuring BINIS" : "Φωτογραφία της ομάδας BHS με τον BINIS") : isEn ? `Portrait: ${artist.name}` : `Πορτρέτο: ${artist.name}`} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
         </div>
         <div className="p-4">
           <p className="text-xs text-[var(--dim)]">{artist.location ?? (isEn ? "Artist" : "Καλλιτέχνης")}</p>

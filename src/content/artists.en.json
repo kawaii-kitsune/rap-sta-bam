@@ -281,5 +281,18 @@
       "Marks is a member of BHS (Black Hole Studio).",
       "He joins the sixth Rap Sta Bam session with the BHS crew."
     ]
+  },
+  {
+    "slug": "binis",
+    "name": "BINIS",
+    "kind": "guest",
+    "image": "/assets/artists/bhs-crew.jpg",
+    "instagramUrl": "https://www.instagram.com/o_mpinis/",
+    "shortBio": "A BHS member since mid-2023, aiming to inspire the crew as much as it inspires him.",
+    "bio": [
+      "BINIS has always loved music, not only rap. His opportunity came in mid-2023, when he joined the BHS team and began pursuing music seriously for the first time.",
+      "Over time, he broadened his musical knowledge and released his first tracks.",
+      "His goal in the crew is to inspire the team as much as it inspires him. He credits his team for everything he has achieved so far and will always be grateful to them."
+    ]
   }
 ]

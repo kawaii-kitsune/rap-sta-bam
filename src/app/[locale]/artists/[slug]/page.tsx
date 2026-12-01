@@ -123,7 +123,7 @@ export default async function ArtistPage({ params }: Props) {
         <div className="profile-image">
           <Image
             src={artist.image}
-            alt={isEn ? `Portrait: ${artist.name}` : `Πορτρέτο: ${artist.name}`}
+            alt={artist.slug === "binis" ? (isEn ? "BHS crew photo featuring BINIS" : "Φωτογραφία της ομάδας BHS με τον BINIS") : isEn ? `Portrait: ${artist.name}` : `Πορτρέτο: ${artist.name}`}
             fill
             priority
             sizes="(min-width: 1024px) 40vw, 100vw"
