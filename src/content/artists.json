@@ -168,12 +168,50 @@
     "slug": "bhs",
     "name": "BHS / Black Hole Studio",
     "kind": "guest",
-    "image": "/assets/artists/bhs.svg",
-    "location": "Ηράκλειο Κρήτης",
-    "shortBio": "Η hip hop κολεκτίβα Black Hole Studio, καλεσμένη στο έκτο Ραπ Στα Μπαμ session.",
+    "image": "/assets/artists/bhs-crew.jpg",
+    "location": "Νέα Αλικαρνασσός, Ηράκλειο",
+    "shortBio": "Hip hop κολεκτίβα με βάση τη Νέα Αλικαρνασσό Ηρακλείου. Est. 2021.",
     "bio": [
-      "Το Black Hole Studio (BHS) είναι μια hip hop κολεκτίβα με μέλη τους Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA.",
-      "Η ομάδα έρχεται στο έκτο Ραπ Στα Μπαμ session, με επίκεντρο τη συλλογική δημιουργική διαδικασία."
+      "Το BHS (Black Hole Studio) είναι hip hop κολεκτίβα με βάση τη Νέα Αλικαρνασσό, στο Ηράκλειο. Est. 2021.",
+      "Μέλη: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS και VANAUSOS. Ακολουθήστε το BHS και τα μέλη του στο Instagram."
+    ],
+    "instagramUrl": "https://www.instagram.com/bhs_71601/",
+    "socialLinks": [
+      {
+        "platform": "instagram",
+        "label": "Marks",
+        "url": "https://www.instagram.com/marks_71601/"
+      },
+      {
+        "platform": "instagram",
+        "label": "Weak Lung",
+        "url": "https://www.instagram.com/weaklung_bhs/"
+      },
+      {
+        "platform": "instagram",
+        "label": "MTN",
+        "url": "https://www.instagram.com/b_giannakos/"
+      },
+      {
+        "platform": "instagram",
+        "label": "NOMALFA",
+        "url": "https://www.instagram.com/nom.alfa/"
+      },
+      {
+        "platform": "instagram",
+        "label": "ADAM",
+        "url": "https://www.instagram.com/adamgia_/"
+      },
+      {
+        "platform": "instagram",
+        "label": "BINIS",
+        "url": "https://www.instagram.com/o_mpinis/"
+      },
+      {
+        "platform": "instagram",
+        "label": "VANAUSOS",
+        "url": "https://www.instagram.com/vanausos/"
+      }
     ]
   },
   {
@@ -187,7 +225,8 @@
       "Ο NOMALFA είναι artist και rapper από τα Χανιά, με βάση το Ηράκλειο.",
       "Συμμετέχει στο έκτο Ραπ Στα Μπαμ ως μέλος του BHS crew.",
       "Ρόλος: Fancy BHS crew member. Special trait: Beer killer."
-    ]
+    ],
+    "instagramUrl": "https://www.instagram.com/nom.alfa/"
   },
   {
     "slug": "mtn",
@@ -199,6 +238,7 @@
       "Ο MTN ασχολείται με την hip hop κουλτούρα από το 2013. Ξεκίνησε με breakdance και στη συνέχεια ασχολήθηκε με το scratching.",
       "Το 2021 άρχισε να ασχολείται πιο συστηματικά με τον στίχο. Παράλληλα, ασχολείται με την παραγωγή, την ηχοληψία και το mix.",
       "Μπήκε στο BHS το καλοκαίρι του 2025, με βασικό ρόλο το mix. Όπως και τα υπόλοιπα μέλη, συμμετέχει στην καθοδήγηση της δημιουργικής διαδικασίας."
-    ]
+    ],
+    "instagramUrl": "https://www.instagram.com/b_giannakos/"
   }
 ]

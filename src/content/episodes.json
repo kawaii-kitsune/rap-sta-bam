@@ -714,10 +714,10 @@
     "title": "Ραπ Στα Μπαμ #006 — BHS",
     "artistSlug": "bhs",
     "artistName": "BHS / Black Hole Studio",
-    "excerpt": "Το BHS crew έρχεται στο έκτο Ραπ Στα Μπαμ session. Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA.",
+    "excerpt": "Το BHS crew έρχεται στο έκτο Ραπ Στα Μπαμ session: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS και VANAUSOS.",
     "description": [
       "Στο έκτο επεισόδιο του Ραπ Στα Μπαμ, στο session έρχεται το BHS (Black Hole Studio).",
-      "Μαζί μας είναι οι Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA.",
+      "Μαζί μας είναι οι Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS και VANAUSOS.",
       "Η πρεμιέρα είναι προγραμματισμένη για τις 15 Δεκεμβρίου 2026."
     ],
     "publishedAt": "2026-12-15",
@@ -728,34 +728,45 @@
         "role": "BHS crew",
         "name": "Black Hole Studio",
         "artistSlug": "bhs",
-        "note": "Μέλη: Marks, Binis, Weak Lung, MTN, Vanausos, NOMALFA."
+        "note": "Μέλη: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, VANAUSOS."
       },
       {
         "role": "BHS crew member",
-        "name": "Marks"
+        "name": "Marks",
+        "url": "https://www.instagram.com/marks_71601/"
       },
       {
         "role": "BHS crew member",
-        "name": "Binis"
+        "name": "Binis",
+        "url": "https://www.instagram.com/o_mpinis/"
       },
       {
         "role": "BHS crew member",
-        "name": "Weak Lung"
+        "name": "Weak Lung",
+        "url": "https://www.instagram.com/weaklung_bhs/"
       },
       {
         "role": "BHS crew member",
         "name": "MTN",
-        "artistSlug": "mtn"
+        "artistSlug": "mtn",
+        "url": "https://www.instagram.com/b_giannakos/"
       },
       {
         "role": "BHS crew member",
-        "name": "Vanausos"
+        "name": "Vanausos",
+        "url": "https://www.instagram.com/vanausos/"
       },
       {
         "role": "BHS crew member",
         "name": "NOMALFA",
         "artistSlug": "nomalfa",
-        "note": "Fancy BHS crew member · Beer killer"
+        "note": "Fancy BHS crew member · Beer killer",
+        "url": "https://www.instagram.com/nom.alfa/"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "ADAM",
+        "url": "https://www.instagram.com/adamgia_/"
       },
       {
         "role": "Second camera",
@@ -774,7 +785,7 @@
       {
         "label": "Καλεσμένοι",
         "value": "BHS / Black Hole Studio",
-        "note": "Marks, Binis, Weak Lung, MTN, Vanausos και NOMALFA."
+        "note": "Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, VANAUSOS."
       },
       {
         "label": "Πρεμιέρα",

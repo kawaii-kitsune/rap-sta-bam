@@ -168,12 +168,50 @@
     "slug": "bhs",
     "name": "BHS / Black Hole Studio",
     "kind": "guest",
-    "image": "/assets/artists/bhs.svg",
-    "location": "Heraklion, Crete",
-    "shortBio": "The Black Hole Studio hip-hop collective, featured on the sixth Rap Sta Bam session.",
+    "image": "/assets/artists/bhs-crew.jpg",
+    "location": "Nea Alikarnassos, Heraklion",
+    "shortBio": "A hip-hop collective based in Nea Alikarnassos, Heraklion. Est. 2021.",
     "bio": [
-      "Black Hole Studio (BHS) is a hip-hop collective whose members are Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA.",
-      "The crew joins the sixth Rap Sta Bam session, with the creative process at its center."
+      "BHS (Black Hole Studio) is a hip-hop collective based in Nea Alikarnassos, Heraklion. Est. 2021.",
+      "Members: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, and VANAUSOS. Follow BHS and its members on Instagram."
+    ],
+    "instagramUrl": "https://www.instagram.com/bhs_71601/",
+    "socialLinks": [
+      {
+        "platform": "instagram",
+        "label": "Marks",
+        "url": "https://www.instagram.com/marks_71601/"
+      },
+      {
+        "platform": "instagram",
+        "label": "Weak Lung",
+        "url": "https://www.instagram.com/weaklung_bhs/"
+      },
+      {
+        "platform": "instagram",
+        "label": "MTN",
+        "url": "https://www.instagram.com/b_giannakos/"
+      },
+      {
+        "platform": "instagram",
+        "label": "NOMALFA",
+        "url": "https://www.instagram.com/nom.alfa/"
+      },
+      {
+        "platform": "instagram",
+        "label": "ADAM",
+        "url": "https://www.instagram.com/adamgia_/"
+      },
+      {
+        "platform": "instagram",
+        "label": "BINIS",
+        "url": "https://www.instagram.com/o_mpinis/"
+      },
+      {
+        "platform": "instagram",
+        "label": "VANAUSOS",
+        "url": "https://www.instagram.com/vanausos/"
+      }
     ]
   },
   {
@@ -187,7 +225,8 @@
       "NOMALFA is an artist and rapper from Chania, based in Heraklion.",
       "He joins the sixth Rap Sta Bam session as a member of the BHS crew.",
       "Role: Fancy BHS crew member. Special trait: Beer killer."
-    ]
+    ],
+    "instagramUrl": "https://www.instagram.com/nom.alfa/"
   },
   {
     "slug": "mtn",
@@ -199,6 +238,7 @@
       "MTN has been involved in hip-hop culture since 2013. He started with breakdancing and then took up scratching.",
       "In 2021, he began focusing more seriously on lyrics. Alongside writing, he works in music production, audio recording, and mixing.",
       "He joined BHS in summer 2025, with mixing as his primary role. Like the other members, he also helps guide the creative process."
-    ]
+    ],
+    "instagramUrl": "https://www.instagram.com/b_giannakos/"
   }
 ]

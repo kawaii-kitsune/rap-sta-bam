@@ -717,10 +717,10 @@
     "title": "Rap Sta Bam #006 — BHS",
     "artistSlug": "bhs",
     "artistName": "BHS / Black Hole Studio",
-    "excerpt": "The BHS crew joins the sixth Rap Sta Bam session: Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA.",
+    "excerpt": "The BHS crew joins the sixth Rap Sta Bam session: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, and VANAUSOS.",
     "description": [
       "For the sixth Rap Sta Bam episode, the BHS (Black Hole Studio) crew joins the session.",
-      "Joining us are Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA.",
+      "Joining us are Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, and VANAUSOS.",
       "The premiere is scheduled for December 15, 2026."
     ],
     "publishedAt": "2026-12-15",
@@ -731,34 +731,45 @@
         "role": "BHS crew",
         "name": "Black Hole Studio",
         "artistSlug": "bhs",
-        "note": "Members: Marks, Binis, Weak Lung, MTN, Vanausos, NOMALFA."
+        "note": "Members: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, VANAUSOS."
       },
       {
         "role": "BHS crew member",
-        "name": "Marks"
+        "name": "Marks",
+        "url": "https://www.instagram.com/marks_71601/"
       },
       {
         "role": "BHS crew member",
-        "name": "Binis"
+        "name": "Binis",
+        "url": "https://www.instagram.com/o_mpinis/"
       },
       {
         "role": "BHS crew member",
-        "name": "Weak Lung"
+        "name": "Weak Lung",
+        "url": "https://www.instagram.com/weaklung_bhs/"
       },
       {
         "role": "BHS crew member",
         "name": "MTN",
-        "artistSlug": "mtn"
+        "artistSlug": "mtn",
+        "url": "https://www.instagram.com/b_giannakos/"
       },
       {
         "role": "BHS crew member",
-        "name": "Vanausos"
+        "name": "Vanausos",
+        "url": "https://www.instagram.com/vanausos/"
       },
       {
         "role": "BHS crew member",
         "name": "NOMALFA",
         "artistSlug": "nomalfa",
-        "note": "Fancy BHS crew member · Beer killer"
+        "note": "Fancy BHS crew member · Beer killer",
+        "url": "https://www.instagram.com/nom.alfa/"
+      },
+      {
+        "role": "BHS crew member",
+        "name": "ADAM",
+        "url": "https://www.instagram.com/adamgia_/"
       },
       {
         "role": "Second camera",
@@ -777,7 +788,7 @@
       {
         "label": "Guests",
         "value": "BHS / Black Hole Studio",
-        "note": "Marks, Binis, Weak Lung, MTN, Vanausos, and NOMALFA."
+        "note": "Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, VANAUSOS."
       },
       {
         "label": "Premiere",
