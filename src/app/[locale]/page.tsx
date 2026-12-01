@@ -13,7 +13,7 @@ import { defaultLocale } from "@/config/i18n";
 import { releaseCadence, releaseSchedule, siteConfig } from "@/config/site";
 import {
   getAthensDateKey,
-  getFeaturedArtists,
+  getTeamArtists,
   getLatestEpisode,
   getVisibleEpisodes,
   isEpisodeLive,
@@ -32,7 +32,7 @@ export default async function HomePage({
   const isEn = locale === "en";
 
   const latestEpisode = getLatestEpisode(locale);
-  const featuredArtists = getFeaturedArtists(locale);
+  const productionTeam = getTeamArtists(locale);
   const nextRelease = releaseSchedule.find((item) => item.date >= getAthensDateKey());
   const visibleEpisodes = getVisibleEpisodes(locale);
   const upcomingEpisode = visibleEpisodes
@@ -90,20 +90,20 @@ export default async function HomePage({
         <Container>
           <div className="section-topline">
             <SectionHeading
-              eyebrow={isEn ? "IN FRONT & BEHIND THE LENS" : "ΜΠΡΟΣΤΑ ΚΑΙ ΠΙΣΩ ΑΠΟ ΤΗΝ ΚΑΜΕΡΑ"}
-              title={isEn ? "THE CREW" : "ΤΟ CREW"}
+              eyebrow={isEn ? "BEHIND EVERY SESSION" : "ΠΙΣΩ ΑΠΟ ΚΑΘΕ SESSION"}
+              title={isEn ? "THE PRODUCTION TEAM" : "Η ΟΜΑΔΑ ΠΑΡΑΓΩΓΗΣ"}
               copy={
                 isEn
-                  ? "The voices, the beats, the visuals. The people making it happen."
-                  : "Οι φωνές, τα beats, η εικόνα. Η παρέα που το κάνει να συμβαίνει."
+                  ? "The people shaping the sound, visuals, and sessions behind Rap Sta Bam."
+                  : "Οι άνθρωποι πίσω από τον ήχο, την εικόνα και τα sessions του Ραπ Στα Μπαμ."
               }
             />
             <Link href={`/${locale}/artists`} className="text-link">
-              {isEn ? "Meet the crew" : "Γνώρισε την παρέα"} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              {isEn ? "Meet the production team" : "Γνώρισε την ομάδα παραγωγής"} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
           <div className="people-grid">
-            {featuredArtists.map((artist, index) => (
+            {productionTeam.map((artist, index) => (
               <Link key={artist.slug} href={`/${locale}/artists/${artist.slug}`} className="person-tile">
                 <div className="person-tile-image">
                   <Image
@@ -119,13 +119,7 @@ export default async function HomePage({
                   <ArrowUpRight className="person-tile-arrow" aria-hidden="true" />
                 </div>
                 <p className="person-role">
-                  {artist.kind === "team"
-                    ? isEn
-                      ? "PRODUCTION"
-                      : "ΠΑΡΑΓΩΓΗ"
-                    : isEn
-                      ? "ON THE MIC"
-                      : "ΣΤΟ ΜΙΚΡΟΦΩΝΟ"}
+                  {isEn ? "PRODUCTION" : "ΠΑΡΑΓΩΓΗ"}
                 </p>
                 <h3 className="card-title">{artist.name.split(" / ")[0]}</h3>
                 <p className="person-bio">{artist.shortBio}</p>
