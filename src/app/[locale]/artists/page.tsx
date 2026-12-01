@@ -121,16 +121,38 @@ export default async function ArtistsPage({ params }: Props) {
             <h3 className="meta-font mt-6 text-xs uppercase tracking-[0.16em] text-[var(--dim)]">
               {isEn ? "BHS members" : "Μέλη BHS"}
             </h3>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {bhsMembers.map((member) => {
-                const className = "border border-[var(--line)] px-3 py-2 text-sm text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]";
+                const card = (
+                  <>
+                    <div className="person-tile-image relative mb-0 aspect-[4/5] border border-[var(--line-strong)]">
+                      {member.artist ? (
+                        <Image
+                          src={member.artist.image}
+                          alt={isEn ? `Portrait: ${member.label}` : `Πορτρέτο: ${member.label}`}
+                          fill
+                          sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
+                          className="object-cover grayscale transition duration-300 group-hover:grayscale-0"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center bg-[var(--panel-2)]">
+                          <span className="font-display text-5xl font-black text-[var(--dim)]">{member.label.slice(0, 2).toUpperCase()}</span>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+                      <ArrowUpRight className="person-tile-arrow" aria-hidden="true" />
+                      <span className="absolute bottom-3 left-3 right-10 font-display text-xl font-black uppercase leading-none text-white">{member.label}</span>
+                    </div>
+                  </>
+                );
+                const className = "group block min-w-0";
                 return member.artist ? (
                   <Link key={member.label} href={`/${locale}/artists/${member.artist.slug}`} className={className}>
-                    {member.label} <span aria-hidden="true">↗</span>
+                    {card}
                   </Link>
                 ) : (
                   <a key={member.label} href={member.url} target="_blank" rel="noreferrer" className={className}>
-                    {member.label} <span aria-hidden="true">↗</span>
+                    {card}
                   </a>
                 );
               })}
