@@ -30,6 +30,32 @@
   --rsb-inset: 1.25rem;
 }
 
+html.december-theme {
+  --accent: #d7b665;
+  --accent-ink: #862a32;
+  --accent-hover: #a2353b;
+  --accent-2: #3d7658;
+  --line: #423b32;
+  --line-strong: #756344;
+}
+
+html.december-theme body::before {
+  content: "";
+  position: fixed;
+  z-index: 41;
+  top: 0;
+  inset-inline: 0;
+  height: 8px;
+  pointer-events: none;
+  opacity: 0.88;
+  background:
+    radial-gradient(circle, #d8b665 0 2px, transparent 3px) 0 50% / 56px 8px repeat-x,
+    radial-gradient(circle, #a83b3b 0 2px, transparent 3px) 14px 50% / 56px 8px repeat-x,
+    radial-gradient(circle, #477858 0 2px, transparent 3px) 28px 50% / 56px 8px repeat-x,
+    radial-gradient(circle, #e0d6bd 0 2px, transparent 3px) 42px 50% / 56px 8px repeat-x;
+  filter: drop-shadow(0 1px 3px #d7b66566);
+}
+
 @layer base {
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; }

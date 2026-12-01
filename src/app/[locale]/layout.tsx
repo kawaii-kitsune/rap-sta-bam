@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { ConsentManager } from "@/components/ConsentManager";
+import { DecemberTheme } from "@/components/DecemberTheme";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { defaultLocale, locales } from "@/config/i18n";
@@ -73,6 +74,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="antialiased">
+        <DecemberTheme />
         <Script
           id="project-json-ld"
           type="application/ld+json"
