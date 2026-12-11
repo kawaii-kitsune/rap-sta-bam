@@ -41,7 +41,7 @@ export const releaseSchedule = [
   { date: "2026-09-15", label: "15/09", title: "Session #003 — Chozen" },
   { date: "2026-10-20", label: "20/10", title: "Session #004 — Black Spirit" },
   { date: "2026-11-17", label: "17/11", title: "Session #005 — MR PHAT" },
-  { date: "2026-12-15", label: "15/12", title: "Session #006 — BHS / Black Hole Studio" }
+  { date: "2026-12-18", label: "18/12", title: "Session #006 — BHS / Black Hole Studio" }
 ] as const;
 
 export const releaseCadence = "Ένα νέο session κάθε μήνα";
