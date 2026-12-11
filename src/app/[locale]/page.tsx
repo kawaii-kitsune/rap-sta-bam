@@ -35,6 +35,9 @@ export default async function HomePage({
   const productionTeam = getTeamArtists(locale);
   const nextRelease = releaseSchedule.find((item) => item.date >= getAthensDateKey());
   const visibleEpisodes = getVisibleEpisodes(locale);
+  const firstPublishedEpisode = visibleEpisodes
+    .filter(isEpisodeLive)
+    .sort((a, b) => a.number - b.number)[0] ?? latestEpisode;
   const upcomingEpisode = visibleEpisodes
     .filter((episode) => !isReleased(episode.publishedAt))
     .sort((a, b) => a.number - b.number)[0];
@@ -42,6 +45,43 @@ export default async function HomePage({
   return (
     <div className="home-page">
       <Hero episode={latestEpisode} isUpcoming={!isEpisodeLive(latestEpisode)} locale={locale} />
+
+      <section className="section-space !py-8" aria-labelledby="start-here-title">
+        <Container>
+          <div className="grid gap-5 border-y border-[var(--line)] py-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_auto] md:items-center">
+            <Link href={`/${locale}/episodes/${firstPublishedEpisode.slug}`} className="relative block aspect-video overflow-hidden border border-[var(--line-strong)] bg-[var(--panel)]">
+              <Image
+                src={firstPublishedEpisode.thumbnail}
+                alt={firstPublishedEpisode.artistName}
+                fill
+                sizes="(min-width: 768px) 25vw, 100vw"
+                className="object-cover transition-transform duration-300 hover:scale-[1.03]"
+              />
+            </Link>
+            <div>
+              <p className="rsb-kicker text-[var(--accent)]">{isEn ? "NEW HERE? / START HERE" : "ΠΡΩΤΗ ΦΟΡΑ ΕΔΩ; / ΞΕΚΙΝΑ ΑΠΟ ΕΔΩ"}</p>
+              <h2 id="start-here-title" className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+                {isEn ? "One artist. One beat. Built together." : "Ένας artist. Ένα beat. Χτισμένα μαζί."}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+                {isEn
+                  ? "We start with a conversation, build a beat, write and record, then leave the whole process in the episode. Start with our first session."
+                  : "Ξεκινάμε με κουβέντα, φτιάχνουμε beat, γράφουμε και ηχογραφούμε, κρατώντας όλη τη διαδρομή στο επεισόδιο. Ξεκίνα από το πρώτο session."}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 md:flex-col md:items-start">
+              <Link href={`/${locale}/episodes/${firstPublishedEpisode.slug}`} className="rsb-button">
+                {isEn ? `Start with #${String(firstPublishedEpisode.number).padStart(3, "0")}` : `Ξεκίνα με το #${String(firstPublishedEpisode.number).padStart(3, "0")}`}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href={`/${locale}/about`} className="text-link">
+                {isEn ? "How the sessions work" : "Πώς γίνονται τα sessions"}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
 
       <section id="sessions" className="home-archive section-space" aria-labelledby="sessions-title">
         <Container>

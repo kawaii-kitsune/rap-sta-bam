@@ -21,6 +21,7 @@ export function EpisodeFilter({
   const searchParams = useSearchParams();
   const urlSearch = searchParams?.get("search") ?? "";
   const [artist, setArtist] = useState("all");
+  const [gear, setGear] = useState("all");
   const [userQuery, setUserQuery] = useState<string | null>(null);
   const query = userQuery !== null ? userQuery : urlSearch;
   const isEn = locale === "en";
@@ -30,27 +31,34 @@ export function EpisodeFilter({
     () => Array.from(new Set(episodes.map((episode) => episode.artistName))),
     [episodes]
   );
+  const gearItems = useMemo(
+    () => Array.from(new Set(episodes.flatMap((episode) => episode.gear ?? []))).sort((a, b) => a.localeCompare(b)),
+    [episodes]
+  );
 
   const filtered = useMemo(() => {
     return episodes.filter((episode) => {
       const matchArtist = artist === "all" || episode.artistName === artist;
       if (!matchArtist) return false;
+      const matchGear = gear === "all" || episode.gear?.includes(gear);
+      if (!matchGear) return false;
 
       if (!query.trim()) return true;
       const q = query.toLowerCase().trim();
       const matchTitle = episode.title.toLowerCase().includes(q);
       const matchName = episode.artistName.toLowerCase().includes(q);
       const matchExcerpt = episode.excerpt.toLowerCase().includes(q);
-      const matchGear = episode.gear?.some((g) => g.toLowerCase().includes(q));
+      const matchGearSearch = episode.gear?.some((g) => g.toLowerCase().includes(q));
 
-      return matchTitle || matchName || matchExcerpt || matchGear;
+      return matchTitle || matchName || matchExcerpt || matchGearSearch;
     });
-  }, [episodes, artist, query]);
+  }, [episodes, artist, gear, query]);
 
-  const hasActiveFilters = artist !== "all" || query.trim().length > 0;
+  const hasActiveFilters = artist !== "all" || gear !== "all" || query.trim().length > 0;
 
   function resetFilters() {
     setArtist("all");
+    setGear("all");
     setUserQuery("");
   }
 
@@ -86,7 +94,7 @@ export function EpisodeFilter({
             </button>
           ) : null}
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:flex sm:items-end">
+        <div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-end">
           <div className="relative">
             <label htmlFor="search-filter" className="field-label text-xs text-[var(--dim)]">
               {dict.common.searchLabel}
@@ -121,6 +129,26 @@ export function EpisodeFilter({
               ))}
             </select>
           </div>
+          {gearItems.length ? (
+            <div>
+              <label htmlFor="gear-filter" className="field-label text-xs text-[var(--dim)]">
+                {isEn ? "Studio Gear" : "Εξοπλισμός"}
+              </label>
+              <select
+                id="gear-filter"
+                value={gear}
+                onChange={(event) => setGear(event.target.value)}
+                className="form-control sm:min-w-52"
+              >
+                <option value="all">{isEn ? "All Gear" : "Όλος ο εξοπλισμός"}</option>
+                {gearItems.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
         </div>
       </div>
       {filtered.length ? (
