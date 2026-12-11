@@ -36,7 +36,7 @@ export function Footer({ locale = "el" }: { locale?: string }) {
           <div>
             <p className="mb-3 text-sm font-semibold">{locale === "en" ? "Explore the project" : "Εξερεύνησε το project"}</p>
             <nav aria-label={locale === "en" ? "Footer navigation" : "Πλοήγηση footer"} className="grid grid-cols-2 gap-x-4 text-sm text-[var(--muted)]">
-              {[...items, participateItem].map((link) => <Link key={link.href} href={link.href} className="text-link">{link.label}</Link>)}
+              {[...items, participateItem, {href: `/${locale}/press`, label: locale === "en" ? "Press & Partnerships" : "Τύπος & Συνεργασίες"}].map((link) => <Link key={link.href} href={link.href} className="text-link">{link.label}</Link>)}
             </nav>
           </div>
           <div>
