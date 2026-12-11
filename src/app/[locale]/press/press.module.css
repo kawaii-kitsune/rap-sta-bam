@@ -1,0 +1,30 @@
+.page { padding-block: 1.35rem 4rem; }
+.hero { display:grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,5vw,4.5rem); padding-block:clamp(2rem,4vw,4rem); }
+.kicker {font:600 .8rem/1.5 var(--font-mono),monospace; letter-spacing:.075em; text-transform:uppercase; color:var(--accent); }
+.hero h1 { font:700 clamp(2.9rem,6.8vw,6.5rem)/.97 var(--font-display),sans-serif; letter-spacing:-.06em; margin:.6rem 0 1.2rem; max-width:9ch; }
+.tagline {font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:700;line-height:1.26;}
+.tagline span {display:block;color:var(--accent);}
+.intro {max-width:45ch;line-height:1.65;color:var(--muted);margin:1rem 0 1.5rem;}
+.actions {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;}
+.feature {display:block; position:relative; border:1px solid var(--line-strong); background:var(--panel); text-decoration:none;}
+.feature:hover { border-color:var(--accent); }
+.feature img {display:block; width:100%;height:auto;aspect-ratio:16/10;object-fit:cover; }
+.featureCaption {display:grid;gap:.3rem;padding:1rem;}
+.featureCaption strong {font-size:1.1rem;}
+.audience {border-block:1px solid var(--line); padding-block:1.4rem;}
+.audience dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:0;}
+.audience dl div {display:flex;flex-direction:column-reverse;gap:.2rem;}
+.audience dl div+div {border-inline-start:1px solid var(--line);padding-inline-start:clamp(.65rem,3vw,2rem);}
+.audience dd {margin:0;font:700 clamp(2.15rem,6vw,4.25rem)/1 var(--font-display),sans-serif;line-height:1;font-variant-numeric:tabular-nums;}
+.audience dt {font-size:clamp(.8rem,2vw,1rem);line-height:1.35;}
+.audience p {color:var(--muted);font-size:.875rem;line-height:1.5;margin:1.1rem 0 0;}
+.partners {padding-block:3rem;}
+.partners h2,.materials h2 {font:700 clamp(1.85rem,4vw,3rem)/1.07 var(--font-display),sans-serif;margin:0 0 1.3rem;}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;}
+.cards article {background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent-ink);padding:1.18rem; }
+.cards h3 {font-size:1.12rem;font-weight:700;margin:0 0 .45rem;}
+.cards p {color:var(--muted);line-height:1.6;margin:0;}
+.materials {background:var(--panel);border:1px solid var(--line-strong);padding:clamp(1rem,3vw,2.15rem);display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.materials h2 {margin:.3rem 0 .55rem;}
+.materials a:not([class]) {text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere;}
+@media (max-width:760px) {.hero,.cards{grid-template-columns:minmax(0,1fr);} .hero h1{max-width:11ch;} .partners{padding-block:2rem;}}
