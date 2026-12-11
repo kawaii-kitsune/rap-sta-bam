@@ -36,7 +36,7 @@ export default async function HomePage({
   const nextRelease = releaseSchedule.find((item) => item.date >= getAthensDateKey());
   const visibleEpisodes = getVisibleEpisodes(locale);
   const firstPublishedEpisode = visibleEpisodes
-    .filter(isEpisodeLive)
+    .filter((episode) => isEpisodeLive(episode))
     .sort((a, b) => a.number - b.number)[0] ?? latestEpisode;
   const upcomingEpisode = visibleEpisodes
     .filter((episode) => !isReleased(episode.publishedAt))
