@@ -21,6 +21,7 @@ import { VideoEmbed } from "@/components/VideoEmbed";
 import { JsonLd } from "@/components/JsonLd";
 import { defaultLocale, locales } from "@/config/i18n";
 import { siteConfig } from "@/config/site";
+import { spotifyReleases } from "@/content/products";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import {
   formatDate,
@@ -103,6 +104,7 @@ export default async function EpisodePage({ params }: Props) {
     ? episode.trackUrl
     : undefined;
 
+  const release = trackUrl ? spotifyReleases.find((item) => item.episodeNumber === episode.number) : undefined;
   const socialLinks = getEpisodeLinks(episode, locale);
 
   const breadcrumbJsonLd = {
@@ -205,7 +207,7 @@ export default async function EpisodePage({ params }: Props) {
               ) : null}
               {live && trackUrl ? (
                 <a href={trackUrl} target="_blank" rel="noreferrer" className="rsb-button-secondary">
-                  {isEn ? "Finished track" : "Τελικό κομμάτι"}
+                  {release ? `${isEn ? "Listen:" : "Άκου:"} ${release.title}` : isEn ? "Finished track" : "Τελικό κομμάτι"}
                 </a>
               ) : null}
               {live && artist?.spotifyUrl && isValidHttpUrl(artist.spotifyUrl) ? (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { getPublishedEpisodes } from "@/lib/content";
 import { ArrowUpRight, ExternalLink, Music2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/Container";
@@ -41,8 +42,11 @@ export default async function ProductsPage({ params }: Props) {
   const sessionReleases = spotifyReleases.filter((release) => release.episodeNumber);
   const catalogReleases = spotifyReleases.filter((release) => !release.episodeNumber);
 
-  function renderSpotifyRelease(release: SpotifyRelease) {
+  const episodeByNumber = new Map(getPublishedEpisodes(locale).map((episode) => [episode.number, episode]));
+
+  function renderSpotifyRelease(release: SpotifyRelease, showEpisodeLink = false) {
     const kind = isEn ? release.kind : release.kind === "Album" ? "Άλμπουμ" : release.kind === "Single" ? "Σινγκλ" : "EP";
+    const episode = showEpisodeLink && release.episodeNumber ? episodeByNumber.get(release.episodeNumber) : undefined;
     return (
       <ReleaseRow
         locale={locale}
@@ -53,6 +57,7 @@ export default async function ProductsPage({ params }: Props) {
         platform="Spotify"
         url={release.url}
         action={isEn ? "Listen" : "Ακρόαση"}
+        episodeHref={episode ? `/${locale}/episodes/${episode.slug}` : undefined}
       />
     );
   }
@@ -154,14 +159,14 @@ export default async function ProductsPage({ params }: Props) {
               copy={isEn ? "The Rap Sta Bam tracks with Tzimos, Nesom, CHOZEN, and Black Spirit, now on Spotify." : "Τα κομμάτια του Ραπ Στα Μπαμ με Τζίμο, Nesom, CHOZEN και Black Spirit, τώρα στο Spotify."}
             />
             <div className="border-t border-[var(--line)]">
-              {sessionReleases.map(renderSpotifyRelease)}
+              {sessionReleases.map((release) => renderSpotifyRelease(release, true))}
             </div>
           </section>
 
           <section id="catalog-spotify" className="mt-12">
             <SectionHeading title={isEn ? "Spotify Discography" : "Δισκογραφία στο Spotify"} />
             <div className="border-t border-[var(--line)]">
-              {catalogReleases.map(renderSpotifyRelease)}
+              {catalogReleases.map((release) => renderSpotifyRelease(release))}
             </div>
           </section>
 
@@ -171,7 +176,7 @@ export default async function ProductsPage({ params }: Props) {
               copy={isEn ? "More releases featuring Phone Memo, as listed on his Spotify profile." : "Περισσότερες κυκλοφορίες με συμμετοχή του Phone Memo, όπως εμφανίζονται στο προφίλ του στο Spotify."}
             />
             <div className="border-t border-[var(--line)]">
-              {spotifyCollaborations.map(renderSpotifyRelease)}
+              {spotifyCollaborations.map((release) => renderSpotifyRelease(release))}
             </div>
           </section>
 
