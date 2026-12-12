@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Disc3 } from "lucide-react";
 
 type ReleaseRowProps = {
@@ -10,9 +11,13 @@ type ReleaseRowProps = {
   url: string;
   action: string;
   locale?: string;
+  episodeHref?: string;
 };
 
-export function ReleaseRow({ title, image, subtitle, description, platform, url, action, locale = "el" }: ReleaseRowProps) {
+export function ReleaseRow({ title, image, subtitle, description, platform, url, action, locale = "el", episodeHref }: ReleaseRowProps) {
+  const watchLabel = locale === "en" ? "See how it was made" : "Δες πώς φτιάχτηκε";
+  const listen = <a href={url} target="_blank" rel="noreferrer" className="rsb-button-secondary" aria-label={`${action}: ${title} · ${platform}`}>{action}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>;
+
   return (
     <article className="catalog-row">
       <div className="catalog-cover">
@@ -24,7 +29,12 @@ export function ReleaseRow({ title, image, subtitle, description, platform, url,
         <p className="mt-1 text-xs leading-6 text-[var(--muted)]">{subtitle}</p>
         {description ? <p lang={locale} className="mt-2 text-sm leading-6 text-[var(--muted)]">{description}</p> : null}
       </div>
-      <a href={url} target="_blank" rel="noreferrer" className="rsb-button-secondary" aria-label={`${action}: ${title} · ${platform}`}>{action}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+      {episodeHref ? (
+        <div className="col-start-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:col-start-3 sm:flex-col sm:items-end">
+          {listen}
+          <Link href={episodeHref} className="text-link px-1 py-2 text-sm" aria-label={`${watchLabel}: ${title}`}>{watchLabel}</Link>
+        </div>
+      ) : listen}
     </article>
   );
 }
