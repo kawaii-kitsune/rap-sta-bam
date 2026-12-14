@@ -156,7 +156,7 @@ export default async function ProductsPage({ params }: Props) {
           <section id="catalog-sessions" className="mt-12">
             <SectionHeading
               title={isEn ? "From the Sessions" : "Από τα sessions"}
-              copy={isEn ? "The Rap Sta Bam tracks with Tzimos, Nesom, CHOZEN, and Black Spirit, now on Spotify." : "Τα κομμάτια του Ραπ Στα Μπαμ με Τζίμο, Nesom, CHOZEN και Black Spirit, τώρα στο Spotify."}
+              copy={isEn ? "The Rap Sta Bam tracks with Tzimos, Nesom, CHOZEN, Black Spirit, and MR PHAT, now on Spotify." : "Τα κομμάτια του Ραπ Στα Μπαμ με Τζίμο, Nesom, CHOZEN, Black Spirit και MR PHAT, τώρα στο Spotify."}
             />
             <div className="border-t border-[var(--line)]">
               {sessionReleases.map((release) => renderSpotifyRelease(release, true))}

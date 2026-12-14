@@ -98,6 +98,16 @@ export const spotifyArtist = {
 
 export const spotifyReleases: SpotifyRelease[] = [
   {
+    title: "ΧΑΛΑΡΟΙ ΚΑΙ ΩΡΑΙΟΙ",
+    artist: "Phone Memo feat. MR PHAT",
+    kind: "Single",
+    year: "2026",
+    releaseDate: "2026-12-14",
+    episodeNumber: 5,
+    url: "https://open.spotify.com/album/0qzo8Qettop6wvCo2S4ENR",
+    image: "/assets/products/halaroi-kai-oraioi.webp"
+  },
+  {
     title: "ΑΛΛΕΡΓΙΕΣ",
     artist: "Phone Memo & Black Spirit",
     kind: "Single",
