@@ -17,6 +17,7 @@ export function PromoTeaser({
   locale?: string;
 }) {
   const isEn = locale === "en";
+  const landscapePoster = episode?.slug === "006-bhs";
   const videoSrc = episode?.teaserVideo ?? (!episode ? "/assets/promo/episode-001-teaser.mp4" : undefined);
   const posterSrc = episode?.teaserPoster ?? episode?.thumbnail ?? "/assets/episodes/001-tzimos-thumbnail-real.jpg";
   const title = episode
@@ -41,15 +42,17 @@ export function PromoTeaser({
           aria-label={title}
         />
       ) : (
-        <div className="relative aspect-[4/5]">
-          <Image
-            src={posterSrc}
-            alt={isEn ? `Preview: ${title}` : `Προεπισκόπηση: ${title}`}
-            fill
-            sizes="320px"
-            className="object-cover"
-          />
-          <p className="absolute inset-x-0 bottom-0 bg-[#121315]/95 px-4 py-3 text-xs text-[var(--muted)]">
+        <div className={landscapePoster ? undefined : "relative aspect-[4/5]"}>
+          <div className={landscapePoster ? "relative aspect-video" : "contents"}>
+            <Image
+              src={posterSrc}
+              alt={isEn ? `Preview: ${title}` : `Προεπισκόπηση: ${title}`}
+              fill
+              sizes="320px"
+              className="object-cover"
+            />
+          </div>
+          <p className={`${landscapePoster ? "" : "absolute inset-x-0 bottom-0 "}bg-[#121315]/95 px-4 py-3 text-xs text-[var(--muted)]`}>
             {episode?.youtubeVideoId
               ? isEn
                 ? "Full session unlocks upon premiere"
