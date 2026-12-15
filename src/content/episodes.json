@@ -746,12 +746,20 @@
     "youtubeUrl": "https://www.youtube.com/watch?v=HgzFzORSTD4",
     "thumbnail": "/assets/episodes/006-bhs-thumbnail.jpg",
     "gallery": [
-      "/assets/episodes/006-bhs/still-01.jpg",
-      "/assets/episodes/006-bhs/still-02.jpg",
       "/assets/episodes/006-bhs/still-03.jpg",
-      "/assets/episodes/006-bhs/still-04.jpg",
+      "/assets/episodes/006-bhs/still-09.jpg",
+      "/assets/episodes/006-bhs/still-12.jpg",
+      "/assets/episodes/006-bhs/still-13.jpg",
       "/assets/episodes/006-bhs/still-05.jpg",
-      "/assets/episodes/006-bhs/still-06.jpg"
+      "/assets/episodes/006-bhs/still-23.jpg",
+      "/assets/episodes/006-bhs/still-25.jpg",
+      "/assets/episodes/006-bhs/still-26.jpg",
+      "/assets/episodes/006-bhs/still-27.jpg",
+      "/assets/episodes/006-bhs/still-06.jpg",
+      "/assets/episodes/006-bhs/still-29.jpg",
+      "/assets/episodes/006-bhs/still-30.jpg",
+      "/assets/episodes/006-bhs/still-32.jpg",
+      "/assets/episodes/006-bhs/still-36.jpg"
     ],
     "status": "upcoming",
     "credits": [
@@ -832,6 +840,10 @@
         "label": "Πρεμιέρα",
         "value": "18/12/2026",
         "note": "Έκτο session του Ραπ Στα Μπαμ."
+      },
+      {
+        "label": "Podcast στο Spotify",
+        "value": "18 Δεκεμβρίου 2026 στις 17:00 (ώρα Ελλάδας)"
       }
     ]
   }
