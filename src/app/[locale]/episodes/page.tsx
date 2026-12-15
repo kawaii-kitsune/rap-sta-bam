@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/Container";
 import { EpisodeFilter } from "@/components/EpisodeFilter";
+import { PodcastReleases } from "@/components/PodcastReleases";
 import { SectionHeading } from "@/components/SectionHeading";
 import { defaultLocale } from "@/config/i18n";
 import { getVisibleEpisodes } from "@/lib/content";
@@ -47,6 +49,9 @@ export default async function EpisodesPage({ params }: Props) {
           }
         />
       </div>
+      <Suspense fallback={null}>
+        <PodcastReleases locale={locale} />
+      </Suspense>
       <EpisodeFilter episodes={episodes} locale={locale} />
     </Container>
   );

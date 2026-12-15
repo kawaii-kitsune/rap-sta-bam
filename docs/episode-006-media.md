@@ -8,7 +8,7 @@ The full stereo MP3 comes from the audio track of `rapstabam_006_bhs_v2.mp4`. Th
 
 Spotify for Creators is scheduled to publish S01E06 on 18 December 2026 at 17:00 Athens time (15:00 UTC). This time applies to Spotify only.
 
-The site checks `audio.availableAt` by calendar day in Athens. Once the scheduled time has passed and the full episode is public in the [podcast feed](https://anchor.fm/s/1112d06b0/podcast/rss), add its `audio/mpeg` enclosure URL and hosted duration to both episode JSON files with `audio.availableAt` set to `2026-12-18`. The [content guide](../src/content/README.md#audio-and-listening-links) describes the separate Spotify episode link.
+The Greek and English session pages both set `podcast.availableAt` to `2026-12-18T17:00:00+02:00`. Once that time has passed, the player picks up the published S01E06 MP3 from the [podcast feed](https://anchor.fm/s/1112d06b0/podcast/rss) automatically. A feed delay can postpone playback. The [content guide](../src/content/README.md#audio-and-listening-links) describes the separate Spotify episode link.
 
 ## Stills
 

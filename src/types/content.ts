@@ -19,9 +19,14 @@ export type Episode = {
   publishedAt: string;
   thumbnail: string;
   status?: EpisodeStatus;
+  podcast?: {
+    season: number;
+    episode: number;
+    availableAt?: string;
+  };
   audio?: {
     url: string;
-    durationSeconds: number;
+    durationSeconds?: number;
     availableAt: string;
     label?: string;
     mimeType?: string;

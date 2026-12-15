@@ -730,7 +730,7 @@
       }
     ],
     "podcastUrl": "https://open.spotify.com/episode/7hjMrjZ1cuizHQvkjN1s6h",
-    "trackUrl": "https://open.spotify.com/album/0qzo8Qettop6wvCo2S4ENR"
+    "trackUrl": "https://open.spotify.com/track/1abPZ5ovRaSA7gtncLl93I"
   },
   {
     "slug": "006-bhs",
@@ -745,6 +745,11 @@
       "The premiere is scheduled for December 18, 2026."
     ],
     "publishedAt": "2026-12-18",
+    "podcast": {
+      "season": 1,
+      "episode": 6,
+      "availableAt": "2026-12-18T17:00:00+02:00"
+    },
     "youtubeVideoId": "HgzFzORSTD4",
     "youtubeUrl": "https://www.youtube.com/watch?v=HgzFzORSTD4",
     "thumbnail": "/assets/episodes/006-bhs-thumbnail.jpg",

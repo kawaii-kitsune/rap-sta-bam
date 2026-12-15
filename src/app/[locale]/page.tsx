@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/Container";
 import { ContactSection } from "@/components/ContactSection";
 import { Hero } from "@/components/Hero";
+import { PodcastRefresh } from "@/components/PodcastRefresh";
+import { PodcastReleases } from "@/components/PodcastReleases";
 import { PromoTeaser } from "@/components/PromoTeaser";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SessionArchive } from "@/components/SessionArchive";
@@ -19,6 +22,7 @@ import {
   isEpisodeLive,
   isReleased
 } from "@/lib/content";
+import { withPodcastAudio } from "@/lib/podcast";
 import "../home.css";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +35,7 @@ export default async function HomePage({
   const { locale = defaultLocale } = await params;
   const isEn = locale === "en";
 
-  const latestEpisode = getLatestEpisode(locale);
+  const latestEpisode = await withPodcastAudio(getLatestEpisode(locale));
   const productionTeam = getTeamArtists(locale);
   const nextRelease = releaseSchedule.find((item) => item.date >= getAthensDateKey());
   const visibleEpisodes = getVisibleEpisodes(locale);
@@ -41,9 +45,13 @@ export default async function HomePage({
   const upcomingEpisode = visibleEpisodes
     .filter((episode) => !isReleased(episode.publishedAt))
     .sort((a, b) => a.number - b.number)[0];
+  const podcastTime = !latestEpisode.audio && latestEpisode.podcast?.availableAt
+    ? latestEpisode.podcast.availableAt
+    : upcomingEpisode?.podcast?.availableAt;
 
   return (
     <div className="home-page">
+      {podcastTime ? <PodcastRefresh availableAt={podcastTime} /> : null}
       <Hero episode={latestEpisode} isUpcoming={!isEpisodeLive(latestEpisode)} locale={locale} />
 
       <section className="section-space !py-8" aria-labelledby="start-here-title">
@@ -111,6 +119,9 @@ export default async function HomePage({
               </Link>
             </div>
           </div>
+          <Suspense fallback={null}>
+            <PodcastReleases locale={locale} latestOnly />
+          </Suspense>
           <SessionArchive episodes={visibleEpisodes.slice(0, 6)} locale={locale} />
           <p className="archive-footnote">
             {isEn

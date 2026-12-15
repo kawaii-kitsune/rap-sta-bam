@@ -91,9 +91,11 @@ The app is static-content based and compatible with Vercel’s free tier.
 
 The official podcast feed is hosted by Spotify for Creators / Anchor at `https://anchor.fm/s/1112d06b0/podcast/rss`. Its URL is configured in `siteConfig.podcastRssUrl` in `src/config/site.ts`.
 
-The footer and RSS discovery metadata point to that feed. The legacy `/podcast.xml` address permanently redirects to it with HTTP 301. Episode titles, GUIDs, media URLs, file sizes, durations and podcast release dates are maintained in Spotify for Creators; the website does not generate a second feed. Site video release dates and local audio playback are maintained separately.
+The footer and RSS discovery metadata point to that feed. The legacy `/podcast.xml` address permanently redirects to it with HTTP 301. Spotify for Creators manages the feed. The site reads it on demand, sharing a 60-second cache across both languages. A request can receive the previous snapshot while the server refreshes it.
 
-Audio players use the hosted MP3 URLs recorded in the feed. `/episodes/[slug]/audio` preserves existing links and release gating with a temporary redirect to the provider. Local archival copies in `private/audio/` are excluded from Git and deployments.
+The site matches published full episodes by season and episode number. Sessions without a manual audio track gain a player once the site release, any scheduled podcast time and the feed publication time have passed. New podcast episodes without a session page get standalone listen links on the homepage and in the archive. See the [content guide](src/content/README.md#audio-and-listening-links) for matching and overrides.
+
+`/episodes/[slug]/audio` preserves existing links and release gating with a temporary redirect to the provider. Local archival copies in `private/audio/` are excluded from Git and deployments.
 
 ## Contact confirmation
 

@@ -13,6 +13,7 @@ import { CreditsList } from "@/components/CreditsList";
 import { GearList } from "@/components/GearList";
 import { InstagramEmbed } from "@/components/InstagramEmbed";
 import { PromoTeaser } from "@/components/PromoTeaser";
+import { PodcastRefresh } from "@/components/PodcastRefresh";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SessionFacts } from "@/components/SessionFacts";
 import { ShareLinks } from "@/components/ShareLinks";
@@ -27,13 +28,13 @@ import {
   formatDate,
   getAdjacentEpisodes,
   getArtistBySlug,
-  getEpisodeBySlug,
   getVisibleEpisodes,
   isEpisodeLive,
   isReleased,
   isValidHttpUrl
 } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
+import { getSession } from "@/lib/podcast";
 import { getEpisodeLinks } from "@/lib/episode-links";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +52,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale = defaultLocale, slug } = await params;
-  const episode = getEpisodeBySlug(slug, locale);
+  const episode = await getSession(slug, locale);
 
   if (!episode) {
     return createMetadata({
@@ -82,7 +83,7 @@ export default async function EpisodePage({ params }: Props) {
   const { locale = defaultLocale, slug } = await params;
   const isEn = locale === "en";
 
-  const episode = getEpisodeBySlug(slug, locale);
+  const episode = await getSession(slug, locale);
 
   if (!episode) {
     notFound();
@@ -146,6 +147,7 @@ export default async function EpisodePage({ params }: Props) {
 
   return (
     <Container className="page-shell">
+      {!episode.audio && episode.podcast?.availableAt ? <PodcastRefresh availableAt={episode.podcast.availableAt} /> : null}
       <JsonLd data={breadcrumbJsonLd} />
       {videoJsonLd ? <JsonLd data={videoJsonLd} /> : null}
       <Breadcrumbs

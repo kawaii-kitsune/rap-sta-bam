@@ -118,6 +118,7 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
     });
   }
 
+  const podcastKeys = new Set();
   for (const episode of episodes) {
     const scope = `${episodesFile} episode ${episode.slug ?? "(missing slug)"}`;
     requireString(scope, episode, "slug");
@@ -130,6 +131,20 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
 
     if (!Number.isInteger(episode.number) || episode.number < 1) {
       errors.push(`${scope}: number must be a positive integer`);
+    }
+
+    const podcast = episode.podcast ?? { season: 1, episode: episode.number };
+    if (![podcast.season, podcast.episode].every((n) => Number.isSafeInteger(n) && n > 0)) {
+      errors.push(`${scope}: invalid podcast season or episode`);
+    }
+    const key = `s${podcast.season}e${podcast.episode}`;
+    if (podcastKeys.has(key)) errors.push(`${scope}: duplicate podcast ${key}`);
+    podcastKeys.add(key);
+    if (podcast.availableAt !== undefined && (
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(podcast.availableAt) ||
+      !Number.isFinite(Date.parse(podcast.availableAt))
+    )) {
+      errors.push(`${scope}: podcast.availableAt requires an ISO timestamp with a time zone`);
     }
 
     if (!artistSlugs.has(episode.artistSlug)) {
@@ -289,7 +304,7 @@ function checkLocaleParity(dataset, fields) {
 }
 
 checkLocaleParity("episodes", [
-  "number", "artistSlug", "publishedAt", "status", "thumbnail", "gallery",
+  "number", "artistSlug", "publishedAt", "podcast", "status", "thumbnail", "gallery",
   "youtubeVideoId", "youtubeUrl", "podcastUrl", "trackUrl", "instagramUrl", "tiktokUrl", "twitchUrl",
   "teaserVideo", "teaserPoster", "featured"
 ]);

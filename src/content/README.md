@@ -21,7 +21,23 @@ For a new episode:
 
 ### Audio and listening links
 
-Use the official podcast RSS feed in `siteConfig.podcastRssUrl` to find each episode’s hosted MP3 enclosure. Set `audio.url` to that URL and `audio.durationSeconds` to the episode duration. Keep `audio.availableAt` for the site’s release gate. The existing `/episodes/[slug]/audio` route redirects to the host; MP3 files are not bundled into the app.
+Publish the full episode in Spotify for Creators with its season and episode numbers. The site checks `siteConfig.podcastRssUrl` on demand and uses the show's hosted `audio/mpeg` enclosure. It can also read a missing number from a title like `#Σ01Ε06` or `#SO1E06`. Conflicting or duplicate numbers are skipped. A new numbered release can be heard at `/{locale}/episodes/podcast-s2e1/listen` for season 2 episode 1, even before a session page is written.
+
+For a session page, leave out `audio` to use automatic playback. The default match is season 1 and the session's `number`. To specify different numbering or a later podcast launch, set the same `podcast` object in both episode JSON files. For example, BHS uses
+
+```json
+{
+  "podcast": {
+    "season": 1,
+    "episode": 6,
+    "availableAt": "2026-12-18T17:00:00+02:00"
+  }
+}
+```
+
+The optional `podcast.availableAt` timestamp needs an explicit UTC offset or `Z`. The player waits for the scheduled time, the site's release day and a published feed item. Draft and scheduled session numbers stay reserved. When you add a session for a standalone release, its original listening link still works.
+
+Manual tracks with `audio.url`, `audio.durationSeconds` and `audio.availableAt` keep their existing playback and caption settings even if the feed is offline. The `/episodes/[slug]/audio` route redirects to the host. Keep MP3 files out of the app.
 
 Use `podcastUrl` for the full podcast’s Spotify episode page and `trackUrl` for the finished song. The artist’s Spotify profile belongs in `artists.json` / `artists.en.json`. These destinations have separate labels on the episode, listen page, homepage and footer. Local archival MP3s in `private/audio/` are ignored by Git.
 

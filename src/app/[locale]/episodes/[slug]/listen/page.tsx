@@ -10,7 +10,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { SocialLinks } from "@/components/SocialLinks";
 import { defaultLocale, locales } from "@/config/i18n";
 import { siteConfig } from "@/config/site";
-import { formatDate, getEpisodeBySlug, getVisibleEpisodes } from "@/lib/content";
+import { formatDate, getVisibleEpisodes } from "@/lib/content";
+import { getListeningEpisode } from "@/lib/podcast";
 import { createMetadata } from "@/lib/metadata";
 import { getEpisodeLinks } from "@/lib/episode-links";
 
@@ -30,7 +31,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale = defaultLocale, slug } = await params;
   const isEn = locale === "en";
-  const episode = getEpisodeBySlug(slug, locale);
+  const episode = await getListeningEpisode(slug, locale);
 
   if (!episode) {
     return createMetadata({
@@ -45,55 +46,45 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? `Listen to the full audio of ${episode.title}${episode.audio?.captions ? " with synchronized English captions" : ""}.`
       : `Άκουσε το πλήρες audio του ${episode.title}${episode.audio?.captions ? " με συγχρονισμένους υπότιτλους" : ""}.`,
     path: `/${locale}/episodes/${episode.slug}/listen`,
-    image: episode.thumbnail,
+    image: episode.session?.thumbnail ?? siteConfig.defaultOgImage,
     locale,
-    audio: episode.audio
-      ? {
-          url: `${siteConfig.baseUrl}/episodes/${episode.slug}/audio`,
-          type: episode.audio.mimeType ?? "audio/mpeg"
-        }
-      : undefined
+    audio: {
+      url: `${siteConfig.baseUrl}/episodes/${episode.slug}/audio`,
+      type: episode.audio.mimeType ?? "audio/mpeg"
+    }
   });
 }
 
 export default async function EpisodeListenPage({ params }: Props) {
   const { locale = defaultLocale, slug } = await params;
   const isEn = locale === "en";
-  const episode = getEpisodeBySlug(slug, locale);
+  const episode = await getListeningEpisode(slug, locale);
 
-  if (!episode?.audio) {
+  if (!episode) {
     notFound();
   }
 
+  const { session } = episode;
+  const archive = `/${locale}/episodes`;
+  const backHref = session ? `${archive}/${session.slug}` : archive;
+  const backLabel = session
+    ? (isEn ? "Back to session" : "Πίσω στο επεισόδιο")
+    : (isEn ? "All sessions" : "Όλα τα επεισόδια");
+  const breadcrumbs = [
+    { href: archive, label: isEn ? "Sessions" : "Επεισόδια" },
+    ...(session ? [{ href: backHref, label: session.title }] : []),
+    { label: session ? "Audio" : episode.title, href: undefined }
+  ];
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
+    itemListElement: [{ label: isEn ? "Home" : "Αρχική", href: `/${locale}` }, ...breadcrumbs]
+      .map(({ href, label }, i) => ({
         "@type": "ListItem",
-        position: 1,
-        name: isEn ? "Home" : "Αρχική",
-        item: `${siteConfig.baseUrl}/${locale}`
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: isEn ? "Sessions" : "Επεισόδια",
-        item: `${siteConfig.baseUrl}/${locale}/episodes`
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: episode.title,
-        item: `${siteConfig.baseUrl}/${locale}/episodes/${episode.slug}`
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: "Audio",
-        item: `${siteConfig.baseUrl}/${locale}/episodes/${episode.slug}/listen`
-      }
-    ]
+        position: i + 1,
+        name: label,
+        item: siteConfig.baseUrl + (href ?? `${archive}/${episode.slug}/listen`)
+      }))
   };
 
   const audioJsonLd = {
@@ -101,32 +92,25 @@ export default async function EpisodeListenPage({ params }: Props) {
     "@type": "AudioObject",
     name: `${episode.title} - Audio`,
     contentUrl: `${siteConfig.baseUrl}/episodes/${episode.slug}/audio`,
-    encodingFormat: "audio/mpeg",
-    description: episode.excerpt,
-    datePublished: `${episode.publishedAt}T12:00:00+03:00`
+    encodingFormat: episode.audio.mimeType ?? "audio/mpeg",
+    description: session?.excerpt ?? episode.title,
+    datePublished: episode.audio.availableAt
   };
 
   return (
     <Container className="page-shell">
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={audioJsonLd} />
-      <Breadcrumbs
-        locale={locale}
-        items={[
-          { href: `/${locale}/episodes`, label: isEn ? "Sessions" : "Επεισόδια" },
-          { href: `/${locale}/episodes/${episode.slug}`, label: episode.title },
-          { label: "Audio" }
-        ]}
-      />
+      <Breadcrumbs locale={locale} items={breadcrumbs} />
       <div className="mx-auto max-w-4xl">
-        <Link href={`/${locale}/episodes/${episode.slug}`} className="text-link mb-6 text-[var(--muted)]">
+        <Link href={backHref} className="text-link mb-6 text-[var(--muted)]">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />{" "}
-          {isEn ? "Back to session" : "Πίσω στο επεισόδιο"}
+          {backLabel}
         </Link>
         <SectionHeading
           as="h1"
-          eyebrow={`#${String(episode.number).padStart(3, "0")} / ${formatDate(episode.publishedAt, locale)}`}
-          title={episode.artistName}
+          eyebrow={`${session ? "#" + String(session.number).padStart(3, "0") : "Podcast"} / ${formatDate(episode.publishedAt, locale)}`}
+          title={session?.artistName ?? episode.title}
           copy={
             episode.audio.captions
               ? isEn
@@ -147,7 +131,7 @@ export default async function EpisodeListenPage({ params }: Props) {
           captionsLanguage={episode.audio.captionsLanguage}
           captionsReviewPending={episode.audio.captionsReviewPending}
         />
-        <SocialLinks links={getEpisodeLinks(episode, locale)} className="mt-6" />
+        {session ? <SocialLinks links={getEpisodeLinks(session, locale)} className="mt-6" /> : null}
       </div>
     </Container>
   );
