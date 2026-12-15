@@ -745,6 +745,14 @@
     "youtubeVideoId": "HgzFzORSTD4",
     "youtubeUrl": "https://www.youtube.com/watch?v=HgzFzORSTD4",
     "thumbnail": "/assets/episodes/006-bhs-thumbnail.jpg",
+    "gallery": [
+      "/assets/episodes/006-bhs/still-01.jpg",
+      "/assets/episodes/006-bhs/still-02.jpg",
+      "/assets/episodes/006-bhs/still-03.jpg",
+      "/assets/episodes/006-bhs/still-04.jpg",
+      "/assets/episodes/006-bhs/still-05.jpg",
+      "/assets/episodes/006-bhs/still-06.jpg"
+    ],
     "status": "upcoming",
     "credits": [
       {

@@ -158,7 +158,7 @@ export default async function EpisodePage({ params }: Props) {
       <article>
         <header className="episode-cover">
           <Image
-            src={episode.gallery?.[0] ?? episode.thumbnail}
+            src={episode.slug === "006-bhs" ? episode.thumbnail : episode.gallery?.[0] ?? episode.thumbnail}
             alt={isEn ? `Inside the session: ${episode.artistName}` : `Μέσα στο session: ${episode.artistName}`}
             fill
             priority
