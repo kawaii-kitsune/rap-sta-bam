@@ -10,7 +10,7 @@ export function getAllEpisodes(locale = "el"): Episode[] {
 }
 
 export function getPublishedEpisodes(locale = "el"): Episode[] {
-  return getAllEpisodes(locale).filter((episode) => episode.status !== "draft" && isReleased(episode.publishedAt));
+  return getAllEpisodes(locale).filter((episode) => isEpisodeLive(episode));
 }
 
 export function getVisibleEpisodes(locale = "el"): Episode[] {
@@ -68,8 +68,21 @@ export function formatDate(date: string, locale = "el"): string {
   return new Intl.DateTimeFormat(intlLocale, {
     day: "numeric",
     month: "long",
-    year: "numeric"
+    year: "numeric",
+    timeZone: "Europe/Athens"
   }).format(new Date(date));
+}
+
+export function formatPremiere(episode: Episode, locale = "el"): string {
+  const date = formatDate(episode.publishedAt, locale);
+  if (!episode.premiereAt) return date;
+  const time = new Intl.DateTimeFormat(locale === "en" ? "en-US" : "el-GR", {
+    timeZone: "Europe/Athens",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: locale === "en"
+  }).format(new Date(episode.premiereAt));
+  return locale === "en" ? `${date} at ${time} (Athens time)` : `${date} στις ${time} (ώρα Ελλάδας)`;
 }
 
 export function formatGreekDate(date: string): string {
@@ -90,7 +103,10 @@ export function isReleased(date: string, reference = new Date()): boolean {
 }
 
 export function isEpisodeLive(episode: Episode, reference = new Date()): boolean {
-  return episode.status !== "draft" && isReleased(episode.publishedAt, reference);
+  if (episode.status === "draft") return false;
+  return episode.premiereAt
+    ? Date.parse(episode.premiereAt) <= reference.getTime()
+    : isReleased(episode.publishedAt, reference);
 }
 
 export function isValidHttpUrl(url?: string): url is string {

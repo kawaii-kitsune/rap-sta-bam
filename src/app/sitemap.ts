@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "",
     "/episodes",
+    "/episodes/season-1",
     "/artists",
     "/products",
     "/about",

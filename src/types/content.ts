@@ -17,6 +17,7 @@ export type Episode = {
   excerpt: string;
   description: string[];
   publishedAt: string;
+  premiereAt?: string;
   thumbnail: string;
   status?: EpisodeStatus;
   podcast?: {

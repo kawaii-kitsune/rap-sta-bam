@@ -5,14 +5,17 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/Container";
 import { EpisodeCard } from "@/components/EpisodeCard";
+import { ReleaseRefresh } from "@/components/ReleaseRefresh";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SocialLinks } from "@/components/SocialLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { defaultLocale, locales } from "@/config/i18n";
 import { siteConfig } from "@/config/site";
-import { getAllArtists, getArtistBySlug, getEpisodesByArtist } from "@/lib/content";
+import { getAllArtists, getArtistBySlug, getEpisodesByArtist, isEpisodeLive } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
 import type { SocialLink } from "@/types/content";
+
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -110,6 +113,7 @@ export default async function ArtistPage({ params }: Props) {
 
   return (
     <Container className="page-shell">
+      <ReleaseRefresh at={episodes.find((episode) => !isEpisodeLive(episode))?.premiereAt} />
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={artistJsonLd} />
       <Breadcrumbs

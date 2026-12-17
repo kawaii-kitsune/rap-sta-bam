@@ -6,7 +6,7 @@ The season finale was recorded at Groove Studio in Heraklion. MTN handled mixing
 
 The full stereo MP3 comes from the audio track of `rapstabam_006_bhs_v2.mp4`. The archive copy in `private/audio/006-bhs.mp3` is encoded at 192 kb/s and 48 kHz. Keep it out of the public assets.
 
-Spotify for Creators is scheduled to publish S01E06 on 18 December 2026 at 17:00 Athens time (15:00 UTC). This time applies to Spotify only.
+The [YouTube premiere](https://youtu.be/HgzFzORSTD4) and Spotify publication are both scheduled for 18 December 2026 at 17:00 Athens time (15:00 UTC). The site uses `premiereAt` for video, countdown and session availability. The calendar reminder starts at that instant and runs for the 62-minute episode. Keep the calendar and both languages in sync when rescheduling.
 
 The Greek and English session pages both set `podcast.availableAt` to `2026-12-18T17:00:00+02:00`. Once that time has passed, the player picks up the published S01E06 MP3 from the [podcast feed](https://anchor.fm/s/1112d06b0/podcast/rss) automatically. A feed delay can postpone playback. The [content guide](../src/content/README.md#audio-and-listening-links) describes the separate Spotify episode link.
 

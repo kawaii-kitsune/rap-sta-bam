@@ -9,6 +9,11 @@ today.setHours(0, 0, 0, 0);
 
 const errors = [];
 
+function validTimestamp(value) {
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(value) &&
+    Number.isFinite(Date.parse(value));
+}
+
 function readJson(file) {
   try {
     return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -140,11 +145,14 @@ function validateDataset(episodesFile, artistsFile, teamFile) {
     const key = `s${podcast.season}e${podcast.episode}`;
     if (podcastKeys.has(key)) errors.push(`${scope}: duplicate podcast ${key}`);
     podcastKeys.add(key);
-    if (podcast.availableAt !== undefined && (
-      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(podcast.availableAt) ||
-      !Number.isFinite(Date.parse(podcast.availableAt))
-    )) {
+    if (podcast.availableAt !== undefined && !validTimestamp(podcast.availableAt)) {
       errors.push(`${scope}: podcast.availableAt requires an ISO timestamp with a time zone`);
+    }
+    if (episode.premiereAt !== undefined && (
+      !validTimestamp(episode.premiereAt) ||
+      new Date(episode.premiereAt).toLocaleDateString("en-CA", { timeZone: "Europe/Athens" }) !== episode.publishedAt
+    )) {
+      errors.push(`${scope}: premiereAt requires a timestamp with a time zone on the Athens release date`);
     }
 
     if (!artistSlugs.has(episode.artistSlug)) {
@@ -304,7 +312,7 @@ function checkLocaleParity(dataset, fields) {
 }
 
 checkLocaleParity("episodes", [
-  "number", "artistSlug", "publishedAt", "podcast", "status", "thumbnail", "gallery",
+  "number", "artistSlug", "publishedAt", "premiereAt", "podcast", "status", "thumbnail", "gallery",
   "youtubeVideoId", "youtubeUrl", "podcastUrl", "trackUrl", "instagramUrl", "tiktokUrl", "twitchUrl",
   "teaserVideo", "teaserPoster", "featured"
 ]);

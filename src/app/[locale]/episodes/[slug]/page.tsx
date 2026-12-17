@@ -13,7 +13,7 @@ import { CreditsList } from "@/components/CreditsList";
 import { GearList } from "@/components/GearList";
 import { InstagramEmbed } from "@/components/InstagramEmbed";
 import { PromoTeaser } from "@/components/PromoTeaser";
-import { PodcastRefresh } from "@/components/PodcastRefresh";
+import { ReleaseRefresh } from "@/components/ReleaseRefresh";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SessionFacts } from "@/components/SessionFacts";
 import { ShareLinks } from "@/components/ShareLinks";
@@ -26,6 +26,7 @@ import { spotifyReleases } from "@/content/products";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import {
   formatDate,
+  formatPremiere,
   getAdjacentEpisodes,
   getArtistBySlug,
   getVisibleEpisodes,
@@ -140,14 +141,14 @@ export default async function EpisodePage({ params }: Props) {
         name: episode.title,
         description: episode.excerpt,
         thumbnailUrl: [`${siteConfig.baseUrl}${episode.thumbnail}`],
-        uploadDate: `${episode.publishedAt}T12:00:00+03:00`,
+        uploadDate: episode.premiereAt ?? episode.publishedAt,
         embedUrl: `https://www.youtube.com/embed/${episode.youtubeVideoId}`
       }
     : null;
 
   return (
     <Container className="page-shell">
-      {!episode.audio && episode.podcast?.availableAt ? <PodcastRefresh availableAt={episode.podcast.availableAt} /> : null}
+      {!live ? <ReleaseRefresh at={episode.premiereAt} /> : !episode.audio ? <ReleaseRefresh at={episode.podcast?.availableAt} retry /> : null}
       <JsonLd data={breadcrumbJsonLd} />
       {videoJsonLd ? <JsonLd data={videoJsonLd} /> : null}
       <Breadcrumbs
@@ -180,15 +181,20 @@ export default async function EpisodePage({ params }: Props) {
               {live
                 ? formatDate(episode.publishedAt, locale)
                 : isEn
-                  ? `Premiere: ${formatDate(episode.publishedAt, locale)}`
-                  : `Πρεμιέρα ${formatDate(episode.publishedAt, locale)}`}
+                  ? `Premiere ${formatPremiere(episode, locale)}`
+                  : `Πρεμιέρα ${formatPremiere(episode, locale)}`}
             </p>
-            {!live ? <CountdownTimer targetDate={episode.publishedAt} locale={locale} /> : null}
+            {!live && episode.premiereAt ? <CountdownTimer targetDate={episode.premiereAt} locale={locale} /> : null}
             <div className="mt-7 flex flex-wrap gap-3">
               {live && watchUrl ? (
                 <a href={watchUrl} target="_blank" rel="noreferrer" className="rsb-button">
                   <PlaySquare className="h-4 w-4" aria-hidden="true" />
                   {isEn ? "Watch full episode" : "Δες ολόκληρο το επεισόδιο"}
+                </a>
+              ) : episode.premiereAt && watchUrl ? (
+                <a href={watchUrl} target="_blank" rel="noreferrer" className="rsb-button">
+                  <PlaySquare className="h-4 w-4" aria-hidden="true" />
+                  {isEn ? "Premiere on YouTube" : "Πρεμιέρα στο YouTube"}
                 </a>
               ) : (
                 <a href="#session-video" className="rsb-button">
@@ -270,8 +276,8 @@ export default async function EpisodePage({ params }: Props) {
                     </p>
                     <h2 className="section-title mt-3">
                       {isEn
-                        ? `Available from ${formatDate(episode.publishedAt, locale)}`
-                        : `Διαθέσιμο από ${formatDate(episode.publishedAt, locale)}`}
+                        ? `Available from ${formatPremiere(episode, locale)}`
+                        : `Διαθέσιμο από ${formatPremiere(episode, locale)}`}
                     </h2>
                     <p className="mt-4 leading-7 text-[var(--muted)]">
                       {isEn
@@ -294,7 +300,7 @@ export default async function EpisodePage({ params }: Props) {
                       ) : null}
                       <UnlockItem
                         icon={<CalendarClock className="h-4 w-4" />}
-                        label={isEn ? `Premiere ${formatDate(episode.publishedAt, locale)}` : `Πρεμιέρα ${formatDate(episode.publishedAt, locale)}`}
+                        label={isEn ? `Premiere ${formatPremiere(episode, locale)}` : `Πρεμιέρα ${formatPremiere(episode, locale)}`}
                       />
                     </div>
                   </div>

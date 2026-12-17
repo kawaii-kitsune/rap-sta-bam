@@ -4,7 +4,7 @@ import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { Container } from "@/components/Container";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { EpisodeStatus } from "@/components/EpisodeStatus";
-import { formatDate } from "@/lib/content";
+import { formatPremiere } from "@/lib/content";
 import type { Episode } from "@/types/content";
 
 export function PromoTeaser({
@@ -84,13 +84,11 @@ export function PromoTeaser({
               <>
                 <p className="mt-4 flex items-center gap-2 text-sm text-[var(--warning)]">
                   <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                  <time dateTime={episode.publishedAt}>
-                    {isEn
-                      ? `Premiere: ${formatDate(episode.publishedAt, locale)}`
-                      : `Πρεμιέρα ${formatDate(episode.publishedAt, locale)}`}
+                  <time dateTime={episode.premiereAt ?? episode.publishedAt}>
+                    {isEn ? "Premiere " : "Πρεμιέρα "}{formatPremiere(episode, locale)}
                   </time>
                 </p>
-                <CountdownTimer targetDate={episode.publishedAt} locale={locale} />
+                {episode.premiereAt ? <CountdownTimer targetDate={episode.premiereAt} locale={locale} /> : null}
                 {episode.slug === "006-bhs" ? (
                   <a href="/assets/calendar/rap-sta-bam-006-bhs.ics" download className="rsb-button-secondary mt-4">
                     <CalendarDays className="h-4 w-4" aria-hidden="true" />

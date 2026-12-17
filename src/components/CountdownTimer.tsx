@@ -18,7 +18,7 @@ export function CountdownTimer({ targetDate, locale = "el" }: CountdownProps) {
 
   useEffect(() => {
     function calculate() {
-      const difference = +new Date(`${targetDate}T12:00:00+03:00`) - +new Date();
+      const difference = Date.parse(targetDate) - Date.now();
       if (difference <= 0) {
         setTimeLeft(null);
         return;

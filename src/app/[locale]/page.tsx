@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/Container";
 import { ContactSection } from "@/components/ContactSection";
 import { Hero } from "@/components/Hero";
-import { PodcastRefresh } from "@/components/PodcastRefresh";
+import { ReleaseRefresh } from "@/components/ReleaseRefresh";
 import { PodcastReleases } from "@/components/PodcastReleases";
 import { PromoTeaser } from "@/components/PromoTeaser";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -15,12 +15,10 @@ import { TextureOverlay } from "@/components/TextureOverlay";
 import { defaultLocale } from "@/config/i18n";
 import { releaseCadence, releaseSchedule, siteConfig } from "@/config/site";
 import {
-  getAthensDateKey,
   getTeamArtists,
   getLatestEpisode,
   getVisibleEpisodes,
-  isEpisodeLive,
-  isReleased
+  isEpisodeLive
 } from "@/lib/content";
 import { withPodcastAudio } from "@/lib/podcast";
 import "../home.css";
@@ -37,21 +35,19 @@ export default async function HomePage({
 
   const latestEpisode = await withPodcastAudio(getLatestEpisode(locale));
   const productionTeam = getTeamArtists(locale);
-  const nextRelease = releaseSchedule.find((item) => item.date >= getAthensDateKey());
   const visibleEpisodes = getVisibleEpisodes(locale);
   const firstPublishedEpisode = visibleEpisodes
     .filter((episode) => isEpisodeLive(episode))
     .sort((a, b) => a.number - b.number)[0] ?? latestEpisode;
   const upcomingEpisode = visibleEpisodes
-    .filter((episode) => !isReleased(episode.publishedAt))
+    .filter((episode) => !isEpisodeLive(episode))
     .sort((a, b) => a.number - b.number)[0];
-  const podcastTime = !latestEpisode.audio && latestEpisode.podcast?.availableAt
-    ? latestEpisode.podcast.availableAt
-    : upcomingEpisode?.podcast?.availableAt;
+  const podcastTime = !latestEpisode.audio ? latestEpisode.podcast?.availableAt : undefined;
 
   return (
     <div className="home-page">
-      {podcastTime ? <PodcastRefresh availableAt={podcastTime} /> : null}
+      <ReleaseRefresh at={upcomingEpisode?.premiereAt} />
+      <ReleaseRefresh at={podcastTime} retry />
       <Hero episode={latestEpisode} isUpcoming={!isEpisodeLive(latestEpisode)} locale={locale} />
 
       <section className="section-space !py-8" aria-labelledby="start-here-title">
@@ -104,6 +100,10 @@ export default async function HomePage({
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-4">
+              <Link href={`/${locale}/episodes/season-1`} className="text-link">
+                {isEn ? "Season 1 · Highlights & songs" : "Σεζόν 1 · Στιγμές και κομμάτια"}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
               <a
                 href={siteConfig.socials.spotifyPodcast}
                 target="_blank"
@@ -219,7 +219,7 @@ export default async function HomePage({
             </p>
             <ol className="rsb-panel">
               {releaseSchedule.map((item) => {
-                const isNext = item.date === nextRelease?.date;
+                const isNext = item.date === upcomingEpisode?.publishedAt;
                 return (
                   <li
                     key={item.date}

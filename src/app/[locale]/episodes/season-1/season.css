@@ -1,0 +1,98 @@
+.season-one {
+  --season-red: #f04b43;
+}
+
+.season-label, .season-number, .season-time {
+  font: 600 .75rem/1.5 var(--font-mono), monospace;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.season-header, .season-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(335px, 1fr);
+  gap: clamp(1.75rem, 4vw, 4rem);
+}
+
+.season-header {
+  align-items: end;
+  margin: clamp(2rem,4vw,3rem) 0 2rem;
+}
+
+.season-header h1 {
+  margin-top: .6rem;
+  font-size: clamp(4.5rem, 10.4vw, 8.5rem);
+  letter-spacing: -.05em;
+  line-height: .96;
+}
+
+.season-header h1 span { color: var(--season-red); }
+.season-header .season-label { white-space: pre-wrap; }
+.season-intro { max-width: 24rem; font-size: 1.0625rem; }
+.season-intro .text-link { margin-top: .75rem; color: var(--accent); }
+.season-focus { min-width: 0; }
+.season-focus .video-cover { display: block; }
+.season-focus .video-caption { font-family: var(--font-mono), monospace; }
+.season-focus .video-play { width: 4rem; height: 4rem; }
+.season-focus .video-play svg { fill: currentColor; }
+.season-caption { margin-top: 1.25rem; }
+.season-caption h2 { font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.1; }
+.season-caption p { margin-top: .5rem; color: var(--muted); line-height: 1.6; max-width: 62ch; }
+
+.season-index { border-top: 2px solid var(--paper); }
+.season-index h2, .season-songs-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+}
+.season-index h2 { padding: .9rem .75rem; color: var(--paper); }
+.season-index h2 span { color: var(--dim); }
+.season-index li { border-top: 1px solid var(--line); }
+.season-index li:last-child { border-bottom: 1px solid var(--line); }
+.season-choice {
+  display: grid;
+  grid-template-columns: 2ch 24% minmax(0, 1fr) auto;
+  width: 100%;
+  align-items: center;
+  gap: clamp(.6rem, 1.1vw, 1rem);
+  padding: .875rem .75rem;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+.season-choice .display-font { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.1; }
+.season-choice:hover { background: var(--panel-2); }
+.season-thumb { display: block; position: relative; aspect-ratio: 16/10; filter: grayscale(1); }
+.season-choice:hover .season-thumb, .season-choice[aria-pressed=true] .season-thumb { filter: none; }
+.season-choice[aria-pressed=true] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 4px 0 var(--season-red);
+}
+.season-choice[aria-pressed=true] :is(.season-number,.season-time) { color: var(--ink); }
+.season-songs { margin-top: clamp(3rem, 6vw, 6rem); border-top: 2px solid var(--paper); }
+.season-songs-heading { margin: 1.5rem 0; }
+.season-songs-heading h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+.season-songs ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+.season-song { display: block; }
+.season-song img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: .85rem; }
+.season-song span { font-size: .8125rem; color: var(--muted); }
+.season-song strong { display: block; margin-top: .25rem; font-size: 1.125rem; line-height: 1.2; }
+.season-song svg { display: inline-block; vertical-align: middle; }
+.season-song:hover { color: var(--accent); }
+
+@media (max-width: 850px) {
+  .season-header, .season-deck { grid-template-columns: minmax(0,1fr); }
+  .season-header { gap: 1rem; margin-block: 1.5rem; }
+  .season-intro { max-width: 34rem; font-size: 1rem; }
+  .season-choice { grid-template-columns: 2ch min(24%, 90px) minmax(0, 1fr) auto; gap: .875rem; padding: .65rem .75rem; }
+  .season-songs ol { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .season-header h1 { font-size: 17vw; }
+  .season-songs ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .season-choice { gap: .625rem; padding-inline: .5rem; }
+  .season-choice .display-font { font-size: 1.0625rem; }
+  .season-label, .season-number, .season-time { font-size: .6875rem; }
+}

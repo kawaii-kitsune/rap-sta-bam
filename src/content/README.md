@@ -18,6 +18,9 @@ For a new episode:
 4. Set `artistSlug` to match an artist in `artists.json`.
 5. Add `youtubeVideoId` only when the YouTube video is public or ready.
 6. Use `status` as `published`, `upcoming` or `draft`.
+7. For a timed YouTube premiere, set `premiereAt` in both languages with an explicit UTC offset. The date in Athens must match `publishedAt`. Without a time the episode opens at the start of that date in Athens. Keep Spotify timing in `podcast.availableAt`.
+
+The Season 1 page uses `season-one.ts` for the six highlights, with start times in seconds. Its song links come from `trackUrl` on each episode and the matching artwork and title in `products.ts`.
 
 ### Audio and listening links
 

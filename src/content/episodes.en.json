@@ -414,9 +414,9 @@
     "youtubeUrl": "https://youtu.be/Qn-EhGN6pAo",
     "artistSlug": "black-spirit",
     "artistName": "Black Spirit",
-    "excerpt": "In session four, Black Spirit joins the studio with no pre-written material for another raw session of beatmaking, writing, and recording from scratch.",
+    "excerpt": "A day in Georgiadis Park, a battery-powered MPC and Black Spirit on the mic. This is how we made “ΑΛΛΕΡΓΙΕΣ”.",
     "description": [
-      "On Rap Sta Bam, every guest rapper arrives with zero pre-written verses or prepared tracks.",
+      "For this session we took the MPC out of the studio and set up in Georgiadis Park in Heraklion.",
       "In episode four, we invite Black Spirit to document the unfiltered creative process: ideas, sample selection, penning bars, and vocal takes.",
       "Watch the full episode and listen to the session in the series archive."
     ],
@@ -738,13 +738,14 @@
     "title": "Rap Sta Bam #006 — BHS",
     "artistSlug": "bhs",
     "artistName": "BHS / Black Hole Studio",
-    "excerpt": "The BHS crew joins the sixth Rap Sta Bam session: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, and VANAUSOS.",
+    "excerpt": "Seven members of BHS, one beat and one mic at Groove Studio. Rap Sta Bam wraps up its first season in Heraklion.",
     "description": [
-      "For the sixth Rap Sta Bam episode, the BHS (Black Hole Studio) crew joins the session.",
-      "Joining us are Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, and VANAUSOS.",
-      "The premiere is scheduled for December 18, 2026."
+      "For the season finale we meet BHS (Black Hole Studio), a hip-hop collective formed in Nea Alikarnassos in 2021.",
+      "Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS and Vanausos share the couch, try out lines over the beat and take turns at the mic.",
+      "Thanks to Groove Studio in Heraklion for hosting us. MTN mixed and mastered the track."
     ],
     "publishedAt": "2026-12-18",
+    "premiereAt": "2026-12-18T17:00:00+02:00",
     "podcast": {
       "season": 1,
       "episode": 6,
@@ -826,6 +827,16 @@
         "url": "https://www.instagram.com/adamgia_/"
       },
       {
+        "role": "Mixing and mastering",
+        "name": "MTN",
+        "artistSlug": "mtn"
+      },
+      {
+        "role": "Studio host and recording space",
+        "name": "Groove Studio",
+        "note": "Heraklion, Crete"
+      },
+      {
         "role": "Second camera",
         "name": "Theodoris Brillakis",
         "url": "https://www.instagram.com/theodore_brillakis/",
@@ -845,9 +856,9 @@
         "note": "Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, VANAUSOS."
       },
       {
-        "label": "Premiere",
-        "value": "December 18, 2026",
-        "note": "The sixth Rap Sta Bam session."
+        "label": "YouTube premiere",
+        "value": "December 18, 2026 at 5:00 PM (Athens time)",
+        "note": "Season one finale."
       },
       {
         "label": "Spotify podcast",

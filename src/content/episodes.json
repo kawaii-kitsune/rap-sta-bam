@@ -409,9 +409,9 @@
     "title": "Rap Sta Bam #004 — Black Spirit",
     "artistSlug": "black-spirit",
     "artistName": "Black Spirit",
-    "excerpt": "Στο τέταρτο session, ο Black Spirit έρχεται στο στούντιο χωρίς έτοιμο κομμάτι, για ένα ακόμα raw επεισόδιο με beatmaking, γράψιμο και recording από το μηδέν.",
+    "excerpt": "Μια μέρα στο πάρκο Γεωργιάδη, ένα MPC με μπαταρία και ο Black Spirit στο μικρόφωνο. Έτσι φτιάξαμε τις «Αλλεργίες».",
     "description": [
-      "Στο Ραπ Στα Μπαμ, κάθε καλεσμένος μπαίνει στο στούντιο χωρίς προετοιμασμένο στίχο ή έτοιμο beat.",
+      "Αυτή τη φορά βγήκαμε από το στούντιο και στήσαμε το MPC στο πάρκο Γεωργιάδη, στο Ηράκλειο.",
       "Στο τέταρτο επεισόδιο, υποδεχόμαστε τον Black Spirit και καταγράφουμε όλη τη διαδικασία όπως εξελίσσεται: σκέψεις, επιλογή ήχων, κουπλέ και ηχογράφηση.",
       "Δες ολόκληρο το επεισόδιο και άκου το session από το αρχείο της σειράς."
     ],
@@ -735,13 +735,14 @@
     "title": "Ραπ Στα Μπαμ #006 — BHS",
     "artistSlug": "bhs",
     "artistName": "BHS / Black Hole Studio",
-    "excerpt": "Το BHS crew έρχεται στο έκτο Ραπ Στα Μπαμ session: Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS και VANAUSOS.",
+    "excerpt": "Επτά μέλη του BHS, ένα beat και ένα μικρόφωνο στο Groove Studio. Το Ραπ Στα Μπαμ κλείνει την πρώτη σεζόν στο Ηράκλειο.",
     "description": [
-      "Στο έκτο επεισόδιο του Ραπ Στα Μπαμ, στο session έρχεται το BHS (Black Hole Studio).",
-      "Μαζί μας είναι οι Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS και VANAUSOS.",
-      "Η πρεμιέρα είναι προγραμματισμένη για τις 18 Δεκεμβρίου 2026."
+      "Στο φινάλε της πρώτης σεζόν συναντάμε το BHS (Black Hole Studio), τη hip hop κολεκτίβα που ξεκίνησε το 2021 στη Νέα Αλικαρνασσό.",
+      "Οι Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS και Vanausos μοιράζονται τον καναπέ, δοκιμάζουν στίχους πάνω στο beat και περνούν από το μικρόφωνο.",
+      "Ευχαριστούμε το Groove Studio στο Ηράκλειο για τη φιλοξενία. Ο MTN ανέλαβε τη μίξη και το mastering."
     ],
     "publishedAt": "2026-12-18",
+    "premiereAt": "2026-12-18T17:00:00+02:00",
     "podcast": {
       "season": 1,
       "episode": 6,
@@ -823,6 +824,16 @@
         "url": "https://www.instagram.com/adamgia_/"
       },
       {
+        "role": "Μίξη και mastering",
+        "name": "MTN",
+        "artistSlug": "mtn"
+      },
+      {
+        "role": "Φιλοξενία και χώρος ηχογράφησης",
+        "name": "Groove Studio",
+        "note": "Ηράκλειο Κρήτης"
+      },
+      {
         "role": "Second camera",
         "name": "Θοδωρής Μπριλλάκης",
         "url": "https://www.instagram.com/theodore_brillakis/",
@@ -842,9 +853,9 @@
         "note": "Marks, Weak Lung, MTN, NOMALFA, ADAM, BINIS, VANAUSOS."
       },
       {
-        "label": "Πρεμιέρα",
-        "value": "18/12/2026",
-        "note": "Έκτο session του Ραπ Στα Μπαμ."
+        "label": "Πρεμιέρα στο YouTube",
+        "value": "18 Δεκεμβρίου 2026 στις 17:00 (ώρα Ελλάδας)",
+        "note": "Φινάλε της πρώτης σεζόν."
       },
       {
         "label": "Podcast στο Spotify",
