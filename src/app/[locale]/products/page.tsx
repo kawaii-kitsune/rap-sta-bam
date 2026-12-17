@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getPublishedEpisodes } from "@/lib/content";
+import { getVisibleEpisodes, isEpisodeLive } from "@/lib/content";
+import { getSessionSong } from "@/lib/session-song";
 import { ArrowUpRight, ExternalLink, Music2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/Container";
 import { ReleaseRow } from "@/components/ReleaseRow";
+import { ReleaseRefresh } from "@/components/ReleaseRefresh";
 import { SectionHeading } from "@/components/SectionHeading";
 import { defaultLocale } from "@/config/i18n";
 import { catalogSnapshotDate, products, spotifyArtist, spotifyCollaborations, spotifyReleases, spotifyTopTracks } from "@/content/products";
 import { createMetadata } from "@/lib/metadata";
 import type { SpotifyRelease } from "@/types/content";
+
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -39,10 +43,13 @@ export default async function ProductsPage({ params }: Props) {
   const featured = products.find((product) => product.featured);
   const otherProducts = products.filter((product) => product.slug !== featured?.slug)
     .sort((a, b) => (b.releaseDate ?? "").localeCompare(a.releaseDate ?? ""));
-  const sessionReleases = spotifyReleases.filter((release) => release.episodeNumber);
+  const episodes = getVisibleEpisodes(locale);
+  const songs = await Promise.all(episodes.map(getSessionSong));
+  const sessionReleases = songs.flatMap((song) => song.release ?? []);
+  const pending = episodes.find((_, index) => songs[index].refreshAt);
   const catalogReleases = spotifyReleases.filter((release) => !release.episodeNumber);
 
-  const episodeByNumber = new Map(getPublishedEpisodes(locale).map((episode) => [episode.number, episode]));
+  const episodeByNumber = new Map(episodes.filter((episode) => isEpisodeLive(episode)).map((episode) => [episode.number, episode]));
 
   function renderSpotifyRelease(release: SpotifyRelease, showEpisodeLink = false) {
     const kind = isEn ? release.kind : release.kind === "Album" ? "Άλμπουμ" : release.kind === "Single" ? "Σινγκλ" : "EP";
@@ -64,6 +71,7 @@ export default async function ProductsPage({ params }: Props) {
 
   return (
     <Container className="page-shell">
+      <ReleaseRefresh at={pending?.premiereAt} retry={pending && isEpisodeLive(pending)} />
       <Breadcrumbs locale={locale} items={[{ label: isEn ? "Releases" : "Κυκλοφορίες" }]} />
       <div className="page-heading">
         <SectionHeading
@@ -156,7 +164,7 @@ export default async function ProductsPage({ params }: Props) {
           <section id="catalog-sessions" className="mt-12">
             <SectionHeading
               title={isEn ? "From the Sessions" : "Από τα sessions"}
-              copy={isEn ? "The Rap Sta Bam tracks with Tzimos, Nesom, CHOZEN, Black Spirit, and MR PHAT, now on Spotify." : "Τα κομμάτια του Ραπ Στα Μπαμ με Τζίμο, Nesom, CHOZEN, Black Spirit και MR PHAT, τώρα στο Spotify."}
+              copy={isEn ? "Listen on Spotify or go back to the session where each track was made." : "Άκου τα κομμάτια στο Spotify ή γύρνα στο επεισόδιο όπου φτιάχτηκε το καθένα."}
             />
             <div className="border-t border-[var(--line)]">
               {sessionReleases.map((release) => renderSpotifyRelease(release, true))}

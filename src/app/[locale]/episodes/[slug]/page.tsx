@@ -22,7 +22,7 @@ import { VideoEmbed } from "@/components/VideoEmbed";
 import { JsonLd } from "@/components/JsonLd";
 import { defaultLocale, locales } from "@/config/i18n";
 import { siteConfig } from "@/config/site";
-import { spotifyReleases } from "@/content/products";
+import { getSessionMedia } from "@/lib/session-song";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import {
   formatDate,
@@ -84,12 +84,13 @@ export default async function EpisodePage({ params }: Props) {
   const { locale = defaultLocale, slug } = await params;
   const isEn = locale === "en";
 
-  const episode = await getSession(slug, locale);
+  const media = await getSessionMedia(slug, locale);
 
-  if (!episode) {
+  if (!media) {
     notFound();
   }
 
+  const { episode, song } = media;
   const artist = getArtistBySlug(episode.artistSlug, locale);
   const live = isEpisodeLive(episode);
   const adjacent = getAdjacentEpisodes(episode.slug, locale);
@@ -102,12 +103,9 @@ export default async function EpisodePage({ params }: Props) {
   const podcastUrl = episode.podcastUrl && isValidHttpUrl(episode.podcastUrl)
     ? episode.podcastUrl
     : undefined;
-  const trackUrl = episode.trackUrl && isValidHttpUrl(episode.trackUrl)
-    ? episode.trackUrl
-    : undefined;
-
-  const release = trackUrl ? spotifyReleases.find((item) => item.episodeNumber === episode.number) : undefined;
-  const socialLinks = getEpisodeLinks(episode, locale);
+  const { url: trackUrl, release } = song;
+  const socialLinks = getEpisodeLinks(episode, locale, trackUrl);
+  const retryAt = song.refreshAt ?? (!episode.audio ? episode.podcast?.availableAt : undefined);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -148,7 +146,7 @@ export default async function EpisodePage({ params }: Props) {
 
   return (
     <Container className="page-shell">
-      {!live ? <ReleaseRefresh at={episode.premiereAt} /> : !episode.audio ? <ReleaseRefresh at={episode.podcast?.availableAt} retry /> : null}
+      <ReleaseRefresh at={live ? retryAt : episode.premiereAt} retry={live} />
       <JsonLd data={breadcrumbJsonLd} />
       {videoJsonLd ? <JsonLd data={videoJsonLd} /> : null}
       <Breadcrumbs
@@ -358,7 +356,7 @@ export default async function EpisodePage({ params }: Props) {
               </section>
             ) : null}
 
-            {live && (episode.youtubeUrl || episode.podcastUrl || episode.trackUrl) ? (
+            {live && (episode.youtubeUrl || episode.podcastUrl || trackUrl) ? (
               <section>
                 <SectionHeading title={isEn ? "Watch & Listen" : "Δες & άκου"} />
                 <SocialLinks links={socialLinks} />

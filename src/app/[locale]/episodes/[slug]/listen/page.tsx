@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/Container";
 import { EpisodeAudioPlayer } from "@/components/EpisodeAudioPlayer";
+import { ReleaseRefresh } from "@/components/ReleaseRefresh";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -14,6 +15,7 @@ import { formatDate, getVisibleEpisodes } from "@/lib/content";
 import { getListeningEpisode } from "@/lib/podcast";
 import { createMetadata } from "@/lib/metadata";
 import { getEpisodeLinks } from "@/lib/episode-links";
+import { getSessionSong } from "@/lib/session-song";
 
 export const dynamic = "force-dynamic";
 
@@ -65,6 +67,7 @@ export default async function EpisodeListenPage({ params }: Props) {
   }
 
   const { session } = episode;
+  const song = session ? await getSessionSong(session) : undefined;
   const archive = `/${locale}/episodes`;
   const backHref = session ? `${archive}/${session.slug}` : archive;
   const backLabel = session
@@ -99,6 +102,7 @@ export default async function EpisodeListenPage({ params }: Props) {
 
   return (
     <Container className="page-shell">
+      <ReleaseRefresh at={song?.refreshAt} retry />
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={audioJsonLd} />
       <Breadcrumbs locale={locale} items={breadcrumbs} />
@@ -131,7 +135,7 @@ export default async function EpisodeListenPage({ params }: Props) {
           captionsLanguage={episode.audio.captionsLanguage}
           captionsReviewPending={episode.audio.captionsReviewPending}
         />
-        {session ? <SocialLinks links={getEpisodeLinks(session, locale)} className="mt-6" /> : null}
+        {session ? <SocialLinks links={getEpisodeLinks(session, locale, song?.url)} className="mt-6" /> : null}
       </div>
     </Container>
   );

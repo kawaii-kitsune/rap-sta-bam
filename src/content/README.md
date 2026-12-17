@@ -20,7 +20,11 @@ For a new episode:
 6. Use `status` as `published`, `upcoming` or `draft`.
 7. For a timed YouTube premiere, set `premiereAt` in both languages with an explicit UTC offset. The date in Athens must match `publishedAt`. Without a time the episode opens at the start of that date in Athens. Keep Spotify timing in `podcast.availableAt`.
 
-The Season 1 page uses `season-one.ts` for the six highlights, with start times in seconds. Its song links come from `trackUrl` on each episode and the matching artwork and title in `products.ts`.
+The Season 1 page uses `season-one.ts` for the six highlights, with start times in seconds. For published songs, use the episode's `trackUrl` and the matching artwork and title in `products.ts`.
+
+For a single scheduled with the episode, add the slug, Spotify album ID and artist credit to `premieres` in `src/lib/session-song.ts`. Both locales use the episode's `premiereAt`. Starting at that time, page requests check Spotify's public oEmbed metadata for the title and artwork. The listening link uses the direct track when Spotify lists exactly one, with the single page as a fallback. The podcast follows its own RSS schedule.
+
+Visible tabs refresh at the premiere and retry roughly once a minute for the first hour if the single is still pending. Later visits keep checking. A matching `spotifyReleases` entry in `products.ts` takes precedence for a permanent manual listing.
 
 ### Audio and listening links
 

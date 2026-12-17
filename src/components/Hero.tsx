@@ -13,10 +13,12 @@ import type { Episode } from "@/types/content";
 
 export function Hero({
   episode,
+  songUrl,
   isUpcoming = false,
   locale = "el"
 }: {
   episode: Episode;
+  songUrl?: string;
   isUpcoming?: boolean;
   locale?: string;
 }) {
@@ -24,7 +26,7 @@ export function Hero({
   const producer = episode.credits.find((credit) =>
     credit.role.toLowerCase().includes("παραγωγή") || credit.role.toLowerCase().includes("production")
   );
-  const links = getEpisodeLinks(episode, locale);
+  const links = getEpisodeLinks(episode, locale, songUrl);
 
   const isEn = locale === "en";
 

@@ -74,7 +74,10 @@
 .season-songs { margin-top: clamp(3rem, 6vw, 6rem); border-top: 2px solid var(--paper); }
 .season-songs-heading { margin: 1.5rem 0; }
 .season-songs-heading h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
-.season-songs ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+.season-songs ol { display: grid; gap: 1.5rem 1rem; }
+@media (min-width: 851px) {
+  .season-songs ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
 .season-song { display: block; }
 .season-song img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: .85rem; }
 .season-song span { font-size: .8125rem; color: var(--muted); }

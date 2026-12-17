@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 // Refresh the server-rendered page at showtime, including tabs returning from sleep.
-// For pages already waiting on the podcast, allow a minute for the cached feed to update.
+// Allow a minute for cached podcast and song metadata to update between retries.
 export function ReleaseRefresh({ at, retry = false }: { at?: string; retry?: boolean }) {
   const router = useRouter();
   useEffect(() => {

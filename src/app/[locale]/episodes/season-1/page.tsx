@@ -4,11 +4,10 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/Container";
 import { ReleaseRefresh } from "@/components/ReleaseRefresh";
 import { SeasonHighlights, type SeasonMoment } from "@/components/SeasonHighlights";
-import { spotifyReleases } from "@/content/products";
 import { seasonOne } from "@/content/season-one";
 import { formatPremiere, isEpisodeLive, isReleased } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
-import { getSession } from "@/lib/podcast";
+import { getSessionMedia } from "@/lib/session-song";
 import "./season.css";
 
 export const dynamic = "force-dynamic";
@@ -31,11 +30,14 @@ export async function generateMetadata({ params }: Props) {
 export default async function SeasonOnePage({ params }: Props) {
   const { locale } = await params;
   const isEn = locale === "en";
-  const sessions = await Promise.all(seasonOne.map((item) => getSession(item.slug, locale)));
+  const sessions = await Promise.all(seasonOne.map((item) => getSessionMedia(item.slug, locale)));
   const moments: SeasonMoment[] = [];
   const tracks = [];
-  for (const [index, episode] of sessions.entries()) {
-    if (!episode) continue;
+  let upcoming: string | undefined;
+  let retryAt: string | undefined;
+  for (const [index, media] of sessions.entries()) {
+    if (!media) continue;
+    const { episode, song } = media;
     const moment = seasonOne[index];
     const live = isEpisodeLive(episode);
     const artist = episode.artistSlug === "bhs" ? "BHS" : episode.artistName;
@@ -49,18 +51,21 @@ export default async function SeasonOnePage({ params }: Props) {
       start: live ? moment.start : undefined,
       hasAudio: live && !!episode.audio && isReleased(episode.audio.availableAt)
     });
-    const release = spotifyReleases.find((track) => track.episodeNumber === episode.number);
-    if (live && release && episode.trackUrl && (!release.releaseDate || isReleased(release.releaseDate))) {
-      tracks.push({ ...release, url: episode.trackUrl, artist });
+    if (!live) {
+      upcoming ??= episode.premiereAt;
+      continue;
+    }
+    retryAt ??= song.refreshAt ?? (!episode.audio ? episode.podcast?.availableAt : undefined);
+    if (song.release && song.url) {
+      tracks.push({ ...song.release, url: song.url, artist });
     }
   }
-  const upcoming = sessions.find((session) => session && !isEpisodeLive(session));
   const label = isEn ? "Season 1" : "Σεζόν 1";
 
   return (
     <Container className="page-shell season-one">
-      <ReleaseRefresh at={upcoming?.premiereAt} />
-      <ReleaseRefresh at={sessions.find((s) => s && isEpisodeLive(s) && !s.audio)?.podcast?.availableAt} retry />
+      <ReleaseRefresh at={upcoming} />
+      <ReleaseRefresh at={retryAt} retry />
       <Breadcrumbs locale={locale} items={[
         { href: `/${locale}/episodes`, label: isEn ? "Sessions" : "Επεισόδια" }, { label }
       ]} />

@@ -21,6 +21,7 @@ import {
   isEpisodeLive
 } from "@/lib/content";
 import { withPodcastAudio } from "@/lib/podcast";
+import { getSessionSong } from "@/lib/session-song";
 import "../home.css";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +34,8 @@ export default async function HomePage({
   const { locale = defaultLocale } = await params;
   const isEn = locale === "en";
 
-  const latestEpisode = await withPodcastAudio(getLatestEpisode(locale));
+  const latest = getLatestEpisode(locale);
+  const [latestEpisode, song] = await Promise.all([withPodcastAudio(latest), getSessionSong(latest)]);
   const productionTeam = getTeamArtists(locale);
   const visibleEpisodes = getVisibleEpisodes(locale);
   const firstPublishedEpisode = visibleEpisodes
@@ -47,8 +49,8 @@ export default async function HomePage({
   return (
     <div className="home-page">
       <ReleaseRefresh at={upcomingEpisode?.premiereAt} />
-      <ReleaseRefresh at={podcastTime} retry />
-      <Hero episode={latestEpisode} isUpcoming={!isEpisodeLive(latestEpisode)} locale={locale} />
+      <ReleaseRefresh at={song.refreshAt ?? podcastTime} retry />
+      <Hero episode={latestEpisode} songUrl={song.url} isUpcoming={!isEpisodeLive(latestEpisode)} locale={locale} />
 
       <section className="section-space !py-8" aria-labelledby="start-here-title">
         <Container>
