@@ -438,6 +438,21 @@ export default async function EpisodePage({ params }: Props) {
             <section id="session-credits">
               <h2 className="display-font mb-3 text-3xl">{isEn ? "Credits" : "Συντελεστές"}</h2>
               <CreditsList credits={episode.credits} locale={locale} />
+              {episode.slug === "006-bhs" ? (
+                <div className="mt-3">
+                  <Link className="text-link" href={`/${locale}/thanks`}>
+                    {isEn ? "Thank you for the first season" : "Ευχαριστούμε για την πρώτη σεζόν"}
+                  </Link>
+                </div>
+              ) : null}
+              {["002-nesom", "005-mr-phat", "006-bhs"].includes(episode.slug) ? (
+                <Link
+                  className="text-link mt-3"
+                  href={`/${locale}/thanks#${episode.slug === "006-bhs" ? "groove" : episode.slug === "005-mr-phat" ? "kooba" : "good-kid"}`}
+                >
+                  {isEn ? "Thanks to our host" : "Ευχαριστούμε για τη φιλοξενία"}
+                </Link>
+              ) : null}
             </section>
             {episode.gear?.length ? (
               <section>

@@ -13,7 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/products",
     "/about",
     "/privacy",
-    "/participate"
+    "/participate",
+    "/thanks"
   ];
   const episodes = getVisibleEpisodes();
   const artists = getAllArtists();
