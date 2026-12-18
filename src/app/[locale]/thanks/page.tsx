@@ -7,7 +7,33 @@ import { createMetadata } from "@/lib/metadata";
 import gallery from "@/content/thanks-season-one.json";
 import styles from "./thanks.module.css";
 
-const photo = "/assets/episodes/005-mr-phat/still-08.jpg";
+const venuePhotos = {
+  goodKid: [
+    { src: "/assets/episodes/002-nesom/still-01.png", el: "Ο NESOM και ο Phone Memo στο τραπέζι του Good Kid", en: "NESOM and Phone Memo at the table at Good Kid" },
+    { src: "/assets/episodes/002-nesom/still-02.png", el: "Ο NESOM και ο Phone Memo στο εσωτερικό του Good Kid", en: "NESOM and Phone Memo inside Good Kid" },
+  ],
+  groove: [
+    { src: "/assets/episodes/006-bhs/still-03.jpg", el: "Η παρέα του BHS στον χώρο ηχογράφησης του Groove Studio", en: "The BHS crew in the recording room at Groove Studio" },
+    { src: "/assets/episodes/006-bhs/still-13.jpg", el: "Η κονσόλα και τα ηχεία του Groove Studio", en: "The mixing console and monitors at Groove Studio" },
+  ],
+  kooba: [
+    { src: "/assets/episodes/005-mr-phat/still-05.jpg", el: "Το σετ του επεισοδίου δίπλα στην πισίνα του Kooba", en: "The episode setup by the pool at Kooba" },
+    { src: "/assets/episodes/005-mr-phat/still-08.jpg", el: "Ο MR PHAT στο μικρόφωνο και ο Phone Memo δίπλα στο MPC στην πισίνα του Kooba", en: "MR PHAT at the mic and Phone Memo next to the MPC by the pool at Kooba" },
+  ],
+};
+
+function VenuePhotos({ venue, en }: { venue: keyof typeof venuePhotos; en: boolean }) {
+  return (
+    <div className={styles.venuePhotos}>
+      {venuePhotos[venue].map(({ src, el, en: english }) => (
+        <a key={src} href={src}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={en ? english : el} width="1280" height="720" loading="lazy" decoding="async" />
+        </a>
+      ))}
+    </div>
+  );
+}
 const artistNames = [
   "ΤΖΙΜΟΣ", "NESOM", "CHOZEN", "BLACK SPIRIT", "MR PHAT", "MARKS",
   "WEAK LUNG", "BINIS", "MTN", "VANAUSOS", "NOMALFA",
@@ -39,7 +65,6 @@ const copy = {
     bhs: "Επεισόδιο 06: BHS",
     phat: "Επεισόδιο 05: MR PHAT",
     website: "Το site του Kooba",
-    photoAlt: "Ο MR PHAT στο μικρόφωνο και ο Phone Memo δίπλα στο MPC, στην πισίνα του Kooba",
   },
   en: {
     title: "Thank you",
@@ -65,7 +90,6 @@ const copy = {
     bhs: "Episode 06: BHS",
     phat: "Episode 05: MR PHAT",
     website: "Kooba’s website",
-    photoAlt: "MR PHAT on the mic and Phone Memo next to the MPC by the pool at Kooba",
   },
 };
 
@@ -117,15 +141,16 @@ export default async function ThanksPage({ params }: Props) {
           <h2 id="thanks-venues">{c.venuesTitle}</h2>
           <p>{c.venuesThanks}</p>
         </section>
-        <section className={styles.credit} aria-labelledby="good-kid-title" id="good-kid">
+        <section className={`${styles.credit} ${styles.withPhoto}`} aria-labelledby="good-kid-title" id="good-kid">
           <div className={styles.note}>
             <h2 id="good-kid-title">Good Kid</h2>
             <div className={styles.links}>
               <Link href={`/${locale}/episodes/002-nesom`}>{c.nesom}</Link>
             </div>
           </div>
+          <VenuePhotos venue="goodKid" en={en} />
         </section>
-        <section className={styles.credit} aria-labelledby="groove-studio" id="groove">
+        <section className={`${styles.credit} ${styles.withPhoto}`} aria-labelledby="groove-studio" id="groove">
           <div className={styles.note}>
             <p className={styles.meta}>{c.groovePlace}</p>
             <h2 id="groove-studio">Groove Studio</h2>
@@ -133,6 +158,7 @@ export default async function ThanksPage({ params }: Props) {
               <Link href={`/${locale}/episodes/006-bhs`}>{c.bhs}</Link>
             </div>
           </div>
+          <VenuePhotos venue="groove" en={en} />
         </section>
         <section className={`${styles.credit} ${styles.withPhoto}`} aria-labelledby="kooba-experience" id="kooba">
           <div className={styles.note}>
@@ -143,9 +169,7 @@ export default async function ThanksPage({ params }: Props) {
               <a href={en ? "https://www.kooba-beach.gr/en/" : "https://www.kooba-beach.gr/"}>{c.website}</a>
             </div>
           </div>
-          {/* This is a still from the session, not a promotional image. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.photo} width="1280" height="720" src={photo} alt={c.photoAlt} />
+          <VenuePhotos venue="kooba" en={en} />
         </section>
         <section className={`${styles.credit} ${styles.roll}`} id="season-gallery" aria-labelledby="gallery-title">
           <h2 id="gallery-title">{en ? "Season one in photos" : "Η πρώτη σεζόν σε φωτογραφίες"}</h2>
