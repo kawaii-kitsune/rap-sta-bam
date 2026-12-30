@@ -18,6 +18,9 @@ const copy = {
     stamp: "MR PHAT / SESSION 005 / 23:08", gear: "Beatmaking με το AKAI MPC Sample",
     stats: ["Πλήρη επεισόδια","Προβολές","Ώρες παρακολούθησης"], views: "10.770",
     source: "Δημόσιες προβολές YouTube στις 30/12/2026, ώρες παρακολούθησης από το YouTube Studio έως 29/12/2026. Μόνο τα 6 πλήρη επεισόδια, χωρίς Shorts και teasers.",
+    reelTitle: "Η πρώτη σεζόν σε 27 δευτερόλεπτα",
+    reelText: "Έξι πραγματικά sessions, από το AKAI MPC Key 37 και το MPC Sample μέχρι το γράψιμο, την ηχογράφηση και την τελική εκτέλεση. Δες πώς ζωντανεύει η ιδέα στην πράξη.",
+    reelLink: "Δες το showreel", reelDownload: "Λήψη βίντεο (MP4)",
     partners: "Πώς μπορούμε να συνεργαστούμε",
     paths: [
       ["Εξοπλισμός","Το χρησιμοποιούμε στο beat ή στην ηχογράφηση του επεισοδίου. Συμφωνούμε εκ των προτέρων ένα σύντομο κλιπ για κοινοποίηση."],
@@ -34,6 +37,9 @@ const copy = {
     stamp: "MR PHAT / SESSION 005 / 23:08", gear: "Beatmaking on the AKAI MPC Sample",
     stats: ["Full episodes","Views","Watch hours"], views: "10,770",
     source: "Public YouTube view counts as of December 30, 2026; watch hours from YouTube Studio through December 29, 2026. Six full episodes only, excluding Shorts and teasers.",
+    reelTitle: "Season one in 27 seconds",
+    reelText: "Six real sessions, from the AKAI MPC Key 37 and MPC Sample to writing, recording and the final performance. See the format in action.",
+    reelLink: "Watch the showreel", reelDownload: "Download video (MP4)",
     partners: "Ways to work together",
     paths: [
       ["Music gear","We put your gear to work in the beat or recording, with a short clip agreed in advance and ready to share."],
@@ -68,6 +74,7 @@ export default async function PressPage({params}: Props) {
           <div className={styles.actions}>
             <a className="rsb-button" href={demo}>{c.watch}</a>
             <a className="rsb-button-secondary" href={kit(en ? "EN" : "EL")} download>{c.kit}</a>
+            <a className={styles.reelJump} href="#showreel">{c.reelLink} ↓</a>
           </div>
         </div>
         <a className={styles.feature} href={demo} aria-label={`${c.watch} · 23:08`}>
@@ -80,6 +87,20 @@ export default async function PressPage({params}: Props) {
       <section className={styles.audience} aria-label={en ? "Audience" : "Κοινό"}>
         <dl>{["6", c.views, "562"].map((value, i) => <div key={c.stats[i]}><dt>{c.stats[i]}</dt><dd>{value}</dd></div>)}</dl>
         <p>{c.source}</p>
+      </section>
+      <section id="showreel" className={styles.showreel} aria-labelledby="showreel-title">
+        <div className={styles.reelCopy}>
+          <p className={styles.kicker}>SEASON 01 / PARTNER SHOWREEL</p>
+          <h2 id="showreel-title">{c.reelTitle}</h2>
+          <p>{c.reelText}</p>
+          <a className="rsb-button-secondary" href="/press/partner-showreel.mp4" download>{c.reelDownload}</a>
+        </div>
+        <div className={styles.reelFrame}>
+          <video controls playsInline preload="none" poster="/press/partner-showreel.jpg" aria-label={c.reelTitle} width={720} height={1280}>
+            <source src="/press/partner-showreel.mp4" type="video/mp4" />
+            <a href="/press/partner-showreel.mp4">{c.reelLink}</a>
+          </video>
+        </div>
       </section>
       <section className={styles.partners} aria-labelledby="press-partners">
         <h2 id="press-partners">{c.partners}</h2>

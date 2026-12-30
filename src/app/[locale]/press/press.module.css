@@ -28,3 +28,11 @@
 .materials h2 {margin:.3rem 0 .55rem;}
 .materials a:not([class]) {text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere;}
 @media (max-width:760px) {.hero,.cards{grid-template-columns:minmax(0,1fr);} .hero h1{max-width:11ch;} .partners{padding-block:2rem;}}
+
+.reelJump { font-weight:600; text-decoration:underline; text-underline-offset:.25em; padding:.45rem .25rem; }
+.showreel { scroll-margin-top:6rem; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); align-items:center; gap:clamp(1.25rem,5vw,4rem); padding:clamp(1.25rem,5vw,3rem); margin-block:2rem 0; border:1px solid var(--line-strong); border-top:2px solid var(--accent-ink); background:var(--panel); }
+.reelCopy h2 { font:700 clamp(2rem,4.5vw,3.8rem)/1.07 var(--font-display),sans-serif; letter-spacing:-.03em; margin:.6rem 0 1rem; }
+.reelCopy p:not([class]) { max-width:42ch; line-height:1.65; color:var(--muted); margin:0 0 1.4rem; }
+.reelFrame { width:100%; max-width:295px; margin-inline:auto; background:#0b0b0b; border:1px solid var(--line-strong); }
+.reelFrame video { display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; background:#0b0b0b; }
+@media (max-width:760px) { .showreel { grid-template-columns:minmax(0,1fr); gap:1.25rem; } .reelFrame { max-width:330px; } }
