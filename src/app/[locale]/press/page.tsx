@@ -16,8 +16,8 @@ const copy = {
     intro: "Ένας rapper έρχεται χωρίς έτοιμο κομμάτι. Μαζί με τον Phone Memo φτιάχνουν το beat, γράφουν και ηχογραφούν. Η κάμερα μένει ανοιχτή από το πρώτο sample μέχρι την τελική λήψη.",
     watch: "Δες πώς χτίζεται το beat", kit: "Κατέβασε το media kit", stillAlt: "Ο MR PHAT και ο Phone Memo στο session",
     stamp: "MR PHAT / SESSION 005 / 23:08", gear: "Beatmaking με το AKAI MPC Sample",
-    stats: ["Πλήρη επεισόδια","Προβολές","Ώρες παρακολούθησης"], views: "8.634",
-    source: "YouTube Analytics έως 8/12/2026. Μόνο πλήρη επεισόδια, χωρίς Shorts και teasers.",
+    stats: ["Πλήρη επεισόδια","Προβολές","Ώρες παρακολούθησης"], views: "10.770",
+    source: "Δημόσιες προβολές YouTube στις 30/12/2026, ώρες παρακολούθησης από το YouTube Studio έως 29/12/2026. Μόνο τα 6 πλήρη επεισόδια, χωρίς Shorts και teasers.",
     partners: "Πώς μπορούμε να συνεργαστούμε",
     paths: [
       ["Εξοπλισμός","Το χρησιμοποιούμε στο beat ή στην ηχογράφηση του επεισοδίου. Συμφωνούμε εκ των προτέρων ένα σύντομο κλιπ για κοινοποίηση."],
@@ -32,8 +32,8 @@ const copy = {
     intro: "A rapper arrives without a finished track. Together with Phone Memo, they build the beat, write and record. The camera stays rolling from the first sample to the final take.",
     watch: "Watch the beat come together", kit: "Download the media kit", stillAlt: "MR PHAT and Phone Memo during the session",
     stamp: "MR PHAT / SESSION 005 / 23:08", gear: "Beatmaking on the AKAI MPC Sample",
-    stats: ["Full episodes","Views","Watch hours"], views: "8,634",
-    source: "YouTube Analytics through December 8, 2026. Full episodes only, excluding Shorts and teasers.",
+    stats: ["Full episodes","Views","Watch hours"], views: "10,770",
+    source: "Public YouTube view counts as of December 30, 2026; watch hours from YouTube Studio through December 29, 2026. Six full episodes only, excluding Shorts and teasers.",
     partners: "Ways to work together",
     paths: [
       ["Music gear","We put your gear to work in the beat or recording, with a short clip agreed in advance and ready to share."],
@@ -78,7 +78,7 @@ export default async function PressPage({params}: Props) {
         </a>
       </section>
       <section className={styles.audience} aria-label={en ? "Audience" : "Κοινό"}>
-        <dl>{["5", c.views, "413"].map((value, i) => <div key={c.stats[i]}><dt>{c.stats[i]}</dt><dd>{value}</dd></div>)}</dl>
+        <dl>{["6", c.views, "562"].map((value, i) => <div key={c.stats[i]}><dt>{c.stats[i]}</dt><dd>{value}</dd></div>)}</dl>
         <p>{c.source}</p>
       </section>
       <section className={styles.partners} aria-labelledby="press-partners">
